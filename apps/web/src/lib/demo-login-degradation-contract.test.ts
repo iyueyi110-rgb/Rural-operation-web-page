@@ -31,7 +31,12 @@ test("demo login page saves the token and routes to the localized account page",
   assert.match(clientSource, /fetch\("\/api\/v1\/auth\/demo-login"/)
   assert.match(clientSource, /saveAuthToken\(result\.token\)/)
   assert.match(clientSource, /router\.replace\(`\/\$\{locale\}\/me`\)/)
-  assert.match(clientSource, /演示登录失败，请稍后重试/)
+  assert.match(clientSource, /useTranslations\("me\.login"\)/)
+  assert.match(clientSource, /setError\(t\("failed"\)\)/)
+  for (const locale of ["zh-CN", "en", "ja"]) {
+    const messages = JSON.parse(readSource(`../../messages/${locale}.json`))
+    assert.ok(messages.me.login.failed.trim())
+  }
 })
 
 test("home header exposes the demo login entry", () => {

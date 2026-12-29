@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 
 import { fetchWithAuth, getAuthToken } from "@web/lib/auth-client"
@@ -20,6 +21,7 @@ const consentTypeById: Record<string, string> = {
 }
 
 export function PrivacyConsentsClient({ labels }: { labels: Record<string, { title: string; body: string }> }) {
+  const t = useTranslations("privacy")
   const [records, setRecords] = useState<ConsentRow[]>([])
   const [busy, setBusy] = useState("")
   const [loggedIn, setLoggedIn] = useState(false)
@@ -55,7 +57,10 @@ export function PrivacyConsentsClient({ labels }: { labels: Record<string, { tit
   }
 
   return (
-    <div className="mt-8 grid gap-4 lg:grid-cols-3">
+    <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      {!loggedIn ? (
+        <div className="text-sm text-ink/68 lg:col-span-2">{t("loginRequired")}</div>
+      ) : null}
       {consentItems.map((item) => {
         const consentType = consentTypeById[item.id] ?? item.id
         const record = records.find((entry) => entry.consentType === consentType)
@@ -66,23 +71,26 @@ export function PrivacyConsentsClient({ labels }: { labels: Record<string, { tit
           <SurfacePanel key={item.id}>
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-extrabold">{label.title}</h2>
-              <button
-                className={granted ? "rounded-full border border-moss/20 bg-moss/10 px-3 py-1 text-xs font-bold text-moss" : "rounded-full border border-ink/10 bg-ink/5 px-3 py-1 text-xs font-bold text-ink/55"}
-                disabled={!loggedIn || busy === consentType}
-                onClick={() => toggle(consentType, !granted)}
-                type="button"
-              >
-                {granted ? "已授权" : "未授权"}
-              </button>
+              {loggedIn ? (
+                <button
+                  aria-label={t(granted ? "revokeLabel" : "grantLabel", { item: label.title })}
+                  className={granted ? "shrink-0 rounded-full border border-moss/20 bg-moss/10 px-3 py-1 text-xs font-bold text-moss" : "shrink-0 rounded-full border border-ink/10 bg-ink/5 px-3 py-1 text-xs font-bold text-ink/55"}
+                  disabled={busy === consentType}
+                  onClick={() => toggle(consentType, !granted)}
+                  type="button"
+                >
+                  {busy === consentType ? t("saving") : t(granted ? "revoke" : "grant")}
+                </button>
+              ) : null}
             </div>
             <p className="mt-4 text-sm leading-7 text-ink/66">{label.body}</p>
-            <p className="mt-4 text-xs font-semibold text-ink/46">
-              {loggedIn
-                ? record?.updatedAt
-                  ? `授权时间：${new Date(record.updatedAt).toLocaleString()}`
-                  : "尚未记录授权时间"
-                : "登录后可切换并持久化授权状态"}
-            </p>
+            {record?.updatedAt ? (
+              <p className="mt-4 text-xs font-semibold text-ink/60">
+                {t(granted ? "grantedAt" : "revokedAt", {
+                  date: new Date(record.updatedAt).toLocaleString(),
+                })}
+              </p>
+            ) : null}
           </SurfacePanel>
         )
       })}

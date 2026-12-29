@@ -2,6 +2,8 @@
 
 import { useEffect } from "react"
 
+import messages from "../../messages/zh-CN.json"
+
 export default function GlobalError({
   error,
   reset,
@@ -18,16 +20,13 @@ export default function GlobalError({
       <body>
         <main className="flex min-h-screen items-center justify-center bg-rice px-6 text-ink">
           <div className="max-w-md rounded-lg border border-stone bg-white p-6 text-center shadow-soft">
-            <h1 className="text-xl font-semibold">系统暂时不可用</h1>
-            <p className="mt-3 text-sm leading-6 text-ink/70">
-              页面没有加载成功。请检查网络后刷新；如果仍然失败，请返回首页选择其他入口。
-            </p>
+            <h1 className="text-xl font-semibold">{messages.common.errorTitle}</h1>
             <button
               className="mt-5 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-white"
               onClick={reset}
               type="button"
             >
-              刷新页面
+              {messages.common.retry}
             </button>
           </div>
         </main>

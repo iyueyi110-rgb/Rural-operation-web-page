@@ -85,7 +85,7 @@ export default function FarmingPage() {
     solarTerm: "清明",
     title: "荔枝春梢观察",
     description:
-      "记录荔枝树春梢、花序和养护状态，为后续采摘和认养更新准备素材。",
+      "记录荔枝树春梢、花序和养护情况。",
     activityType: "pruning",
     startDate: "2026-04-04",
     endDate: "",
@@ -185,14 +185,7 @@ export default function FarmingPage() {
   return (
     <div className="grid gap-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-water">
-            {adminCopy.farming.subtitle}
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold">
-            {adminCopy.farming.title}
-          </h1>
-        </div>
+        <h1 className="text-2xl font-extrabold">{adminCopy.farming.title}</h1>
         <div className="flex gap-2">
           <button
             className="flex h-10 items-center gap-2 rounded-full border border-stone bg-white px-4 text-sm font-bold"
@@ -219,7 +212,7 @@ export default function FarmingPage() {
         </div>
       ) : null}
       {isDemo ? (
-        <AdminNotice>正式农事数据暂不可用，当前展示降级演示数据。</AdminNotice>
+        <AdminNotice>{adminCopy.farming.demo}</AdminNotice>
       ) : null}
 
       <div className="grid gap-3 md:grid-cols-3">

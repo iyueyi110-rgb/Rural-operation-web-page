@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
-import { Camera, Droplets, Sprout } from "lucide-react"
+import { Camera, Droplets } from "lucide-react"
 import {
   useCallback,
   useEffect,
@@ -14,7 +14,6 @@ import {
 import {
   EmptyState,
   MetricTile,
-  PanelTitle,
   SurfacePanel,
 } from "@web/components/subpage-ui"
 import {
@@ -150,20 +149,9 @@ export function InteractionPanel({
   return (
     <SurfacePanel>
       <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div>
-          <PanelTitle
-            icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
-            tone="moss"
-          >
-            {t("eyebrow")}
-          </PanelTitle>
-          <h2 className="mt-2 text-2xl font-extrabold">
-            {t("dashboard.entryTitle")}
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-ink/62">
-            {t("dashboard.entryBody")}
-          </p>
-        </div>
+        <h2 className="text-2xl font-extrabold">
+          {t("dashboard.entryTitle")}
+        </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:w-64 lg:grid-cols-1">
           <MetricTile
             label={t("dashboard.monthlyProgress")}

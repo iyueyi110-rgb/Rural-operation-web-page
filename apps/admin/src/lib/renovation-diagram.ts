@@ -46,6 +46,7 @@ export const interventionLabels: Record<string, string> = {
   new_construction: "新建选址",
   extension: "扩建",
   adaptive_reuse: "功能置换",
+  ecological_restoration: "生态修复",
   landscape_intervention: "景观生态",
 }
 

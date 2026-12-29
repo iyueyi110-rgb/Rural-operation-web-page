@@ -1,8 +1,9 @@
 import type { ReactNode } from "react"
 import { NextIntlClientProvider } from "next-intl"
-import { getMessages, setRequestLocale } from "next-intl/server"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
+import { OfflineBanner } from "@web/components/offline-banner"
 import { NotificationBell } from "@web/components/notification-bell"
 import { locales, type Locale } from "@web/i18n/routing"
 
@@ -23,9 +24,16 @@ export default async function LocaleLayout({
 
   setRequestLocale(params.locale)
   const messages = await getMessages()
+  const t = await getTranslations("common")
 
   return (
     <NextIntlClientProvider messages={messages}>
+      <noscript>
+        <div className="bg-lychee p-4 text-center text-sm font-semibold text-white">
+          {t("noScript")}
+        </div>
+      </noscript>
+      <OfflineBanner />
       {children}
       <NotificationBell />
     </NextIntlClientProvider>

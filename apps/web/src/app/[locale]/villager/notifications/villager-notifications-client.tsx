@@ -7,11 +7,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import { fetchWithVillagerAuth } from "@web/lib/villager-auth-client"
 import type { AppNotification } from "@web/lib/villager-portal"
-import {
-  EmptyState,
-  PanelTitle,
-  SurfacePanel,
-} from "@web/components/subpage-ui"
+import { EmptyState, SurfacePanel } from "@web/components/subpage-ui"
 
 export function VillagerNotificationsClient() {
   const t = useTranslations("villagerSystem")
@@ -79,12 +75,7 @@ export function VillagerNotificationsClient() {
   return (
     <main className="mx-auto max-w-2xl p-5 sm:p-8">
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <PanelTitle tone="moss">{t("notifications.eyebrow")}</PanelTitle>
-          <h1 className="mt-2 text-3xl font-extrabold">
-            {t("notifications.title")}
-          </h1>
-        </div>
+        <h1 className="text-3xl font-extrabold">{t("notifications.title")}</h1>
         <div className="flex gap-2">
           <button
             aria-label={t("common.refresh")}

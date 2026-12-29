@@ -1,8 +1,8 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import {
   Archive,
   ChevronRight,
   Copy,
-  GitCompareArrows,
   LoaderCircle,
   Play,
   RefreshCw,
@@ -37,6 +37,7 @@ import {
 export function RunsPanel({
   busyAction,
   config,
+  disconnected,
   isLoading,
   onArchive,
   onChange,
@@ -48,6 +49,7 @@ export function RunsPanel({
 }: {
   busyAction: string
   config: SimulationConfigForm
+  disconnected?: boolean
   isLoading: boolean
   onArchive: (run: SimulationRun) => void
   onChange: (config: SimulationConfigForm) => void
@@ -63,9 +65,7 @@ export function RunsPanel({
     <div className="grid gap-5 2xl:grid-cols-[400px_minmax(0,1fr)]">
       <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
         <SectionHeading
-          eyebrow="固定世界"
-          title="模拟运行配置"
-          description="默认创建共享世界的 V0/V1 成对运行；规则版本不能改变外生随机条件。"
+          title={adminCopy.simulation.config}
         />
         <fieldset
           className="m-0 min-w-0 border-0 p-0"
@@ -73,42 +73,42 @@ export function RunsPanel({
         >
         <div className="mt-5 grid grid-cols-2 gap-3">
           <NumberField
-            label="模拟种子"
+            label={adminCopy.simulation.seed}
             value={config.seed}
             onChange={(seed) => onChange({ ...config, seed })}
           />
           <NumberField
-            label="模拟统计窗口（天）"
+            label={adminCopy.simulation.duration}
             min={1}
             value={config.durationDays}
             onChange={(durationDays) => onChange({ ...config, durationDays })}
           />
           <NumberField
-            label="模拟认养订单"
+            label={adminCopy.simulation.orders}
             min={1}
             value={config.adoptionCount}
             onChange={(adoptionCount) => onChange({ ...config, adoptionCount })}
           />
           <NumberField
-            label="模拟果树"
+            label={adminCopy.simulation.trees}
             min={1}
             value={config.treeCount}
             onChange={(treeCount) => onChange({ ...config, treeCount })}
           />
           <NumberField
-            label="模拟村民"
+            label={adminCopy.simulation.villagers}
             min={1}
             value={config.villagerCount}
             onChange={(villagerCount) => onChange({ ...config, villagerCount })}
           />
           <NumberField
-            label="模拟审核员"
+            label={adminCopy.simulation.reviewers}
             min={1}
             value={config.reviewerCount}
             onChange={(reviewerCount) => onChange({ ...config, reviewerCount })}
           />
           <NumberField
-            label="每单最少模拟任务"
+            label={adminCopy.simulation.min}
             min={1}
             value={config.minTasksPerAdoption}
             onChange={(minTasksPerAdoption) =>
@@ -116,7 +116,7 @@ export function RunsPanel({
             }
           />
           <NumberField
-            label="每单最多模拟任务"
+            label={adminCopy.simulation.max}
             min={config.minTasksPerAdoption}
             value={config.maxTasksPerAdoption}
             onChange={(maxTasksPerAdoption) =>
@@ -125,7 +125,7 @@ export function RunsPanel({
           />
         </div>
         <label className="mt-3 block">
-          <span className={labelClass}>模拟场景</span>
+          <span className={labelClass}>{adminCopy.simulation.scenes}</span>
           <select
             className={`${controlClass} mt-1.5 w-full`}
             onChange={(event) =>
@@ -147,22 +147,18 @@ export function RunsPanel({
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Toggle
             checked={config.weatherEnabled}
-            label="模拟天气事件"
+            label={adminCopy.simulation.weather}
             onChange={(weatherEnabled) =>
               onChange({ ...config, weatherEnabled })
             }
           />
           <Toggle
             checked={config.anomaliesEnabled}
-            label="模拟异常事件"
+            label={adminCopy.simulation.anomalies}
             onChange={(anomaliesEnabled) =>
               onChange({ ...config, anomaliesEnabled })
             }
           />
-        </div>
-        <div className="mt-4 flex items-center gap-2 rounded-lg border border-water/20 bg-water/5 p-3 text-xs font-bold text-water">
-          <GitCompareArrows className="h-4 w-4 shrink-0" />
-          模拟策略：V0 + V1 · 共用 worldHash
         </div>
         <button
           className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-lychee px-5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(185,56,53,0.2)] disabled:opacity-50"
@@ -175,20 +171,19 @@ export function RunsPanel({
           ) : (
             <Play className="h-4 w-4" />
           )}
-          一键运行 V0/V1 模拟对照
+          {adminCopy.simulation.run}
         </button>
         </fieldset>
       </section>
       <section className="min-w-0 rounded-xl border border-stone bg-white shadow-soft">
         <div className="flex items-center justify-between border-b border-stone px-5 py-4">
           <SectionHeading
-            eyebrow="运行档案"
-            title="模拟运行列表"
-            description={`${runs.length} 个可追溯运行`}
+            title={adminCopy.simulation.runList}
+            description={disconnected || isLoading ? undefined : adminCopy.simulation.runCount(runs.length)}
             compact
           />
           <button
-            aria-label="刷新模拟运行"
+            aria-label={adminCopy.simulation.refresh}
             className="rounded-full border border-stone p-2.5 text-ink/58 hover:bg-rice"
             onClick={onRefresh}
             type="button"
@@ -200,12 +195,12 @@ export function RunsPanel({
           <table className="w-full min-w-[860px] border-collapse text-left text-sm">
             <thead className="bg-rice/80 text-xs font-extrabold text-ink/48">
               <tr>
-                <th className={thClass}>模拟运行</th>
-                <th className={thClass}>模拟策略</th>
-                <th className={thClass}>模拟场景 / 种子</th>
-                <th className={thClass}>worldHash</th>
-                <th className={thClass}>状态</th>
-                <th className={thClass}>操作</th>
+                <th className={thClass}>{adminCopy.simulation.record}</th>
+                <th className={thClass}>{adminCopy.simulation.policy}</th>
+                <th className={thClass}>{adminCopy.simulation.sceneSeed}</th>
+                <th className={thClass}>{adminCopy.simulation.worldHash}</th>
+                <th className={thClass}>{adminCopy.common.status}</th>
+                <th className={thClass}>{adminCopy.common.operation}</th>
               </tr>
             </thead>
             <tbody>
@@ -229,7 +224,7 @@ export function RunsPanel({
                   <td className={tdClass}>
                     <PolicyBadge version={run.policyVersion} />
                     <div className="mt-1 text-xs font-semibold text-ink/42">
-                      {run.policyRevision ?? "规则初版"}
+                      {run.policyRevision ?? adminCopy.simulation.first}
                     </div>
                   </td>
                   <td className={tdClass}>
@@ -254,7 +249,7 @@ export function RunsPanel({
                   <td className={tdClass}>
                     <div className="flex gap-1">
                       <IconButton
-                        label="查看模拟详情"
+                        label={adminCopy.simulation.view}
                         onClick={() => onOpen(run)}
                       >
                         <ChevronRight className="h-4 w-4" />
@@ -264,13 +259,13 @@ export function RunsPanel({
                         {...adminWriteControlProps(canWrite)}
                       >
                         <IconButton
-                          label="复制模拟运行"
+                          label={adminCopy.simulation.clone}
                           onClick={() => onClone(run)}
                         >
                           <Copy className="h-4 w-4" />
                         </IconButton>
                         <IconButton
-                          label="归档模拟运行"
+                          label={adminCopy.simulation.archive}
                           onClick={() => onArchive(run)}
                           tone="danger"
                         >
@@ -281,15 +276,15 @@ export function RunsPanel({
                   </td>
                 </tr>
               ))}
-              {!runs.length ? (
+              {!runs.length && !disconnected ? (
                 <tr>
                   <td
                     className="px-5 py-16 text-center text-sm font-bold text-ink/42"
                     colSpan={6}
                   >
                     {isLoading
-                      ? "正在读取模拟运行…"
-                      : "尚无模拟运行。配置固定世界后，运行第一组 V0/V1 对照。"}
+                      ? adminCopy.common.loading
+                      : adminCopy.simulation.noRuns}
                   </td>
                 </tr>
               ) : null}

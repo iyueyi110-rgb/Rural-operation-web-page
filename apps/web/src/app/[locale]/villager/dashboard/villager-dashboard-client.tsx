@@ -6,7 +6,7 @@ import { useEffect, useState } from "react"
 
 import { fetchWithVillagerAuth } from "@web/lib/villager-auth-client"
 import type { AppNotification, VillagerSummary, VillagerTask } from "@web/lib/villager-portal"
-import { EmptyState, MetricTile, PanelTitle, SurfacePanel } from "@web/components/subpage-ui"
+import { EmptyState, MetricTile, SurfacePanel } from "@web/components/subpage-ui"
 
 export function VillagerDashboardClient() {
   const t = useTranslations("villagerSystem")
@@ -59,11 +59,12 @@ export function VillagerDashboardClient() {
 
   return (
     <main className="mx-auto max-w-2xl p-5 sm:p-8">
-      <PanelTitle tone="moss">{t("dashboard.eyebrow")}</PanelTitle>
-      <h1 className="mt-2 text-3xl font-extrabold">{t("dashboard.greeting", { name: villager.name })}</h1>
+      <h1 className="text-3xl font-extrabold">{villager.name}</h1>
       <div className="mt-3 flex flex-wrap gap-2">
         {villager.skills.map((skill) => (
-          <span className="rounded-full bg-moss/10 px-3 py-1 text-xs font-bold text-moss" key={skill}>{skill}</span>
+          <span className="rounded-full bg-moss/10 px-3 py-1 text-xs font-bold text-moss" key={skill}>
+            {t.has(`skills.${skill}`) ? t(`skills.${skill}`) : skill}
+          </span>
         ))}
       </div>
 
@@ -76,7 +77,10 @@ export function VillagerDashboardClient() {
       <DashboardList title={t("dashboard.latestTasks")} empty={t("tasks.empty")}>
         {tasks.slice(0, 5).map((task) => (
           <div className="flex items-center justify-between gap-3 border-b border-stone/70 py-3 last:border-0" key={task.id}>
-            <div><div className="font-bold">{task.title}</div><div className="text-xs text-ink/48">{task.status}</div></div>
+            <div>
+              <div className="font-bold">{task.title}</div>
+              <div className="text-xs text-ink/48">{t(`tasks.statuses.${task.status}`)}</div>
+            </div>
             <span className="font-bold text-moss">¥{task.earnings}</span>
           </div>
         ))}

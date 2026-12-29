@@ -1,5 +1,6 @@
 "use client"
 
+import { adminCopy } from "@admin/lib/admin-copy"
 import { useCallback, useEffect, useState } from "react"
 
 import { AdminDataTable, type TableColumn } from "@admin/components/admin-data-table"
@@ -32,7 +33,7 @@ function AssessmentPhotoThumb({ row }: { row: AssessmentRow }) {
   const photo = getRenovationDemoPhoto(row.node?.slug)
   return (
     <div
-      aria-label={photo?.alt ?? "建筑评估示意照片"}
+      aria-label={photo?.alt ?? adminCopy.renovation.assessmentPhoto}
       className="h-10 w-16 rounded-md bg-rice bg-cover bg-center"
       role="img"
       style={{ backgroundImage: photo ? `url(${photo.url})` : undefined }}
@@ -41,10 +42,10 @@ function AssessmentPhotoThumb({ row }: { row: AssessmentRow }) {
 }
 
 const demolitionLabel: Record<string, string> = {
-  none: "保留",
-  partial: "部分拆除",
-  full: "整体拆除",
-  conditional: "有条件保留",
+  none: adminCopy.renovation.preserve,
+  partial: adminCopy.renovation.partial,
+  full: adminCopy.renovation.full,
+  conditional: adminCopy.renovation.conditional,
 }
 
 export default function AssessmentsPage() {
@@ -62,12 +63,12 @@ export default function AssessmentsPage() {
       setRows(nextRows)
       if (!payload.data?.length) {
         setMessageTone("neutral")
-        setMessage("后端暂无建筑评估记录，已展示降级演示数据。")
+        setMessage(adminCopy.renovation.emptyAssessments)
       }
     } catch {
       setRows(demoBuildingAssessments)
       setMessageTone("neutral")
-      setMessage("建筑评估数据暂不可用，已切换为降级演示数据。")
+      setMessage(adminCopy.renovation.failedAssessments)
     } finally {
       setIsLoading(false)
     }
@@ -78,26 +79,26 @@ export default function AssessmentsPage() {
   }, [loadRows])
 
   const columns: Array<TableColumn<AssessmentRow>> = [
-    { key: "photo", label: "示意", render: (_value, row) => <AssessmentPhotoThumb row={row} /> },
-    { key: "node", label: "空间节点", render: (_value, row) => nodeDisplayName(row.node?.slug, row.node?.nameKey) },
-    { key: "assessedAt", label: "评估时间", render: (value) => new Date(String(value)).toLocaleString("zh-CN") },
-    { key: "structuralScore", label: "结构" },
-    { key: "safetyScore", label: "安全" },
-    { key: "energyScore", label: "节能" },
-    { key: "ecologicalScore", label: "生态" },
+    { key: "photo", label: adminCopy.renovation.preview, render: (_value, row) => <AssessmentPhotoThumb row={row} /> },
+    { key: "node", label: adminCopy.nodes.title, render: (_value, row) => nodeDisplayName(row.node?.slug, row.node?.nameKey) },
+    { key: "assessedAt", label: adminCopy.renovation.time, render: (value) => new Date(String(value)).toLocaleString("zh-CN") },
+    { key: "structuralScore", label: adminCopy.renovation.structure },
+    { key: "safetyScore", label: adminCopy.renovation.safety },
+    { key: "energyScore", label: adminCopy.renovation.energyLabel },
+    { key: "ecologicalScore", label: adminCopy.renovation.ecologyLabel },
     {
       key: "demolitionRecommendation",
-      label: "拆除建议",
+      label: adminCopy.renovation.demolition,
       render: (value) => demolitionLabel[String(value)] ?? String(value ?? "-"),
     },
-    { key: "reusePotential", label: "再利用", render: (value) => String(value ?? "-") },
+    { key: "reusePotential", label: adminCopy.renovation.reuse, render: (value) => String(value ?? "-") },
   ]
 
   return (
-    <AdminPageShell description="查看建筑结构、功能、节能、生态与拆除再利用评估记录。" eyebrow="空间改造" title="建筑评估">
+    <AdminPageShell title={adminCopy.renovation.assessments}>
       {message ? <AdminNotice tone={messageTone}>{message}</AdminNotice> : null}
-      <AdminPanel>
-        <AdminDataTable columns={columns} emptyLabel="暂无建筑评估记录。" isLoading={isLoading} rows={rows} />
+      <AdminPanel className="min-w-0">
+        <AdminDataTable columns={columns} emptyLabel={adminCopy.renovation.noAssessments} isLoading={isLoading} rows={rows} />
       </AdminPanel>
     </AdminPageShell>
   )

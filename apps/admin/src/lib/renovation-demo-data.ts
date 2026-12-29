@@ -42,11 +42,11 @@ const nodes = {
 
 const demoDiagnosis = {
   "ancient-road": "古道驿站建筑年代较久，砖木围护结构保温和密封性能偏弱，适合低扰动节能修缮。",
-  "lychee-garden": "荔田工坊加工、展陈和体验动线混杂，夏季热湿压力明显，需要功能重组和微气候优化。",
+  "lychee-garden": "荔田工坊夏季闷热，加工人员和游客动线交叉。建议分区并改善遮阳通风。",
   "waterfront-rest": "龙溪河岸近水风险和坡地冲刷风险偏高，应优先补强安全边界并恢复生态护坡。",
   "ridge-courtyard": "岭上合院保留传统院落格局，但节能评分偏低，适合内保温、屋面隔热和雨水整理。",
-  "village-meal": "废弃粮仓存在结构安全问题，但石砌外墙和谷仓门具备记忆价值，建议部分拆除并新旧嵌合。",
-  "tree-adoption": "荔枝林间空地生态基础好，可低扰动植入轻量服务站，承接采摘高峰分流。",
+  "village-meal": "废弃粮仓存在结构安全问题，建议拆除受损部分，保留石砌外墙和谷仓门。",
+  "tree-adoption": "采摘高峰时，游客可在林间空地设置的服务站休息、借还工具。",
 } as const
 
 export const demoRenovationStrategyDetails = [
@@ -120,7 +120,7 @@ export const demoRenovationStrategyDetails = [
     duration: "8-12 周",
     cost: "¥1800-3000/m²",
     impact: "消除结构隐患，将闲置粮仓转化为展售茶歇节点。",
-    oldNew: "保留可复用石墙与谷仓门，拆除腐朽木屋架和彩钢加建，植入轻钢新结构和可识别的新屋面。",
+    oldNew: "保留可复用石墙与谷仓门，拆除腐朽木屋架和彩钢加建，增设轻钢结构和新屋面。",
     form: ["粮仓外壳与轻钢新构嵌合", "保留石墙围合，内部二次结构独立受力", "半透明轻屋面与原墙脱开", "石砌墙面、木门和黑色钢构形成新旧对比"],
     programs: [["展售茶歇", "64m²", "32 人", "面向乡宴动线，提供茶歇、农产品展示和收银"], ["后场备餐", "28m²", "6 人", "靠近服务入口，保留排烟和清洗条件"], ["记忆展廊", "22m²", "18 人", "利用保留石墙和谷仓门讲述粮仓故事"]],
     ecology: [["透水庭院", "拆除硬化地面后改为透水铺装", "恢复雨水下渗并降低庭院积水。", "减少径流外排"]],
@@ -231,7 +231,7 @@ function demoStrategy({
     id: `demo-strategy-${slug}`,
     nodeId: node.id,
     title,
-    description: `${title}：降级演示策略会保留诊断、材料、施工、空间策划和预期效果，便于无数据库或无 AI 返回时继续验收完整流程。`,
+    description: form[0],
     category: `REN-DEMO-${slug}`,
     dimension,
     interventionType,

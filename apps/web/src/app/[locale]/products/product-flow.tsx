@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckCircle2, CircleAlert, PackageCheck, Store } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
@@ -8,7 +8,6 @@ import {
   EmptyState,
   FieldLabel,
   InlineNotice,
-  PanelTitle,
   SurfacePanel,
 } from "@web/components/subpage-ui"
 import { MasterDetailLayout } from "@ui/index"
@@ -79,6 +78,14 @@ export function ProductFlow() {
   const totalAmount =
     selectedProduct?.price == null ? 0 : selectedProduct.price * quantity
 
+  function productLabel(
+    product: Product,
+    field: "name" | "description" | "unit",
+  ) {
+    const key = `demo.${product.id}.${field}`
+    return isDemo && t.has(key) ? t(key) : product[field]
+  }
+
   async function submitOrder() {
     if (!selectedProduct || isSubmitting) return
     if (!guestName.trim() || !guestPhone.trim()) {
@@ -123,17 +130,11 @@ export function ProductFlow() {
     <MasterDetailLayout
       master={
         <>
-          <PanelTitle icon={<Store aria-hidden="true" className="h-4 w-4" />}>
-            {t("list.eyebrow")}
-          </PanelTitle>
-          <h2 className="mt-3 break-words text-3xl font-extrabold">
+          <h2 className="break-words text-3xl font-extrabold">
             {t("list.title")}
           </h2>
-          <p className="mt-3 break-words text-sm leading-7 text-ink/68">
-            {t("list.body")}
-          </p>
 
-          {isDemo ? (
+          {isDemo && products.length > 0 ? (
             <InlineNotice className="mt-4" tone="warning">
               {t("messages.demoFallback")}
             </InlineNotice>
@@ -144,7 +145,7 @@ export function ProductFlow() {
               <SurfacePanel>{t("messages.loading")}</SurfacePanel>
             ) : null}
             {!isLoading && products.length === 0 ? (
-              <EmptyState title={t("messages.loadFailed")} />
+              <EmptyState title={error || t("messages.empty")} />
             ) : null}
             {products.map((product) => {
               const active = product.id === selectedProduct?.id
@@ -159,23 +160,31 @@ export function ProductFlow() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="text-sm font-bold text-water">
-                        {product.category}
+                        {t.has(`categories.${product.category}`)
+                          ? t(`categories.${product.category}`)
+                          : product.category}
                       </div>
                       <h3 className="mt-3 break-words text-2xl font-extrabold">
-                        {product.name}
+                        {productLabel(product, "name")}
                       </h3>
                     </div>
                     <div className="rounded-md bg-rice px-3 py-2 text-right">
                       <div className="text-lg font-extrabold text-lychee">
-                        {formatPrice(product, t("list.negotiable"))}
+                        {formatPrice(
+                          product.price,
+                          productLabel(product, "unit"),
+                          t("list.negotiable"),
+                        )}
                       </div>
                       <div className="text-xs text-ink/52">
-                        {product.stockStatus}
+                        {t.has(`stock.${product.stockStatus}`)
+                          ? t(`stock.${product.stockStatus}`)
+                          : product.stockStatus}
                       </div>
                     </div>
                   </div>
                   <p className="mt-3 break-words text-sm leading-7 text-ink/66">
-                    {product.description}
+                    {productLabel(product, "description")}
                   </p>
                   <button
                     className={
@@ -200,13 +209,7 @@ export function ProductFlow() {
       }
       detail={
         <>
-          <PanelTitle
-            icon={<PackageCheck aria-hidden="true" className="h-4 w-4" />}
-            tone="lychee"
-          >
-            {t("form.eyebrow")}
-          </PanelTitle>
-          <h2 className="mt-3 break-words text-2xl font-extrabold">
+          <h2 className="break-words text-2xl font-extrabold">
             {t("form.title")}
           </h2>
 
@@ -245,7 +248,10 @@ export function ProductFlow() {
             <dl className="mt-4 grid gap-3 text-sm">
               <SummaryLine
                 label={t("summary.product")}
-                value={selectedProduct?.name ?? "-"}
+                value={
+                  (selectedProduct && productLabel(selectedProduct, "name")) ??
+                  "—"
+                }
               />
               <SummaryLine
                 label={t("summary.quantity")}
@@ -262,17 +268,9 @@ export function ProductFlow() {
             </dl>
           </div>
 
-          <div className="mt-5 rounded-md border border-stone p-4">
-            <div className="flex items-center gap-2 text-sm font-bold">
-              <CircleAlert aria-hidden="true" className="h-4 w-4 text-water" />
-              {t("notice.title")}
-            </div>
-            <p className="mt-2 break-words text-sm leading-6 text-ink/66">
-              {t("notice.body")}
-            </p>
-          </div>
+          <InlineNotice className="mt-5">{t("notice.body")}</InlineNotice>
 
-          {error ? (
+          {error && products.length > 0 ? (
             <InlineNotice className="mt-4" tone="danger">
               {error}
             </InlineNotice>
@@ -293,9 +291,6 @@ export function ProductFlow() {
                 <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
                 {t("order.title")}
               </div>
-              <p className="mt-2 text-sm leading-6 text-ink/70">
-                {t("order.body")}
-              </p>
               <div className="mt-4 rounded-md bg-white p-3 text-sm">
                 <div className="font-bold">{t("order.status")}</div>
                 <div className="mt-2 font-semibold">
@@ -319,7 +314,11 @@ function SummaryLine({ label, value }: { label: string; value: string }) {
   )
 }
 
-function formatPrice(product: Product, fallback: string) {
-  if (product.price == null) return fallback
-  return `¥${product.price}${product.unit ? `/${product.unit}` : ""}`
+function formatPrice(
+  price: number | null,
+  unit: string | null,
+  fallback: string,
+) {
+  if (price == null) return fallback
+  return `¥${price}${unit ? `/${unit}` : ""}`
 }

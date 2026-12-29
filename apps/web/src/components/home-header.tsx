@@ -19,12 +19,12 @@ export async function HomeHeader({ locale }: { locale: Locale }) {
       calendar: t("nav.calendar"),
       demo: t("nav.demo"),
       interactions: t("nav.interactions"),
-      me: t("quickActions.me"),
-      privacy: t("quickActions.privacy"),
+      me: t("nav.me"),
+      privacy: t("nav.privacy"),
       realms: t("nav.realms"),
       routes: t("nav.routes"),
-      tickets: t("quickActions.tickets"),
-      villager: t("quickActions.villager"),
+      tickets: t("nav.tickets"),
+      villager: t("nav.villager"),
       weather: t("nav.weather"),
     })
 
@@ -49,21 +49,21 @@ export async function HomeHeader({ locale }: { locale: Locale }) {
               className="transition hover:text-white"
               href={`/${locale}/me`}
             >
-              {t("quickActions.me")}
+              {t("nav.me")}
             </Link>
             <span aria-hidden="true" className="h-3 w-px bg-white/18" />
             <Link
               className="transition hover:text-white"
               href={`/${locale}/villager/login`}
             >
-              {t("quickActions.villager")}
+              {t("nav.villager")}
             </Link>
             <span aria-hidden="true" className="h-3 w-px bg-white/18" />
             <Link
               className="transition hover:text-white"
               href={`/${locale}/privacy`}
             >
-              {t("quickActions.privacy")}
+              {t("nav.privacy")}
             </Link>
           </div>
         </div>
@@ -87,15 +87,9 @@ export async function HomeHeader({ locale }: { locale: Locale }) {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             className="hidden h-10 items-center gap-2 rounded-full border border-white/18 px-3 text-sm font-semibold text-white transition hover:bg-white/10 xl:inline-flex xl:px-4"
-            href={`/${locale}#top`}
-          >
-            <UserRound aria-hidden="true" className="h-4 w-4" />
-            {t("nav.login")}
-          </Link>
-          <Link
-            className="hidden h-10 items-center gap-2 rounded-full border border-lychee/40 bg-lychee/10 px-3 text-sm font-semibold text-lychee transition hover:bg-lychee/20 2xl:inline-flex 2xl:px-4"
             href={`/${locale}/me/demo-login`}
           >
+            <UserRound aria-hidden="true" className="h-4 w-4" />
             {t("nav.demoLogin")}
           </Link>
           <Link

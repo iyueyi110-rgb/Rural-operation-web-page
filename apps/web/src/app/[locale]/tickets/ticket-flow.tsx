@@ -1,10 +1,10 @@
 "use client"
 
-import { CalendarDays, CheckCircle2, CircleAlert, Ticket } from "lucide-react"
+import { CheckCircle2, Ticket } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
 
-import { FieldLabel, InlineNotice, PanelTitle } from "@web/components/subpage-ui"
+import { FieldLabel, InlineNotice } from "@web/components/subpage-ui"
 import {
   quantityOptions,
   ticketDateOptions,
@@ -95,9 +95,7 @@ export function TicketFlow() {
     <MasterDetailLayout
       master={
         <>
-          <PanelTitle icon={<Ticket aria-hidden="true" className="h-4 w-4" />}>{t("list.eyebrow")}</PanelTitle>
-          <h2 className="mt-3 break-words text-3xl font-extrabold">{t("list.title")}</h2>
-          <p className="mt-3 break-words text-sm leading-7 text-ink/68">{t("list.body")}</p>
+          <h2 className="break-words text-3xl font-extrabold">{t("list.title")}</h2>
 
           <div className="mt-6 grid gap-4">
             {ticketProducts.map((product) => {
@@ -117,7 +115,6 @@ export function TicketFlow() {
                     </div>
                     <div className="rounded-md bg-rice px-3 py-2 text-right">
                       <div className="text-lg font-extrabold text-lychee">{t(product.priceKey)}</div>
-                      <div className="text-xs text-ink/52">{t("card.price")}</div>
                     </div>
                   </div>
 
@@ -126,7 +123,6 @@ export function TicketFlow() {
                   <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
                     <div className="rounded-md bg-rice p-3">
                       <div className="text-sm font-bold">{t(product.stockKey)}</div>
-                      <div className="mt-1 text-xs text-ink/52">{t("card.stock")}</div>
                     </div>
                     <button
                       className={
@@ -148,8 +144,7 @@ export function TicketFlow() {
       }
       detail={
         <>
-          <PanelTitle icon={<CalendarDays aria-hidden="true" className="h-4 w-4" />} tone="lychee">{t("form.eyebrow")}</PanelTitle>
-          <h2 className="mt-3 break-words text-2xl font-extrabold">{t("form.title")}</h2>
+          <h2 className="break-words text-2xl font-extrabold">{t("form.title")}</h2>
 
           <div className="mt-5 grid gap-4">
             <FieldLabel label={t("form.dateLabel")}>
@@ -210,13 +205,7 @@ export function TicketFlow() {
             </dl>
           </div>
 
-          <div className="mt-5 rounded-md border border-stone p-4">
-            <div className="flex items-center gap-2 text-sm font-bold">
-              <CircleAlert aria-hidden="true" className="h-4 w-4 text-water" />
-              {t("notice.title")}
-            </div>
-            <p className="mt-2 break-words text-sm leading-6 text-ink/66">{t("notice.body")}</p>
-          </div>
+          <InlineNotice className="mt-5">{t("notice.body")}</InlineNotice>
 
           {submitError ? <InlineNotice className="mt-4" tone="danger">{t("messages.submitFailed")}</InlineNotice> : null}
 
@@ -240,10 +229,8 @@ export function TicketFlow() {
                 <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
                 {t("order.title")}
               </div>
-              <p className="mt-2 text-sm leading-6 text-ink/70">{t("order.body")}</p>
               <div className="mt-4 rounded-md bg-white p-3 text-sm">
-                <div className="font-bold">{t("order.status")}</div>
-                <div className="mt-1 text-ink/62">{order.status === "paid" ? "已完成演示支付" : "待演示支付"}</div>
+                <div className="font-bold">{order.status === "paid" ? t("order.paid") : t("order.pending")}</div>
                 <div className="mt-2 font-semibold">{t("order.idLabel")}: {order.id}</div>
               </div>
               <DemoPaymentDialog

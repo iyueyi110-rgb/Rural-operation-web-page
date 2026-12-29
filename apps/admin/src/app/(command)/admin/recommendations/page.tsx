@@ -1,6 +1,7 @@
 "use client"
 
-import { RefreshCw, Sparkles } from "lucide-react"
+import { adminCopy } from "@admin/lib/admin-copy"
+import { RefreshCw } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
 import {
@@ -12,9 +13,9 @@ import { fetchAdminApi } from "@admin/lib/admin-api"
 type RecommendationStatus = "draft" | "approved" | "executed"
 
 const tabs: Array<{ value: RecommendationStatus; label: string }> = [
-  { value: "draft", label: "待审核" },
-  { value: "approved", label: "已通过" },
-  { value: "executed", label: "已执行" },
+  { value: "draft", label: adminCopy.recommendations.review },
+  { value: "approved", label: adminCopy.recommendations.approved },
+  { value: "executed", label: adminCopy.recommendations.executed },
 ]
 
 export default function RecommendationsPage() {
@@ -32,7 +33,7 @@ export default function RecommendationsPage() {
       )
       setItems(result.data)
     } catch {
-      setError("运营建议没有加载成功，请确认前台 API 已启动后再刷新。")
+      setError(adminCopy.recommendations.failed)
     } finally {
       setLoading(false)
     }
@@ -46,13 +47,11 @@ export default function RecommendationsPage() {
     <div className="-m-4 min-h-screen bg-[#0b1411] p-4 text-white sm:-m-6 sm:p-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-300">
-            <Sparkles aria-hidden="true" className="h-4 w-4" />
-            Review Suggestions
-          </div>
-          <h1 className="mt-2 text-3xl font-extrabold">运营建议审核</h1>
+          <h1 className="text-3xl font-extrabold">
+            {adminCopy.recommendations.title}
+          </h1>
           <p className="mt-2 text-sm text-white/50">
-            查看建议依据、行动步骤和预期影响。通过后也只允许执行系统内部白名单动作，高风险操作仍需人工确认。
+            {adminCopy.recommendations.limits}
           </p>
         </div>
         <button
@@ -65,12 +64,12 @@ export default function RecommendationsPage() {
             aria-hidden="true"
             className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
           />
-          刷新
+          {adminCopy.common.refresh}
         </button>
       </header>
 
       <div
-        aria-label="运营建议状态"
+        aria-label={adminCopy.recommendations.tabs}
         className="mt-6 flex flex-wrap gap-2"
         role="tablist"
       >
@@ -94,17 +93,22 @@ export default function RecommendationsPage() {
 
       <section className="mt-5 rounded-xl bg-[#14211d] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
         {error ? (
-          <p className="mb-4 rounded-md bg-red-400/10 px-3 py-2 text-sm font-semibold text-red-200">
+          <p
+            role="alert"
+            className="rounded-md bg-red-400/10 px-3 py-2 text-sm font-semibold text-red-200"
+          >
             {error}
           </p>
         ) : null}
         {loading && !items.length ? (
-          <p className="text-sm font-semibold text-white/45">
-            正在加载运营建议...
+          <p role="status" className="text-sm font-semibold text-white/70">
+            {adminCopy.common.loading}
           </p>
-        ) : (
+        ) : error && !items.length ? null : (
           <RecommendationReviewPanel
-            emptyLabel={`没有${tabs.find((tab) => tab.value === status)?.label ?? ""}的运营建议，可切换状态或稍后刷新。`}
+            emptyLabel={adminCopy.recommendations.emptyByStatus(
+              tabs.find((tab) => tab.value === status)?.label ?? "",
+            )}
             items={items}
             onReviewed={loadItems}
           />

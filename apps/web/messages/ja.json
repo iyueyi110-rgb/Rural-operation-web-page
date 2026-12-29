@@ -1,88 +1,81 @@
 {
   "metadata": {
     "home": {
-      "title": "果樹を里親にして、その後の手入れを見る｜走馬村",
-      "description": "里親申込、手入れタスク、審査、権益受取を確認できる農村果樹里親プロダクト Demo。"
+      "title": "ライチの木のオーナー｜走馬村",
+      "description": "走馬村でライチの木を選び、手入れの記録や収穫の予定を確認できます。"
     },
     "demo": {
-      "title": "LZ-018 里親履行 3 分デモ｜走馬村",
-      "description": "LZ-018 を通じて、里親申込、手入れタスク、人手審査、権益、例外処理を確認します。"
+      "title": "LZ-018 オーナー体験デモ｜走馬村",
+      "description": "LZ-018 を例に、申込から手入れ、審査、特典の受け取りまでを紹介します。"
     },
     "explore": {
-      "title": "走馬村を散策",
-      "description": "走馬村の歴史、天気、四境マップを巡る第2階層の散策ページ。"
+      "title": "村の案内｜走馬村",
+      "description": "走馬嶺の道標や村の歴史、四境の地図を紹介します。"
     },
     "routes": {
-      "title": "走馬村ルート生成｜説明可能な行程",
-      "description": "滞在時間、来訪者、天気に合わせて走馬村の四境ルートを生成します。"
+      "title": "ルート作成｜走馬村",
+      "description": "同行者や天候、滞在時間に合わせて散策ルートを選べます。"
     },
     "booking": {
-      "title": "走馬村中庭予約",
-      "description": "中庭の在庫、日付、人数、予約注意事項、支払い待ち確認を表示します。"
+      "title": "中庭の予約｜走馬村",
+      "description": "中庭の料金、空き日程、定員を確認できます。"
     },
     "feedback": {
-      "title": "走馬村フィードバック",
-      "description": "内容、サービス、施設、支払いなどのフィードバックを送信し、追跡可能なチケットを作成します。"
+      "title": "ご意見｜走馬村",
+      "description": "案内や接客、設備、注文についてのご意見をお寄せください。"
     },
     "trees": {
-      "title": "走馬村ライチ樹里親",
-      "description": "里親可能なライチ樹、曖昧位置、権益、成長記録を表示します。"
+      "title": "ライチの木のオーナー｜走馬村",
+      "description": "ライチの品種や樹齢、料金、収穫特典を比較できます。"
     },
     "tickets": {
-      "title": "走馬村チケット",
-      "description": "チケットと活動の予約商品を表示します。"
+      "title": "チケット予約｜走馬村",
+      "description": "料金、日程、空き状況を確認できます。"
     },
     "me": {
-      "title": "走馬村マイページ",
-      "description": "予約、里親、チケット注文の占位一覧を表示します。"
+      "title": "マイページ｜走馬村",
+      "description": "オーナー登録、注文、予約の履歴を確認できます。"
     },
     "privacy": {
-      "title": "走馬村プライバシー",
-      "description": "同意とプライバシー管理項目を表示します。"
+      "title": "プライバシー｜走馬村",
+      "description": "データの利用目的を確認し、同意の設定を変更できます。"
     },
     "products": {
-      "title": "走馬村プロダクト予約｜オフライン確認注文",
-      "description": "走馬村の商品、ギフト、村の食事サービスを閲覧し、オフライン確認注文を送信します。"
+      "title": "農産物の予約｜走馬村",
+      "description": "農産物やお土産、食事の予約は、担当者の確認後に確定します。"
     },
     "calendar": {
-      "title": "Zouma Farming Calendar",
-      "description": "View Zouma Village farming activities by solar term and season."
+      "title": "農作業カレンダー｜走馬村",
+      "description": "二十四節気に沿ってライチとリュウガンの栽培、収穫、加工の予定を確認できます。"
     },
     "activities": {
-      "title": "走馬村アクティビティ",
-      "description": "ライチ収穫食育祭、中庭イベント、研学ワークショップ、共居体験の予約を表示します。"
+      "title": "村のイベント｜走馬村",
+      "description": "収穫体験や食育教室、中庭での催しの日時と場所を確認できます。"
+    },
+    "renovation": {
+      "title": "村の改修計画｜走馬村",
+      "description": "東屋や中庭、河岸の改修例と概算費用を紹介します。"
     }
   },
   "trees": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "果樹里親段階"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Tree Adoption",
-      "title": "樹を見てから、里親になるか決める",
-      "body": "樹プロフィール、手入れ記録、里親権益を確認できます。この Demo は見本の注文だけを作成し、実際の支払いは行いません。"
-    },
-    "guardrail": {
-      "locationTitle": "曖昧位置のみ",
-      "locationBody": "精確な GPS は公開しません。",
-      "paymentTitle": "支払い未接続",
-      "paymentBody": "現在は支払い待ち確認のみ表示します。"
+      "title": "ライチの木のオーナー",
+      "body": "場所は果樹園の区画まで表示します。デモのため請求はありません。"
     },
     "list": {
-      "eyebrow": "里親可能な樹",
-      "title": "現在里親になれるライチ樹を見る",
-      "body": "各樹に樹齢、健康状態、おおよその場所、最近の手入れ記録があります。",
       "species": "品種",
       "age": "樹齢",
       "ageValue": "{count} 年",
       "health": "健康",
-      "select": "この樹を見る",
-      "selected": "表示中"
+      "select": "この木を選ぶ",
+      "selected": "選択中"
     },
     "availability": {
-      "available": "里親可",
-      "limited": "里親可",
+      "available": "募集中",
+      "limited": "残りわずか",
       "maintenance": "養護観察中"
     },
     "health": {
@@ -92,30 +85,23 @@
       "poor": "要養護"
     },
     "profile": {
-      "eyebrow": "樹プロフィール",
-      "planTitle": "里親プラン",
-      "selectCta": "この樹の里親になる",
+      "eyebrow": "木の記録",
+      "planTitle": "オーナープラン",
+      "selectCta": "プランを見る",
       "fireMemoryTitle": "山火事の記憶",
-      "fireMemoryEmpty": "運営側の山火事記録はまだ入力されていません。",
       "newShootsTitle": "新芽記録",
-      "newShootsEmpty": "運営側の新芽記録はまだ入力されていません。",
       "growthPhotosTitle": "成長写真",
       "growthPhotoAlt": "{name} 成長写真 {index}",
-      "growthPhotosEmpty": "成長写真はまだありません。運営担当が追加すると表示されます。",
       "fruitDestinationTitle": "果実の行き先",
-      "fruitDestinationFallback": "運営側が今回の収穫果実の行き先を記録しました。",
-      "fruitDestinationEmpty": "果実の行き先記録はまだありません。収穫後に運営担当が追加します。",
-      "careLogsEmpty": "手入れ記録はまだありません。審査済みの手入れタスクがここに表示されます。"
+      "careLogsEmpty": "承認済みの手入れ記録はありません"
     },
     "experience": {
       "environment": {
-        "eyebrow": "果樹園の微気候",
-        "title": "樹下の環境",
-        "description": "LoRa のリアルタイム値を優先し、切断時や整備中は季節の気候基準値へ切り替えます。",
+        "title": "果樹園の環境",
         "status": {
-          "loading": "センサー読取中",
-          "active": "LoRa リアルタイム",
-          "warning": "センサー切断",
+          "loading": "読み込み中",
+          "active": "計測中",
+          "warning": "センサーはオフラインです",
           "inactive": "機器整備中"
         },
         "metrics": {
@@ -124,13 +110,12 @@
           "lightIntensity": "日照強度"
         },
         "progressAria": "{label}の指標",
-        "baselineNote": "接続が戻るまで、走馬村の季節別気候基準値を表示します。",
-        "inactiveNote": "機器整備中のため、基準指標をグレー表示しています。"
+        "baselineNote": "走馬村の同時期の過去の基準値を表示しています。",
+        "inactiveNote": "現在の測定値はありません",
+        "baseline": "基準値"
       },
       "rights": {
-        "eyebrow": "Adoption Rights",
-        "title": "里親権益の受取状況",
-        "description": "収穫、来訪、樹名札、配送の権益を受け取れる状態か確認します。",
+        "title": "オーナー特典",
         "state": {
           "unlocked": "有効",
           "locked": "支払い待ち",
@@ -139,49 +124,46 @@
         "cards": {
           "harvestQuota": {
             "title": "最低収穫保証",
-            "body": "今期は {quota} の収穫量または同等の農産物を保証します。"
+            "body": "契約期間ごとにライチ {quota} 以上、または同額相当の農産物。"
           },
           "onsiteBooking": {
-            "title": "現地収穫予約",
-            "body": "収穫期の優先時間枠を選択できます。"
+            "title": "収穫の優先予約",
+            "body": "収穫期には時間帯を優先的に選べます。"
           },
           "nameplate": {
-            "title": "専用樹名札",
-            "body": "里親樹に名前とメッセージを加えられます。"
+            "title": "オリジナルの樹名札",
+            "body": "名前とメッセージを入れられます。"
           },
           "coldChain": {
             "title": "低温配送",
-            "body": "来村できない場合は収穫後の低温配送を選べます。"
+            "body": "収穫を代行し、冷蔵便でお届けします。"
           }
         },
-        "lockedNote": "現在は支払い待ちの Demo 状態のため、まだ権益を受け取れません。",
-        "previewNote": "里親プランを確認すると、含まれる権益を確認できます。"
+        "lockedNote": "デモ決済後に受け取れます。"
       },
       "growth": {
-        "eyebrow": "Growth Timeline",
-        "title": "ライチが実るまで",
-        "description": "横にスワイプして、開花、結実、成熟、収穫の変化を確認できます。",
+        "title": "ライチの成長過程",
         "timelineAria": "ライチの成長段階",
         "stages": {
           "flowering": {
             "label": "開花",
             "body": "花序が開き、受粉を待ちます。",
-            "detail": "温湿度と降雨を観察し、樹冠の通風を保って花序を守ります。"
+            "detail": "気温、湿度、雨量を確認し、枝葉の風通しを保ちます。"
           },
           "fruiting": {
             "label": "結実",
-            "body": "幼果が安定期に入ります。",
-            "detail": "幼果密度、枝の負荷、土壌水分に合わせて養護を調整します。"
+            "body": "小さな実がつきます。",
+            "detail": "枝ごとの実の数や重さ、土の水分を確認します。"
           },
           "ripening": {
             "label": "成熟",
-            "body": "果皮が色づき、糖度が上がります。",
-            "detail": "日照、果色、天気を見ながら収穫予約と品質記録を準備します。"
+            "body": "皮が赤くなり、甘みが増します。",
+            "detail": "日照や実の色、天候を見て収穫日を決めます。"
           },
           "harvest": {
             "label": "収穫",
-            "body": "成熟果を摘み、権益を実現します。",
-            "detail": "予約時間に現地収穫するか、低温配送を選び、果実の行き先を記録します。"
+            "body": "収穫できる時期です。",
+            "detail": "予約した時間に収穫するか、冷蔵配送を選べます。"
           }
         }
       }
@@ -189,17 +171,17 @@
     "plans": {
       "seasonal": {
         "label": "一季",
-        "body": "初回体験向けの成長記録付きプラン。"
+        "body": "成長記録と収穫1回。"
       },
       "annual": {
         "label": "年間",
-        "body": "長期記録、活動、証書を含むプラン。"
+        "body": "季節のお知らせ、手入れ記録、イベント、証明書。"
       }
     },
     "rights": {
-      "title": "権益",
-      "harvestBox": "季節の収穫ギフト",
-      "careUpdates": "養護記録と写真",
+      "title": "オーナー特典",
+      "harvestBox": "旬の収穫セットまたは同額相当の農産物",
+      "careUpdates": "季節ごとの手入れ記録と写真",
       "certificate": "電子証書",
       "farmEvent": "農園活動優先",
       "familyClass": "親子教室優先"
@@ -209,84 +191,82 @@
       "spring": {
         "date": "2026年3月",
         "title": "春芽観察",
-        "body": "新芽は安定しています。"
+        "body": "新芽は順調に伸び、葉の色も均一でした。"
       },
       "pruning": {
         "date": "2026年4月",
         "title": "軽剪定",
-        "body": "通風枝を整理しました。"
+        "body": "混み合った枝を間引き、樹形を保ちました。"
       },
       "photo": {
         "date": "2026年6月",
         "title": "写真更新",
-        "body": "プロフィール写真を更新しました。"
+        "body": "証明書用に樹冠、幹、果樹園の写真を追加しました。"
       },
       "flower": {
         "date": "2026年4月",
         "title": "花期観察",
-        "body": "花序は良好です。"
+        "body": "花穂の生育は良好で、親子教室での観察に適しています。"
       },
       "care": {
         "date": "2026年5月",
         "title": "養護観察",
-        "body": "里親確認を一時停止しています。"
+        "body": "経過観察中は申し込みを休止します。"
       },
       "note": {
         "date": "2026年6月",
         "title": "維持メモ",
-        "body": "次回確認後に再開します。"
+        "body": "再確認後の募集再開を勧めます。"
       }
     },
     "agreement": {
-      "title": "同意確認",
-      "body": "里親権益、手入れ記録の更新頻度、収穫方法、この Demo で実際の支払いが発生しないことを理解しました。"
+      "title": "オーナー規約",
+      "body": "特典、手入れ記録の更新頻度、収穫方法を確認しました。デモのため請求はありません。"
     },
     "messages": {
-      "unavailable": "この樹は現在里親になれません。一覧に戻って別の樹を選んでください。",
-      "needAgreement": "同意内容を読み、チェックしてからこの樹の里親になってください。",
-      "submitFailed": "里親注文を作成できませんでした。通信状態を確認して再送信してください。"
+      "unavailable": "申し込みできません。別の木を選んでください。",
+      "submitFailed": "申し込めませんでした。もう一度お試しください。"
     },
     "form": {
-      "confirm": "この樹の里親になる",
-      "confirming": "里親注文を作成中"
+      "confirm": "申し込む",
+      "confirming": "送信中"
     },
     "order": {
-      "title": "Demo の里親注文を作成しました",
-      "body": "支払い待ちの Demo 状態です。実際の課金や注文は発生しません。",
-      "status": "注文状態：支払い待ち",
-      "paymentStatus": "支払い：未接続",
-      "paymentEntry": "支払い未接続",
-      "idLabel": "里親注文番号",
-      "createdAtLabel": "作成時刻"
+      "title": "デモの申し込みを受け付けました",
+      "paymentStatus": "デモ決済待ち",
+      "idLabel": "申込番号",
+      "createdAtLabel": "作成時刻",
+      "amount": "注文金額",
+      "activated": "登録済み"
     },
     "trees": {
       "lz018": {
         "name": "雲荔 018",
-        "species": "妃子笑ライチ",
-        "summary": "Demo には樹プロフィールと手入れ記録が揃っています。",
-        "location": "北側果樹園、精確座標は非公開。",
+        "species": "妃子笑",
+        "summary": "3月は新芽が順調に伸び、4月に混み合った枝を間引きました。",
+        "location": "荔田共生境の北側の果樹園、村道付近",
         "imageAlt": "雲荔 018、樹齢12年の妃子笑ライチ樹",
         "prices": {
-          "seasonal": "¥399",
-          "annual": "¥999"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz026": {
         "name": "雲荔 026",
-        "species": "桂味ライチ",
-        "summary": "手入れ記録に親子向け食育活動の説明があります。",
-        "location": "中央果樹園、教室動線付近。",
+        "species": "桂味",
+        "summary": "4月は花房の生育がよく、親子教室での観察に適しています。",
+        "location": "荔田共生境の中央の果樹園、食育教室付近",
         "imageAlt": "雲荔 026、樹齢8年の桂味ライチ樹",
         "prices": {
-          "seasonal": "¥359",
-          "annual": "¥899"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz041": {
         "name": "雲荔 041",
-        "species": "老樹ライチ",
-        "summary": "老樹のため観察中です。",
-        "location": "南側老樹区、座標は内部利用のみ。",
+        "species": "ライチの老木",
+        "summary": "古木の経過観察中のため、募集を休止しています。",
+        "location": "荔田共生境の南側の古木区画",
         "imageAlt": "雲荔 041、観察中の樹齢23年の古いライチ樹",
         "prices": {
           "seasonal": "未定",
@@ -296,20 +276,20 @@
     },
     "shipment": {
       "title": "収穫代行と配送",
-      "body": "樹木ページから収穫日時と配送先を送信できます。公開表示では連絡先と住所をマスクします。",
-      "enableLabel": "収穫代行と配送を希望する",
+      "body": "配送状況では電話番号と住所の一部を非表示にします。",
+      "enableLabel": "収穫と配送を依頼する",
       "dateLabel": "収穫日",
       "timeSlotLabel": "時間帯",
       "guestCountLabel": "人数",
       "recipientNameLabel": "受取人",
       "recipientPhoneLabel": "電話番号",
       "recipientAddressLabel": "配送先住所",
-      "submit": "配送依頼を送信",
+      "submit": "依頼を送信",
       "submitting": "送信中",
-      "success": "配送依頼を作成しました。運営が収穫と物流を確認します。",
-      "failed": "依頼を作成できませんでした。入力内容と通信状態を確認して再送信してください。",
+      "success": "依頼を受け付けました。収穫と配送の確認待ちです。",
+      "failed": "入力内容を確認し、再送信してください。",
       "destination": "収穫代行と配送",
-      "destinationNote": "利用者が樹木ページで収穫代行と配送を選択しました。",
+      "destinationNote": "指定の住所に配送します。",
       "statusTitle": "物流状態",
       "courier": "配送会社",
       "trackingNumber": "追跡番号",
@@ -323,61 +303,49 @@
   },
   "tickets": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "チケット MVP"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Tickets",
-      "title": "チケットと活動の予約占位",
-      "body": "実決済と核销接続前の商品構造を表示します。"
-    },
-    "card": {
-      "price": "価格",
-      "stock": "在庫",
-      "pendingPayment": "支払い未接続"
+      "title": "チケット予約"
     },
     "notice": {
-      "title": "予約説明",
-      "body": "現在は実際のチケットコードを発行しません。"
+      "body": "デモのため、請求や入場コードの発行はありません。架空の携帯番号をご利用ください。"
     },
     "products": {
       "ancientRoad": {
         "scene": "古道",
-        "name": "音声ガイド券",
-        "summary": "ガイド機器と茶休憩の占位。",
+        "name": "古道の音声ガイド券",
+        "summary": "沿道の解説とお茶の席の予約が含まれます。",
         "price": "¥39 から",
-        "stock": "毎日40枠"
+        "stock": "1日40名"
       },
       "lycheeClass": {
         "scene": "荔田",
-        "name": "親子ライチ食育",
-        "summary": "樹プロフィールと加工体験。",
+        "name": "親子ライチ教室",
+        "summary": "ライチの木を観察し、収穫や加工を体験します。",
         "price": "¥98 から",
-        "stock": "週末残り少ない"
+        "stock": "週末は残りわずか"
       },
       "resilienceWorkshop": {
         "scene": "韧谷",
-        "name": "雨洪工坊",
-        "summary": "水安全と生態修復课程。",
+        "name": "雨と洪水のワークショップ",
+        "summary": "水辺の安全と自然環境の再生を学ぶ団体向けの講座です。",
         "price": "¥128 から",
-        "stock": "団体予約"
+        "stock": "団体予約制"
       }
     },
     "list": {
-      "eyebrow": "予約可能商品",
-      "title": "チケットまたは活動を選択",
-      "body": "現在は商品占位です。後続で実在庫と核销コードに接続します。",
-      "select": "予約を選択",
+      "title": "チケットと講座",
+      "select": "選択",
       "selected": "選択済み"
     },
     "form": {
-      "eyebrow": "予約情報",
-      "title": "日付と枚数を選択",
+      "title": "予約内容",
       "dateLabel": "日付",
       "quantityLabel": "枚数",
       "quantityValue": "{count} 枚",
-      "confirm": "予約を確認",
-      "confirming": "予約注文を作成中"
+      "confirm": "デモ予約を送信",
+      "confirming": "送信中"
     },
     "summary": {
       "title": "注文概要",
@@ -386,14 +354,13 @@
       "quantity": "枚数"
     },
     "order": {
-      "title": "予約を作成しました",
-      "body": "チケット予約注文は支払い待ちです。現在支払いは未接続です。",
-      "status": "注文状態：支払い待ち",
-      "paymentEntry": "支払い入口は未接続",
-      "idLabel": "注文番号"
+      "title": "予約を送信しました",
+      "idLabel": "注文番号",
+      "pending": "デモ決済待ち",
+      "paid": "デモ決済済み"
     },
     "messages": {
-      "submitFailed": "予約送信に失敗しました。もう一度お試しください。"
+      "submitFailed": "予約できませんでした。再度お試しください。"
     },
     "dates": {
       "jun21": "2026年6月21日",
@@ -403,51 +370,42 @@
   },
   "me": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "マイページ MVP"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Member Center",
-      "title": "注文と里親記録を見る",
-      "body": "ログイン後、Demo 注文、里親樹、手入れ記録、里親権益の状態を確認できます。"
+      "title": "マイページ"
     },
     "orders": {
       "booking": {
         "type": "中庭予約",
         "title": "岭上共居院 · 支払い待ち",
-        "status": "支払い未接続",
+        "status": "決済待ち",
         "date": "2026年6月20日"
       },
       "tree": {
-        "type": "果樹里親",
+        "type": "オーナー登録",
         "title": "雲荔 018 · 一季",
         "status": "支払い待ち",
         "date": "2026年6月12日"
       },
       "ticket": {
         "type": "チケット",
-        "title": "雨洪工坊 · 占位",
+        "title": "雨水対策ワークショップ・前売り",
         "status": "未使用",
         "date": "未定"
       }
     },
-    "reminder": {
-      "title": "ライチ収穫期のお知らせ",
-      "body": "現在はアプリ内バナーで通知します。里親ユーザーは収穫期前に管理ログ、活動予約、現地引換案内を確認できます。"
-    },
     "lookup": {
-      "title": "マイ里親記録",
-      "initialMessage": "里親登録時の電話番号を入力してください。システムはマスク済み情報で検索します。",
-      "found": "里親記録が見つかりました。",
-      "empty": "一致する里親記録はありません。電話番号を確認して再検索してください。",
-      "failed": "里親記録を読み込めませんでした。通信状態を確認して再検索してください。",
-      "phonePlaceholder": "電話番号を入力",
+      "title": "オーナー登録の検索",
+      "empty": "該当なし。電話番号をご確認ください。",
+      "failed": "検索できませんでした。再試行してください。",
+      "phonePlaceholder": "登録時の電話番号",
       "loading": "検索中",
-      "submit": "里親記録を見る",
+      "submit": "検索",
       "tree": "樹木",
       "plan": "プラン",
       "status": "状態",
-      "noShipment": "収穫代行の物流記録はまだありません。依頼後にここで確認できます。",
+      "noShipment": "配送記録はありません",
       "shipmentTitle": "収穫代行物流",
       "signed": "受領済み",
       "harvestBooking": "収穫予約：{date} / {status}",
@@ -456,446 +414,361 @@
         "picking": "収穫中",
         "shipping": "配送中",
         "delivered": "配達済み"
+      },
+      "booking": {
+        "pending": "確認待ち",
+        "completed": "完了",
+        "confirmed": "確定",
+        "cancelled": "キャンセル済み"
       }
     },
     "dashboard": {
-      "loading": "注文と里親記録を読み込んでいます。",
-      "loginTitle": "ログインして注文と里親記録を見る",
-      "loginBody": "現在ログインしていません。電話番号でログインすると、Demo 注文、里親樹、里親権益を確認できます。",
-      "loginAction": "ホームに戻ってログイン",
-      "emptyTitle": "注文や里親記録はまだありません",
-      "emptyBody": "樹の里親になると、樹プロフィール、手入れ記録、里親権益がここに表示されます。",
-      "emptyAction": "里親可能な樹を見る",
-      "adoptionType": "果樹里親",
-      "viewCare": "手入れ記録を見る"
+      "loading": "読み込み中",
+      "loginTitle": "ログインすると今回のデモ注文を確認できます",
+      "loginAction": "デモログイン",
+      "emptyTitle": "注文・登録はありません",
+      "emptyAction": "木を選ぶ",
+      "adoptionType": "オーナー登録",
+      "viewCare": "お世話タスク",
+      "states": {
+        "pending_payment": "デモ決済待ち",
+        "cancelled": "キャンセル済み",
+        "active": "登録中",
+        "benefit_pending": "特典受取手続き中",
+        "fulfilled": "特典受取済み",
+        "renewal_pending": "更新審査待ち",
+        "renewed": "更新承認済み",
+        "expired": "期限切れ",
+        "refund_requested": "返金受付待ち",
+        "refund_reviewing": "返金審査中",
+        "refunded": "デモ返金承認済み",
+        "refund_rejected": "返金却下",
+        "paid": "デモ決済済み",
+        "pending": "確認待ち",
+        "confirmed": "確定",
+        "completed": "完了",
+        "pending_confirmation": "確認待ち"
+      },
+      "types": {
+        "courtyard_booking": "中庭予約",
+        "ticket_order": "チケット",
+        "tree_adoption": "オーナー登録",
+        "product_order": "農産物の予約",
+        "activity_booking": "イベント予約"
+      }
+    },
+    "login": {
+      "title": "デモログイン",
+      "action": "ログイン",
+      "busy": "ログイン中",
+      "failed": "ログインできませんでした。再試行してください。",
+      "notice": "電話番号は不要です。ログインごとに新しいデモアカウントが作成されます。"
+    },
+    "sample": {
+      "water": "今月の水やり",
+      "waterNote": "朝に水をやり、土の湿り具合と葉の状態を記録します。",
+      "photo": "今週の成長写真",
+      "photoNote": "樹冠、新芽、果実のいずれかを撮影します。",
+      "diary": "お世話日記",
+      "diaryNote": "天気や葉、実の変化を記録します。",
+      "watered": "朝の水やり",
+      "shared": "成長記録を共有",
+      "redeemed": "ライチの絵はがきに交換",
+      "postcard": "走馬村のライチ絵はがき",
+      "postcardNote": "次の来村時に1セット受け取れます。",
+      "tea": "果樹園のティータイム券",
+      "teaNote": "村内イベントのティータイムに1回使えます。",
+      "term": "小暑",
+      "event": "小暑の果実ケア週間",
+      "eventNote": "水やり、撮影、日記でボーナスポイントを獲得できます。"
     }
   },
   "privacy": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "プライバシー MVP"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "同意項目占位",
-      "body": "プライバシー、データ収集、AI 処理同意を表示します。"
+      "title": "プライバシー設定"
     },
     "items": {
       "policy": {
         "title": "プライバシー方針",
-        "body": "方針バージョンと確認状態を表示します。",
-        "status": "確認済み"
+        "body": "プライバシーポリシーへの同意を記録します。",
+        "status": "同意記録"
       },
       "data": {
         "title": "データ収集",
-        "body": "行程、予約、フィードバックデータ範囲を説明します。",
+        "body": "旅行の希望条件、予約情報、ご意見の内容が対象です。",
         "status": "管理可"
       },
       "ai": {
         "title": "AI 処理",
-        "body": "AI 入力は先に匿名化します。",
+        "body": "ルート提案やご意見の分類に外部AIを使う場合があります。ご意見から検出した携帯番号と座標は伏せます。",
         "status": "既定オフ"
       },
       "location": {
         "title": "位置情報",
-        "body": "ルートと樹木档案では区域レベルの位置を使い、精密座標は外部 AI に送信しません。",
+        "body": "ルートと樹木の記録にはおおよその位置だけを使い、正確な座標は外部AIに送りません。",
         "status": "撤回可"
       }
-    }
+    },
+    "loginRequired": "同意設定の変更にはログインが必要です。",
+    "grant": "同意する",
+    "revoke": "同意を取り消す",
+    "grantLabel": "{item}に同意する",
+    "revokeLabel": "{item}への同意を取り消す",
+    "saving": "保存中",
+    "grantedAt": "同意済み · {date}",
+    "revokedAt": "取り消し済み · {date}"
   },
   "common": {
     "back": "戻る",
-    "loading": "走馬村の内容を準備しています",
-    "errorTitle": "ページを読み込めませんでした",
-    "errorBody": "しばらくしてからもう一度お試しください。",
+    "loading": "読み込み中…",
+    "errorTitle": "ページを読み込めません",
+    "errorBody": "通信環境をご確認ください。",
     "retry": "再読み込み",
-    "updatedAt": "{date} 更新"
+    "updatedAt": "{date} 更新",
+    "offline": "オフラインのため、最新の情報と異なる場合があります。",
+    "noScript": "一部の機能には JavaScript が必要です。",
+    "notFound": "ページが見つかりません",
+    "backHome": "ホームへ"
   },
   "demoPayment": {
-    "prepareFailed": "Demo 支払いを開始できませんでした。通信状態を確認してもう一度開いてください。",
-    "confirmFailed": "Demo 支払い状態を更新できませんでした。通信状態を確認して再度確認してください。",
-    "paid": "Demo 支払い状態を更新しました",
-    "preparing": "Demo の説明を開いています",
-    "open": "Demo 支払いの説明を見る",
-    "dialogTitle": "Demo 支払いの確認",
+    "prepareFailed": "デモ決済を開始できません。再試行してください。",
+    "confirmFailed": "決済未確認です。注文をご確認ください。",
+    "paid": "デモ決済完了",
+    "preparing": "準備中",
+    "open": "デモ決済",
+    "dialogTitle": "デモ決済の確認",
     "close": "閉じる",
-    "warningTitle": "Demo モード：確認後はローカルの Demo 状態だけを更新し、課金や実取引は発生しません",
-    "warningBody": "続行すると注文が「Demo 支払い完了」と表示され、後続フローを確認できます。",
-    "amount": "支払い金額",
+    "warningTitle": "デモ注文の状態のみ更新され、請求は発生しません。",
+    "amount": "デモ金額",
     "orderId": "注文番号",
-    "success": "Demo 支払いが完了し、注文状態を更新しました。",
-    "confirming": "Demo 状態を更新中",
-    "confirm": "確認して Demo 状態を更新"
+    "confirming": "確認中",
+    "confirm": "デモ決済を確定"
   },
   "home": {
     "nav": {
-      "homeAria": "上部へ戻る",
-      "aria": "ホームナビゲーション",
+      "homeAria": "走馬村のホームへ",
+      "aria": "メインメニュー",
       "mark": "走",
       "brand": "走馬村",
-      "demo": "3 分デモ",
+      "demo": "3分デモ",
       "demoLogin": "デモログイン",
-      "realms": "四境",
+      "realms": "四境マップ",
       "weather": "天気",
       "routes": "ルート",
-      "booking": "中庭",
+      "booking": "中庭予約",
       "tickets": "チケット",
-      "adoption": "里親",
+      "adoption": "ライチの木",
       "me": "マイページ",
       "privacy": "プライバシー",
-      "login": "ログイン",
-      "start": "開始",
-      "products": "商品",
-      "calendar": "Calendar",
+      "villager": "村民ログイン",
+      "feedback": "ご意見",
+      "start": "村の案内",
+      "calendar": "農作業暦",
       "more": "その他",
-      "menu": "ナビゲーションを開く",
-      "closeMenu": "ナビゲーションを閉じる",
+      "menu": "メニュー",
+      "closeMenu": "メニューを閉じる",
       "activities": "イベント",
-      "interactions": "インタラクション"
+      "interactions": "タスク"
     },
     "hero": {
-      "badge": "農村果樹里親プロダクト Demo",
-      "title": "一本の樹の里親になり、その後の成長を見る",
-      "subtitle": "里親申込から手入れまで、タスク、審査、権益受取を記録します。",
-      "primaryCta": "里親可能な樹を見る",
-      "secondaryCta": "Demo フローを見る",
-      "imageAlt": "走馬村の鳥瞰",
-      "startBrowsing": "散策を始める",
-      "videoAlt": "龍渓河、山稜、走馬村の田園を映す空撮映像",
-      "tagline1": "農村果樹里親 Demo",
-      "tagline2": "手入れの経過を確認",
-      "tagline3": "里親 · 手入れ · 審査 · 権益",
-      "systemLogic": "手入れと審査を毎回記録",
-      "location": "重慶市長寿区鳳城街道走馬村",
-      "narrative": "里親 -> 手入れタスク -> 記録提出 -> 審査 -> 権益受取",
+      "title": "ライチの木のオーナーに",
+      "positioning": "一季または一年から選べます。デモのため請求はありません。",
+      "videoAlt": "龍渓河と走馬村の果樹園の空撮",
+      "location": "重慶市長寿区鳳城街道 走馬村",
       "metricAbout": "約",
       "metricUnits": {
-        "0": "km?",
+        "0": "km²",
         "1": "畝",
         "2": "畝"
       },
-      "scrollHint": "次の画面へ進む",
-      "positioning": "里親申込、手入れ記録、人手審査、権益受取を体験できます。実際の注文、支払い、精算はありません。",
-      "spatialSystem": "里親プロセス記録",
-      "nodes": {
-        "0": "来訪者の里親入口",
-        "1": "村民の養護タスク",
-        "2": "運営担当の人手審査",
-        "3": "里親権益の受取"
-      },
       "activityShowcase": {
-        "name": "荔枝収穫食育デー",
-        "kicker": "村落活動の紹介",
-        "summary": "果樹園収穫、食育講座、岭上村宴、里親樹の再訪をつなぐ週末プログラム。",
-        "date": "6.28 日 09:30",
+        "name": "ライチ収穫祭",
+        "date": "6月28日（日）9:30",
         "location": "荔田共生境",
         "highlights": {
-          "0": "親子収穫体験",
-          "1": "荔枝食育講座",
-          "2": "岭上村宴予約",
-          "3": "里親樹再訪"
+          "0": "親子で収穫",
+          "1": "ライチ教室",
+          "2": "村の食事会",
+          "3": "再訪特典"
         }
       }
     },
     "history": {
-      "eyebrow": "歴史の奥行き",
-      "title": "一つの山稜をたどる四つの物語",
-      "description": "地方志の沿革と古道の実物資料から、現在の四境計画までをつなぐ、出典確認済みの村落史です。",
+      "title": "走馬嶺と走馬村",
       "sections": {
         "tang": {
-          "title": "唐代の楽温県：地域史の遠景",
-          "body": "『長寿区志』に記された唐代の楽温県建置は、現在の長寿地域を理解する時間軸を示します。ここでは地域史の背景として扱い、古代の県域や県治を現在の走馬村と同一視しません。",
-          "source": "根拠：『長寿区志』の行政沿革に関する記載。地域史として校閲済み。"
+          "title": "唐の楽温県",
+          "body": "唐代に現在の長寿一帯に楽温県が置かれました。",
+          "source": "『長寿区志』行政沿革"
         },
         "lychee": {
-          "title": "ライチ古道：妃子園の手がかり",
-          "body": "『涪州志』には天宝年間の妃子園に関する記載が残り、長寿一帯のライチ栽培と山地交通の歴史的な関係を示します。走馬嶺の物語は果樹園、古道、季節の旅を結びますが、未確認の具体的経路は創作しません。",
-          "source": "根拠：『涪州志』天宝年間の妃子園関連記載。文献上の手がかりを確定した経路として扱いません。"
+          "title": "ライチと妃子園",
+          "body": "『涪州志』には天宝年間の妃子園が登場します。ライチをどの山道で運んだかは、この記録だけではわかりません。",
+          "source": "『涪州志』妃子園の記述"
         },
         "milestone": {
-          "title": "光緒二十三年：一基の道標",
-          "body": "走馬嶺で出土した清代光緒二十三年の道標は、古道交通を伝える実物資料です。地方志の大きな時間軸を、村人や旅人が道を選んだ日常の尺度へと引き寄せます。",
-          "source": "根拠：走馬嶺出土の光緒二十三年道標。今後の展示は検証済み資料に従います。"
+          "title": "光緒23年の道標",
+          "body": "走馬嶺で清代の石の道標が見つかりました。峠を越える人は、石に刻まれた行き先を頼りに道を選びました。",
+          "source": "走馬嶺出土の道標、清・光緒23年（1897年）"
         },
         "modern": {
-          "title": "現代の走馬村：共に育つ四境",
-          "body": "現在の長寿区鳳城街道走馬村は、古道叙事境、荔田共生境、韧谷研学境、岭上共居境によって新しい農村体験を組み立てています。ここでいう走馬村は九龍坡区の走馬古鎮とは別の地理的実体です。",
-          "source": "根拠：現代走馬村の四境計画。所在地は重慶市長寿区鳳城街道走馬村として確認。"
+          "title": "今の走馬村",
+          "body": "走馬村は重慶市長寿区鳳城街道にあります。村の計画図では古道、ライチ畑、谷、山腹の中庭を「四境」と呼んでいます。",
+          "source": "走馬村四境計画"
         }
       },
       "audio": {
-        "tang": "楽温県の物語を聞く",
-        "lychee": "ライチ古道の物語を聞く",
-        "milestone": "道標の物語を聞く",
-        "modern": "現代の四境の物語を聞く",
-        "pending": "音声制作中"
+        "tang": "楽温県の歴史を聞く",
+        "lychee": "妃子園の話を聞く",
+        "milestone": "道標の話を聞く",
+        "modern": "四境の案内を聞く"
       }
-    },
-    "quickActions": {
-      "tickets": "チケット予約",
-      "me": "マイページ",
-      "villager": "村民",
-      "privacy": "プライバシー"
     },
     "stats": {
       "area": {
-        "value": "約 1.8 km²",
-        "label": "計画範囲"
+        "value": "約1.8 km²",
+        "label": "調査範囲"
       },
       "forest": {
-        "value": "3107 畝",
+        "value": "3,107 畝",
         "label": "山林"
       },
       "fields": {
-        "value": "2383 畝",
+        "value": "2,383 畝",
         "label": "畑と果樹園"
       }
     },
     "weather": {
-      "eyebrow": "天気と来訪メモ",
-      "temperature": "19.7℃",
-      "summary": "天気連携は次の段階で追加します。",
-      "realtime": "重慶市長寿区走馬村",
-      "pending": "未設定",
-      "configureHint": "QWEATHER_API_KEY を設定するとリアルタイム天気へ自動切替します",
-      "configureLink": "ルート提案を見る"
+      "eyebrow": "村の天気",
+      "pending": "天気情報はありません"
     },
     "playCards": {
       "route": {
-        "title": "半日ルート",
-        "body": "初回来訪向けの軽量ルート。",
-        "link": "ルート生成"
+        "title": "半日散策",
+        "link": "ルートを作成"
       },
       "courtyard": {
-        "title": "中庭プレビュー",
-        "body": "在庫連携は後続段階で追加します。",
-        "link": "中庭を見る"
+        "title": "中庭予約",
+        "link": "空き状況"
       },
       "tree": {
-        "title": "果樹里親",
-        "body": "樹木記録を中心にした年間関係。",
-        "link": "里親を見る"
+        "title": "ライチの木",
+        "link": "木を選ぶ"
       }
     },
-    "guardrails": {
-      "title": "軽量プラットフォーム優先",
-      "body": "実資源を整理し、過度な景区化を避けます。"
+    "systemModules": {
+      "title": "村のサービス",
+      "imageAlt": "古道のそばで地図を見る村人"
+    },
+    "operationFlow": {
+      "title": "木の手入れに関わる人",
+      "steps": {
+        "0": {
+          "label": "オーナー",
+          "body": "木と期間を選び、手入れの記録を確認して、契約に応じた収穫分を受け取ります。"
+        },
+        "1": {
+          "label": "村民",
+          "body": "依頼に応じて水やりや剪定を行い、写真と作業記録を送ります。"
+        },
+        "2": {
+          "label": "運営担当者",
+          "body": "記録を確認し、不足があれば内容を伝えて再提出を求めます。"
+        }
+      },
+      "imageAlt": "古い中庭のそばで改修案を話し合う村人と設計者"
     },
     "realms": {
-      "eyebrow": "Four Realms",
-      "title": "運営可能な四つの農村体験",
-      "description": "各場面は内容、ルート、予約、里親制度につながります。",
       "ancientRoad": {
         "title": "古道叙事境",
-        "summary": "古道と地域記憶の徒歩体験。",
-        "cta": "詳細は次段階",
-        "titleImageAlt": "山道の風景"
+        "summary": "走馬嶺の古道、道標、宿場。",
+        "cta": "古道を見る"
       },
       "lycheeField": {
         "title": "荔田共生境",
-        "summary": "一本の木から一卓の食へ。",
-        "cta": "里親プレビュー",
-        "titleImageAlt": "果樹園と田園"
+        "summary": "ライチの収穫、オーナー体験、食育教室。",
+        "cta": "果樹園を見る"
       },
       "resilienceValley": {
         "title": "韧谷研学境",
-        "summary": "水環境と学習体験。",
-        "cta": "天気を見る",
-        "titleImageAlt": "水辺の谷"
+        "summary": "龍渓河沿いの湿地と谷の流れを観察。",
+        "cta": "谷を見る"
       },
       "ridgeDwelling": {
         "title": "岭上共居境",
-        "summary": "滞在、工房、共創生活の中庭。",
-        "cta": "中庭プレビュー",
-        "titleImageAlt": "中庭の風景"
+        "summary": "山腹の中庭、民宿、工房。",
+        "cta": "中庭を見る"
       }
     },
     "mapGateway": {
-      "eyebrow": "四境空間",
-      "title": "探索する方向を選ぶ",
-      "description": "地図から四つの農村体験へ入れます。領域ポリゴンまたはリンクを選び、シーン、ルート、予約、里親制度へ進んでください。",
-      "mapAria": "走馬村四境のインタラクティブ地図",
-      "legendAria": "四境シーンへの入口",
-      "locationLabel": "重慶市長寿区走馬村",
-      "anchorHint": "道標、古木、薬舗の中庭",
+      "title": "四境マップ",
+      "mapAria": "走馬村の四境マップ",
+      "legendAria": "四境の案内",
+      "locationLabel": "重慶市長寿区 走馬村",
       "provider": {
-        "loading": "地図を読み込み中",
+        "loading": "地図を読み込み中…",
         "amap": "高徳衛星地図",
-        "leaflet": "Leaflet 地図"
-      },
-      "anchors": {
-        "milestone": "光緒の道標",
-        "ancientTree": "古いライチの木",
-        "courtyard": "薬舗の中庭"
+        "leaflet": "衛星地図"
       }
     },
-    "booking": {
-      "eyebrow": "Courtyard Preview",
-      "title": "中庭予約の入口",
-      "body": "カレンダーと在庫は後続段階で追加します。",
-      "status": "予約フローは後続段階で公開",
-      "imageAlt": "伝統的な石造りの中庭"
-    },
     "adoption": {
-      "eyebrow": "Tree Adoption Preview",
-      "title": "果樹の里親になり、その後の手入れ記録を見る",
-      "body": "まず樹プロフィールと権益を確認します。里親申込後は、手入れタスク、写真説明、審査結果が記録されます。",
-      "imageAlt": "走馬村の里親可能なライチ果樹園",
-      "imageBadge": "里親申込後も樹の近況を更新",
-      "cta": "里親可能な樹を見る",
-      "ctaHint": "樹一覧でプロフィール、里親権益、手入れ記録を確認します。",
+      "title": "オーナープラン",
+      "imageAlt": "走馬村のライチ畑",
+      "cta": "木を選ぶ",
       "steps": {
         "1": {
-          "title": "樹木記録",
-          "body": "品種、樹齢、健康状態、曖昧位置。"
+          "title": "品種と樹齢",
+          "body": "木ごとの番号で品種、樹齢、健康状態を確認できます。"
         },
         "2": {
-          "title": "成長記録",
-          "body": "管理イベントと季節写真。"
+          "title": "期間",
+          "body": "一季または一年から選べます。料金は木と期間によって異なります。"
         },
         "3": {
-          "title": "権益",
-          "body": "活動、収穫、証明書。"
+          "title": "収穫と配送",
+          "body": "収穫量や現地での収穫体験、配送の条件はプランごとにご確認ください。"
         }
       }
     },
     "deck": {
-      "page1": "プロジェクト概要",
-      "page2": "里親記録",
-      "page3": "歴史と四境",
-      "page4": "里親入口"
-    },
-    "systemModules": {
-      "kicker": "里親申込の後",
-      "title": "里親になった後の記録を確認できます",
-      "body": "里親ユーザーは樹の近況を見て、村民は手入れタスクを受け取り、運営担当は手入れ記録と権益の進捗を確認します。",
-      "items": {
-        "0": {
-          "tag": "関係入口",
-          "title": "ライチ樹の里親",
-          "body": "樹プロフィール、里親プラン、手入れ記録、里親権益を確認します。",
-          "status": "閲覧可"
-        },
-        "1": {
-          "tag": "来訪者サービス",
-          "title": "ルート推薦",
-          "body": "天気、人群、時間、节点容量を合わせて説明可能な山地ルートを生成します。",
-          "status": "Demo"
-        },
-        "2": {
-          "tag": "空間経営",
-          "title": "院落予約",
-          "body": "岭上院落、食育教室、古道驿站を予約可能な運営単元へ変換します。",
-          "status": "フロー Demo"
-        },
-        "3": {
-          "tag": "手入れタスク",
-          "title": "今週必要な手入れ",
-          "body": "村民は要件、期限、アップロードする手入れ写真を確認できます。",
-          "status": "Demo 利用可"
-        },
-        "4": {
-          "tag": "人手審査",
-          "title": "手入れ記録を確認",
-          "body": "運営担当が写真と説明を確認し、不足内容を書いて差し戻します。",
-          "status": "人手確認"
-        },
-        "5": {
-          "tag": "建築結果",
-          "title": "空間更新",
-          "body": "滞在、リスク、産業需要が驿站、院落、工坊、水岸修復の優先順位を導きます。",
-          "status": "案の表示"
-        }
-      }
-    },
-    "cloudPreview": {
-      "kicker": "后台の記録",
-      "title": "タスク、審査、権益の進捗",
-      "cards": {
-        "0": {
-          "label": "里親ユーザー",
-          "value": "樹の近況を見る",
-          "body": "一つの里親記録から樹プロフィール、手入れ更新、権益の進捗を確認します。"
-        },
-        "1": {
-          "label": "現場協作",
-          "value": "タスク分配",
-          "body": "村民はタスク要件、期限、提出済みの手入れ記録を確認できます。"
-        },
-        "2": {
-          "label": "運営審査",
-          "value": "完了を確認",
-          "body": "運営担当が手入れ写真と説明を確認し、最終結果は人が確定します。"
-        }
-      }
-    },
-    "operationFlow": {
-      "kicker": "里親フロー",
-      "title": "樹の里親になった後に起きること",
-      "body": "同じ里親 ID が注文、手入れタスク、手入れ記録を結び、各ロールが同じ案件を確認できます。",
-      "steps": {
-        "0": {
-          "label": "来訪者端",
-          "title": "一本の樹を里親にする",
-          "body": "樹プロフィールと権益を確認し、Demo の里親注文を作成します。"
-        },
-        "1": {
-          "label": "村民端",
-          "title": "養護タスクを生成",
-          "body": "水やり、剪定、撮影、案内、収穫、物流を実行可能なタスクへ分解します。"
-        },
-        "2": {
-          "label": "運営端",
-          "title": "手入れ記録を審査",
-          "body": "写真と説明を確認し、不足している場合は追加する内容を伝えます。"
-        },
-        "3": {
-          "label": "運営担当",
-          "title": "権益の進捗を確認",
-          "body": "審査後に権益と精算状態を確認します。高リスク操作は人が判断します。"
-        },
-        "4": {
-          "label": "建築空間",
-          "title": "更新节点を逆算",
-          "body": "高頻度滞在、産業需要、风险点が院落、驿站、工坊、水岸更新の根拠になります。"
-        }
-      },
-      "result": "AI やルールは返金、責任判定、精算を決めません。運営担当による確認が必要です。"
+      "page1": "走馬村",
+      "page2": "村のサービス",
+      "page3": "歴史と地図",
+      "page4": "オーナープラン",
+      "position": "全{total}ページ中{current}ページ",
+      "page": "{number}ページ",
+      "previous": "前のページ",
+      "next": "次のページ"
     }
   },
   "booking": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "中庭予約段階"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Courtyard Booking",
-      "title": "予約可否、滞在条件、支払い待ちを明確にする",
-      "body": "この段階はローカル構造化在庫を使い、実際の支払いには接続しません。中庭、日付、人数、支払い方式を選び、支払い待ちの予約確認を作成します。"
+      "title": "中庭の予約"
     },
     "guardrail": {
-      "title": "支払い入口は未接続",
-      "body": "現在は予約確認と支払い待ち状態のみ表示します。実支払いは後続で統一支払い注文、冪等キー、サンドボックスを経由します。"
+      "body": "デモのため、請求や客室の確保はありません。架空の携帯番号をご利用ください。"
     },
     "list": {
-      "eyebrow": "中庭リスト",
-      "title": "今回予約する中庭を選択",
-      "body": "中庭はまず岭上滞在、ライチ食育、古道駅站の三類資源として整理し、後で /api/v1/courtyards へ移行します。",
-      "capacity": "受入人数",
-      "price": "価格メモ",
-      "minNights": "最少泊数",
+      "capacity": "定員",
+      "price": "料金",
+      "minNights": "最低泊数",
       "select": "選択",
       "selected": "選択済み"
     },
     "form": {
-      "eyebrow": "予約情報",
-      "title": "日付、人数、支払い方式を確認",
-      "dateLabel": "宿泊または利用日",
+      "title": "予約内容",
+      "dateLabel": "利用日",
       "guestsLabel": "人数",
       "guestsValue": "{count} 人",
       "paymentModeLabel": "支払い方式",
-      "confirm": "予約を確認",
-      "confirming": "予約を作成中"
+      "confirm": "デモ予約を送信",
+      "confirming": "送信中"
     },
     "dates": {
       "jun20": "2026年6月20日",
@@ -905,7 +778,7 @@
     },
     "inventory": {
       "available": "予約可",
-      "limited": "残り少ない",
+      "limited": "残りわずか",
       "booked": "満室",
       "maintenance": "整備中"
     },
@@ -923,102 +796,93 @@
     "notice": {
       "title": "予約注意事項",
       "activitiesTitle": "最近の活動",
-      "activitiesEmpty": "この中庭の最近の活動はありません。"
+      "activitiesEmpty": "開催予定はありません"
     },
     "messages": {
-      "capacityExceeded": "人数がこの中庭の上限を超えています。人数を減らすか大きい中庭を選択してください。",
-      "submitFailed": "予約の送信に失敗しました。後でもう一度お試しください。"
+      "capacityExceeded": "定員を超えています。人数を減らしてください。",
+      "submitFailed": "予約できませんでした。再度お試しください。"
     },
     "order": {
-      "title": "予約を作成しました",
-      "body": "注文は支払い待ち状態です。支払い入口はまだ接続されていないため、実際の請求は発生しません。",
-      "status": "注文状態：支払い待ち",
-      "paymentStatus": "支払い状態：支払い接続待ち",
-      "paymentEntry": "支払い入口は未接続",
+      "title": "予約を送信しました",
       "idLabel": "注文番号",
-      "createdAtLabel": "作成時刻"
+      "createdAtLabel": "作成時刻",
+      "pending": "デモ決済待ち",
+      "paid": "デモ決済済み"
     },
     "courtyards": {
       "ridgeShared": {
         "name": "岭上共居院",
-        "summary": "小チームの宿泊や半日共創活動に向き、村宴、朝の農事、岭上散策につながります。",
+        "summary": "宿泊や半日の催しに。近くで村の食事や朝の農作業を体験できます。",
         "location": "岭上共居境・程家湾と涂家湾付近",
         "price": "¥680 から",
-        "notice": "到着時間は前日確認を推奨します。宿泊には有効な身分証が必要で、駐車後は短距離送迎または徒歩が中心です。",
-        "imageAlt": "岭上共居院の中庭空間"
+        "notice": "到着時刻は前日の確認がおすすめです。宿泊には有効な身分証が必要です。駐車場からは徒歩または送迎車でお越しください。",
+        "imageAlt": "岭上共居院"
       },
       "lycheeFood": {
         "name": "荔下共有院",
-        "summary": "親子家族と食育グループ向けで、収穫、食育講座、村宴準備、短時間滞在に適しています。",
+        "summary": "親子の収穫体験、食育教室、村の食事の準備に。",
         "location": "荔田共生境・ライチとリュウガン果園付近",
         "price": "¥298 から",
-        "notice": "食育講座の材料は事前確認が必要です。雨天は屋内講座を残し、ぬかるむ収穫区間を取り消します。",
+        "notice": "教材は事前にご確認ください。雨天時は屋内授業のみ行い、ぬかるんだ畑での収穫は中止します。",
         "imageAlt": "荔下共有院と石造りの家"
       },
       "ancientStation": {
         "name": "古道駅站院",
-        "summary": "古道軽遊、音声ガイド、茶歇補給に対応しますが、現在は整備準備中です。",
-        "location": "古道叙事境・走馬嶺古道ノード付近",
+        "summary": "古道沿いの休憩所です。音声ガイドもあります。",
+        "location": "古道叙事境・走馬嶺古道沿い",
         "price": "未定",
-        "notice": "この中庭は整備中のため予約確認できません。他の中庭を選択してください。",
+        "notice": "整備中のため予約できません。",
         "imageAlt": "古道駅站院と伝統的な庭"
       }
     },
     "amenities": {
       "sharedKitchen": "共有キッチン",
-      "courtyardTea": "中庭茶歇",
+      "courtyardTea": "中庭でのお茶",
       "lowCarbonRoom": "低炭素客室",
       "parkingTransfer": "駐車送迎",
       "foodClassroom": "食育教室",
       "harvestTable": "収穫テーブル",
       "familyFriendly": "親子向け",
-      "rainShelter": "雨天転換",
+      "rainShelter": "雨天時は屋内へ",
       "audioGuide": "音声ガイド",
-      "teaBreak": "茶歇補給",
+      "teaBreak": "お茶と休憩",
       "lightWalk": "軽い散策",
       "historyWall": "古道物語壁"
     }
   },
   "feedback": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "フィードバックと管理段階"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Feedback",
-      "title": "現地の声を追跡できる運営チケットへ",
-      "body": "この段階では、分類、緊急度、満足度、本文を含むフィードバック入口を開放します。送信後はチケット番号が作成され、管理画面に表示されます。"
+      "title": "ご意見・ご要望"
     },
     "guardrail": {
-      "title": "内容は先に匿名化します",
-      "body": "電話番号や精確な座標はチケット化前にマスクされます。将来 AI 要約を使う場合も、匿名化とバックエンドのモデルアダプターを通します。"
+      "body": "外部AIで内容を分類する場合があります。検出した携帯番号と座標は伏せますが、個人情報は記入しないでください。"
     },
     "form": {
-      "eyebrow": "送信",
-      "title": "対応が必要な体験を教えてください",
-      "body": "場所、時間、状況をできるだけ具体的に記入してください。内容は公開されず、保留中チケットとして登録されます。",
       "categoryLabel": "分類",
       "severityLabel": "緊急度",
       "ratingLabel": "満足度",
-      "ratingAria": "{count} 点の満足度",
-      "contentLabel": "内容",
-      "contentPlaceholder": "例：ビジターセンターから陶家湾駐車場への案内表示が少し分かりにくいです。",
+      "ratingAria": "満足度 {count} 点",
+      "contentLabel": "内容（8文字以上）",
+      "contentPlaceholder": "例：ビジターセンターから陶家湾駐車場への標識が読みにくいです。",
       "remaining": "残り {count} 文字",
       "submit": "送信",
       "submitting": "送信中"
     },
     "categories": {
-      "content": "内容説明",
-      "service": "サービス",
-      "facility": "施設案内",
-      "payment": "支払い",
+      "content": "ガイド・解説",
+      "service": "接客",
+      "facility": "設備・案内表示",
+      "payment": "注文・支払い",
       "other": "その他"
     },
     "severities": {
-      "low": "記録",
+      "low": "一般のご意見",
       "medium": "要対応",
-      "high": "体験に影響",
-      "urgent": "現地緊急"
+      "high": "見学に支障あり",
+      "urgent": "緊急"
     },
     "statuses": {
       "submitted": "送信済み",
@@ -1028,92 +892,79 @@
       "closed": "終了"
     },
     "messages": {
-      "contentRequired": "8 文字以上入力してください。",
-      "submitFailed": "送信できませんでした。しばらくしてから再試行してください。"
+      "contentRequired": "8文字以上入力してください。",
+      "submitFailed": "送信できませんでした。再度お試しください。"
     },
     "result": {
-      "title": "送信結果",
-      "body": "送信後、チケット番号と現在の状態がここに表示されます。管理画面で対応記録を更新できます。",
-      "empty": "フォームを送信すると追跡可能なチケットが作成されます。",
       "success": "送信しました",
-      "ticketId": "チケット番号",
+      "ticketId": "受付番号",
       "status": "現在の状態"
     }
   },
   "routes": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "ルート生成段階"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Route Generator",
-      "title": "時間、来訪者、天気で説明可能な行程を生成",
-      "body": "初版はルールベースのシミュレーションで、実際の AI や地図 API は呼び出しません。結果には総時間、歩行強度、天気対応、予約ノード、雨天代替を表示します。",
-      "summaryTime": "閲覧目安 3分",
-      "summaryLocation": "重慶市長寿区 · 走馬村"
+      "title": "ルート検索"
     },
     "form": {
-      "eyebrow": "入力条件",
-      "title": "今回の歩き方を指定",
-      "body": "提供された範囲図と衛星図を参照し、MVP に適したテンプレートルールでルートカードを生成します。",
+      "title": "お出かけの条件",
       "durationLabel": "滞在時間",
       "durationOptions": {
         "halfDay": "半日",
         "oneDay": "一日",
         "twoDays": "二日"
       },
-      "audienceLabel": "来訪者タイプ",
+      "audienceLabel": "同行者",
       "audienceOptions": {
-        "senior": "シニア向け",
-        "family": "親子家族",
-        "regular": "一般来訪者"
+        "senior": "シニアと一緒",
+        "family": "子ども連れ",
+        "regular": "一般"
       },
-      "weatherLabel": "天気条件",
+      "weatherLabel": "予想天気",
       "weatherOptions": {
         "sunny": "晴天",
         "rainy": "雨天",
         "hot": "高温"
       },
-      "ruleTitle": "バックエンド適配層で生成",
-      "ruleBody": "フロントは滞在時間、来訪者、天気タグを /api/v1/routes/generate に送信し、バックエンドが ModelProviderAdapter 経由で DeepSeek モデルを呼び出して推奨ルートを返します。",
-      "generate": "ルート生成",
-      "generating": "生成中"
+      "ruleBody": "入力した条件を外部AIでルートと照合する場合があります。出発前に天気と道路状況をご確認ください。",
+      "generate": "ルートを探す",
+      "generating": "検索中"
     },
     "map": {
-      "eyebrow": "地図ベース",
-      "title": "範囲図と衛星図の比較",
-      "scope": "範囲図",
+      "title": "走馬村の地図",
+      "scope": "エリア図",
       "satellite": "衛星図",
       "scopeAlt": "走馬村の計画範囲、既存道路、新設道路、駐車施設の図",
       "satelliteAlt": "走馬村周辺の衛星地図"
     },
     "result": {
-      "eyebrow": "おすすめ結果",
+      "eyebrow": "行程",
       "totalTime": "総時間",
-      "mobility": "歩行強度",
-      "weather": "天気対応",
-      "waypoints": "ルートノード",
-      "reservationNodes": "事前予約",
-      "fallback": "雨天代替",
-      "notice": "移動メモ",
-      "bookingCta": "予約可能ノードを見る",
-      "provider": "生成元：{provider}",
-      "providerFallback": "AI 呼び出しが一時的に利用できません。ローカル推奨ルートを表示しています。",
-      "providerOnline": "AI ルート案の下書き · {provider}",
-      "providerPreview": "AI はルート案の下書きを作れます。出発前に天気と現地状況を人が確認してください。"
+      "mobility": "歩行の負荷",
+      "weather": "適した天候",
+      "waypoints": "立ち寄り先",
+      "reservationNodes": "予約と準備",
+      "fallback": "雨天時の予定",
+      "notice": "出発前の注意",
+      "bookingCta": "中庭を予約",
+      "providerFallback": "提案を取得できないため、既定のルートを表示しています。",
+      "providerOnline": "おすすめルート",
+      "providerPreview": "ルート例"
     },
     "waypoints": {
       "visitorCenter": "ビジターセンター",
-      "taojiawan": "陶家湾駐車ポイント",
+      "taojiawan": "陶家湾駐車場",
       "ancientRoad": "走馬嶺古道",
       "lycheeGarden": "ライチとリュウガン果園",
       "waterfrontRest": "龍溪水辺休憩点",
       "foodClassroom": "荔下共有院の食育教室",
-      "treeAdoption": "デジタル果樹里親ポイント",
+      "treeAdoption": "果樹の里親受付",
       "resilienceWorkshop": "龍溪レジリエンス工房",
       "ridgeCourtyard": "岭上共居院",
-      "indoorStory": "屋内古道ストーリー点",
-      "shadedAncientRoad": "木陰の古道短線",
+      "indoorStory": "古道の屋内展示",
+      "shadedAncientRoad": "木陰の古道コース",
       "villageMeal": "村宴と農産品展示販売点",
       "morningFarm": "朝の農事体験点",
       "xikouStation": "溪口駅舎",
@@ -1134,22 +985,22 @@
       "viewingPlatform": "展望台",
       "researchWorkshop": "研学工房",
       "studyHomestay": "研学民宿",
-      "studyNode": "研学",
+      "studyNode": "学習スポット",
       "homestayCluster": "民宿エリア"
     },
     "reservationNodes": {
       "audioGuide": "音声ガイド機器",
       "shuttle": "送迎または短距離移動補助",
       "foodClass": "親子食育講座",
-      "treeAdoption": "ライチ樹里親枠",
+      "treeAdoption": "ライチの木の里親登録",
       "villageMeal": "村宴席",
       "courtyardTea": "中庭ティーブレイク",
       "indoorWorkshop": "屋内研学工房",
-      "rainGear": "雨具と防滑案内",
+      "rainGear": "雨具と滑りにくい靴",
       "coolRest": "避暑休憩点",
       "courtyardStay": "岭上中庭宿泊",
       "xikouParking": "溪口駅舎の集散と駐車",
-      "teaRoom": "岭望茶室の受付",
+      "teaRoom": "岭望茶室の席",
       "lycheeWorkshop": "ライチ加工と里親説明",
       "serviceCenterMeal": "総合サービスセンターの食事席",
       "serviceCenterStay": "総合サービスセンター宿泊と駐車",
@@ -1157,139 +1008,135 @@
     },
     "plans": {
       "gentleAncientRoad": {
-        "title": "シニア向け古道ライトルート",
-        "summary": "ビジターセンターから入り、傾斜と歩行距離を抑えながら古道叙事、陶家湾、水辺休憩を体験します。",
+        "title": "古道のゆったり散歩",
+        "summary": "溪口駅舎から岭望茶室を経て、走馬文化センターへ向かいます。",
         "totalTime": "2.5 時間",
         "mobility": "低強度",
-        "weather": "晴天優先",
-        "rainFallback": "雨天時は古道区間を短縮し、屋内ストーリー点と中庭茶歇へ切り替えます。",
-        "notice": "正午を避け、陶家湾またはビジターセンター付近の駐車点を優先します。"
+        "weather": "晴れ",
+        "rainFallback": "古道の散策を短くし、屋内の解説や中庭でのお茶に変更します。",
+        "notice": "正午を避け、事前に駐車場所をご確認ください。"
       },
       "familyLycheeClass": {
-        "title": "親子ライチ食育ルート",
-        "summary": "ライチ果園、食育教室、里親入口を中心に組み、長距離の登りを減らします。",
+        "title": "親子で楽しむライチ園",
+        "summary": "親子で古荔亭を訪れ、田園体験ポイントで農作業を体験します。",
         "totalTime": "3 時間",
         "mobility": "低から中",
-        "weather": "晴天向け",
-        "rainFallback": "雨天は食育教室と樹木記録説明を残し、ぬかるむ採摘区間を外します。",
-        "notice": "食育講座と里親説明は事前予約を推奨し、子どもは水辺境界に近づきすぎないようにします。"
+        "weather": "晴れ",
+        "rainFallback": "食育教室と樹木の解説は行います。ぬかるんだ畑での収穫は中止です。",
+        "notice": "食育教室と里親制度の説明は事前予約がおすすめです。お子様を水辺に近づけないでください。"
       },
       "regularFourRealms": {
-        "title": "四境一日連結ルート",
-        "summary": "古道、荔田、水辺、岭上院落を一日でつなぎ、走馬村を体系的に理解します。",
+        "title": "走馬村の日帰りコース",
+        "summary": "溪口駅舎を出発し、走馬文化センター、研学センター、生態モデルセンターを巡ります。",
         "totalTime": "6 時間",
         "mobility": "中強度",
-        "weather": "晴天最適",
-        "rainFallback": "雨天は古道短線、食育教室、韧性工房、中庭滞在へ変更します。",
-        "notice": "一日ルートはノードが多いため、昼食と中庭休憩の時間を確保してください。"
+        "weather": "晴れ",
+        "rainFallback": "古道の短いコースに切り替え、食育教室と工房に立ち寄って中庭で休憩します。",
+        "notice": "昼食と中庭での休憩時間を確保してください。"
       },
       "rainStudyRoute": {
-        "title": "雨天韧谷研学ルート",
-        "summary": "韧性工房、食育教室、屋内古道ストーリーを中心にし、滑りやすい区間を減らします。",
+        "title": "雨の日の屋内学習",
+        "summary": "滑りやすい道を避け、走馬文化センターと研学工房を中心に見学します。",
         "totalTime": "2.5 時間",
         "mobility": "低強度",
-        "weather": "雨天縮小",
-        "rainFallback": "強い雨や警報時は、ビジターセンターと屋内工房だけを残します。",
-        "notice": "雨天は水辺境界と未舗装の坂道を避け、駐車点からの移動補助を優先します。"
+        "weather": "雨",
+        "rainFallback": "大雨や警報の際はビジターセンターと屋内工房に限ります。",
+        "notice": "雨の日は水辺や未舗装の坂道を避け、駐車場から送迎車をご利用ください。"
       },
       "hotLowRiskRoute": {
-        "title": "高温低リスク短線",
-        "summary": "木陰、中庭、水辺休憩点を選び、直射日光の区間を短くします。",
+        "title": "暑い日の短いコース",
+        "summary": "岭望茶室や総合サービスセンターで休みながら歩けます。",
         "totalTime": "2 時間",
         "mobility": "低強度",
-        "weather": "高温避暑",
-        "rainFallback": "高温後に雨が来た場合は、中庭茶歇と屋内説明へ切り替えます。",
-        "notice": "高温日は午前または夕方の出行を推奨し、補水点と休憩点を優先します。"
+        "weather": "暑い日",
+        "rainFallback": "にわか雨の際は、中庭でのお茶と屋内での解説に変更します。",
+        "notice": "朝か夕方に出発し、こまめに休憩と水分補給をしてください。"
       },
       "twoDayCourtyard": {
-        "title": "二日岭上共居ルート",
-        "summary": "一日目に四境主線と村宴、夜は岭上院落に宿泊し、二日目に朝の農事と韧谷研学を行います。",
+        "title": "丘の上の1泊2日",
+        "summary": "初日は村を散策し、食事会の後に丘の上で宿泊。翌朝は農作業と工房を体験します。",
         "totalTime": "2 日",
         "mobility": "中強度",
-        "weather": "晴天最適",
-        "rainFallback": "雨天は中庭、村宴、工房、屋内講座を残し、長距離の山地歩行を外します。",
-        "notice": "中庭宿泊、村宴、翌日の研学講座は事前に枠を確保する必要があります。"
+        "weather": "晴れ",
+        "rainFallback": "中庭での滞在、食事会、工房、屋内授業は予定通りです。長距離の山歩きは中止します。",
+        "notice": "宿泊、食事会、翌日の講座は事前予約が必要です。"
       },
       "narrativeSixStops": {
-        "title": "六つの拠点を巡る物語ルート",
-        "summary": "ビジターセンター、古道、ライチ畑、水辺、尾根の中庭、レジリエンス工房をつなぐルートです。",
+        "title": "走馬村の6か所巡り",
+        "summary": "溪口駅舎から茶室、文化センター、工房を経て生態モデルセンターへ向かいます。",
         "totalTime": "5.5 時間",
         "mobility": "中程度",
-        "weather": "晴天向き",
-        "rainFallback": "雨天時は水辺の滞在を短縮し、屋内工房と中庭での休憩を増やします。",
-        "notice": "昼食、工房、中庭の受け入れ枠を事前に確保してください。"
+        "weather": "晴れ",
+        "rainFallback": "水辺での滞在を短くし、屋内工房と中庭でのお茶に変更します。",
+        "notice": "昼食、工房、中庭の事前予約がおすすめです。"
       }
     }
   },
   "scenes": {
     "detail": {
-      "backHome": "ホームへ戻る",
-      "ruleTitle": "内容の境界",
-      "ruleBody": "このページは整理済み資料のみを使います。今後の AI 解説には出典、更新時刻、信頼度が必要です。",
-      "nextTitle": "次の体験",
-      "nextBody": "四境ページはまず構造化内容と入口を用意し、後続でルート、予約、里親、フィードバックにつなぎます。"
+      "ruleTitle": "村の構想案"
     },
     "ancientRoad": {
       "eyebrow": "古道・駅站・長寿文化",
       "title": "古道叙事境",
-      "summary": "走馬嶺古道の記憶を歩ける文化ルートにします。",
+      "summary": "走馬嶺では清代の道しるべが見つかり、古道や泉の跡も残っています。",
       "imageAlt": "山地古道の風景",
       "tags": {
         "heritage": "遺産保護",
-        "walk": "徒歩ルート",
+        "walk": "散策",
         "audio": "音声ガイド"
       },
       "metrics": {
         "length": {
-          "value": "約 670m",
-          "label": "現存古道"
+          "value": "約670メートル",
+          "label": "古道の痕跡が残る区間"
         },
         "nodes": {
           "value": "3 種",
-          "label": "古道、泉、駅站"
+          "label": "古道、泉、宿場"
         },
         "audience": {
-          "value": "軽体力",
-          "label": "初回来訪向け"
+          "value": "軽い散策",
+          "label": "初めての方にも"
         }
       },
       "blocks": {
         "story": {
-          "title": "歴史を歩ける空間へ",
-          "body": "古道、駅站、碑、泉、地域記憶をわかりやすい順序に整理します。"
+          "title": "古道の道しるべ",
+          "body": "走馬嶺で見つかった道しるべは、清の光緒23年のものです。"
         },
         "experience": {
-          "title": "展示板だけにしない",
-          "body": "今後、音声ガイド、AI 要約、研学カード、予約ノードにつなぎます。"
+          "title": "音声ガイド",
+          "body": "宿場や泉の話を伝える音声ガイドと、見学グループ向けの質問カードを計画しています。"
         },
         "operation": {
-          "title": "低介入を優先",
-          "body": "境界保護、小修繕、安全提示、村の日常を重視します。"
+          "title": "古道の補修",
+          "body": "傷んだ道を補修し、遺構の範囲を示しながら、村の人が普段使う道を残す計画です。"
         }
       },
       "ctas": {
-        "route": "古道ルート生成",
-        "booking": "近くの中庭を見る"
+        "route": "ルートを探す",
+        "booking": "中庭を予約"
       }
     },
     "lycheeField": {
       "eyebrow": "荔枝・食育・里親",
       "title": "荔田共生境",
-      "summary": "荔枝を里親、収穫、加工、食育、再訪につなげます。",
+      "summary": "ライチ園の主な活動は木の里親制度、親子の収穫体験、食育教室です。",
       "imageAlt": "荔枝畑と田園",
       "tags": {
-        "adoption": "樹木記録",
+        "adoption": "樹木の記録",
         "food": "食育工房",
         "festival": "季節活動"
       },
       "metrics": {
         "tree": {
-          "value": "一本の木",
-          "label": "関係の起点"
+          "value": "1本ずつ",
+          "label": "木ごとに記録"
         },
         "season": {
           "value": "四季",
-          "label": "農事リズム"
+          "label": "農作業と祭り"
         },
         "family": {
           "value": "親子向け",
@@ -1298,137 +1145,131 @@
       },
       "blocks": {
         "tree": {
-          "title": "一本の木から長期関係へ",
-          "body": "今後、樹木記録、健康状態、曖昧位置、管理ログ、証明書を表示します。"
+          "title": "樹木の記録",
+          "body": "樹種、樹齢、健康状態、手入れの記録が分かります。位置はエリアのみ表示します。"
         },
         "table": {
-          "title": "一本の木から一卓へ",
-          "body": "収穫、加工、飲品、土産、村宴、親子课程を体験鏈にします。"
+          "title": "親子食育教室",
+          "body": "ライチの収穫と加工を中心に、選別や飲み物、お土産作りを紹介します。"
         },
         "trust": {
-          "title": "権益を明確にする",
-          "body": "活動参加、収穫受取、配送、更新頻度を明示します。"
+          "title": "里親になる前に",
+          "body": "イベントの参加枠、果実の受け取り方法、記録の更新頻度は里親契約でご確認ください。"
         }
       },
       "ctas": {
-        "adoption": "里親プレビュー",
-        "route": "親子ルート生成"
+        "adoption": "ライチの木を選ぶ",
+        "route": "ルートを探す"
       }
     },
     "resilienceValley": {
       "eyebrow": "龍溪水脈・雨洪・研学",
       "title": "韧谷研学境",
-      "summary": "水系治理を生態回廊、親水体験、自然教室へ変換します。",
+      "summary": "畑のあぜから池や湿地を経て龍溪に流れ込む雨水を観察します。",
       "imageAlt": "水辺の谷と生態工房",
       "tags": {
-        "water": "水系修復",
+        "water": "水辺の再生",
         "study": "自然観察",
-        "weather": "雨天代替"
+        "weather": "雨天時の予定"
       },
       "metrics": {
         "system": {
           "value": "6 種",
-          "label": "屋根、院坝、田坎、塘体、湿地、河岸"
+          "label": "屋根、中庭、あぜ、池、湿地、川岸"
         },
         "safety": {
-          "value": "警報優先",
-          "label": "雨天と高温提示"
+          "value": "気象警報",
+          "label": "雨と暑さに注意"
         },
         "course": {
-          "value": "研学向け",
-          "label": "水安全课程"
+          "value": "体験学習",
+          "label": "水辺の安全と生態"
         }
       },
       "blocks": {
         "water": {
-          "title": "生態が基盤",
-          "body": "雨水庭園、生態溝、池浄化、湿地緩衝で維持可能な水系を作ります。"
+          "title": "雨水の行方",
+          "body": "計画では雨庭と水路で雨水を集め、池と湿地でろ過します。"
         },
         "learning": {
-          "title": "治理を课程へ",
-          "body": "水位、水質、雨洪路径、水電記憶を学習内容にします。"
+          "title": "水辺の観察",
+          "body": "水位と水質の変化を観察し、雨の後に水が流れる場所を記録する授業を計画しています。"
         },
         "weather": {
-          "title": "ルートは天気に応答",
-          "body": "後続のルート生成では雨、高温、警報に応じてリスクを下げます。"
+          "title": "雨の日の見学",
+          "body": "雨の日は水辺や滑りやすい坂道を避け、大雨や警報の際は屋内で活動してください。"
         }
       },
       "ctas": {
-        "route": "雨天ルート生成",
-        "feedback": "現地反馈"
+        "route": "ルートを探す",
+        "feedback": "意見を送る"
       }
     },
     "ridgeDwelling": {
-      "eyebrow": "岭上院落・民宿・共創生活",
+      "eyebrow": "丘の上の中庭と民宿",
       "title": "岭上共居境",
-      "summary": "闲置院落を生活、滞在、創業、低炭素運営に再利用します。",
+      "summary": "丘の上の空き家を民宿や共同キッチン、村の集会所として使う計画です。",
       "imageAlt": "岭上院落の風景",
       "tags": {
-        "stay": "中庭滞在",
-        "lowCarbon": "绿色改造",
-        "shared": "村民共享"
+        "stay": "中庭の宿",
+        "lowCarbon": "省エネ改修",
+        "shared": "村の共有スペース"
       },
       "metrics": {
         "courtyard": {
-          "value": "多院",
-          "label": "分散型運営単位"
+          "value": "複数の中庭",
+          "label": "丘の各所に点在"
         },
         "stay": {
-          "value": "半日から二日",
-          "label": "滞在产品"
+          "value": "半日から2日",
+          "label": "滞在の目安"
         },
         "community": {
-          "value": "共益",
-          "label": "将来の收益规则"
+          "value": "村民の参加",
+          "label": "家屋の出資と収益分配は検討中"
         }
       },
       "blocks": {
         "renovation": {
-          "title": "低介入改修",
-          "body": "屋根、石基、灰瓦、院坝、田坎を保ち、安全と快適性を高めます。"
+          "title": "古い家の補修",
+          "body": "傾斜屋根、石の土台、灰色の瓦、中庭を残し、風通しの改善と雨水の再利用を計画しています。"
         },
         "life": {
-          "title": "院落は背景ではない",
-          "body": "民宿、工坊、共享厨房、活動室、農产品展示を真实生活に接続します。"
+          "title": "中庭での活動",
+          "body": "村の人も訪れた人も参加できる体験教室や農産物の販売を計画しています。"
         },
         "operation": {
-          "title": "予約から再訪へ",
-          "body": "後続で日历库存、入住须知、订单确认、支付入口を追加します。"
+          "title": "宿泊予約",
+          "body": "宿泊には有効な身分証が必要です。定員と最低宿泊数は中庭ごとに異なります。"
         }
       },
       "ctas": {
-        "booking": "院落予約を見る",
-        "route": "二日ルート生成"
+        "booking": "中庭を予約",
+        "route": "ルートを探す"
       }
     }
   },
   "products": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "商品 MVP"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "Products",
-      "title": "村の商品を閲覧可能な再訪注文へつなげる",
-      "body": "現段階では実決済に接続しません。商品を選び、連絡先を入力してオフライン確認注文を作成します。"
+      "title": "農産物の予約"
     },
     "list": {
-      "eyebrow": "商品一覧",
-      "title": "商品または村の食事サービスを選択",
-      "body": "商品は管理画面の Product テーブルから取得し、消費ノードに関連付けできます。価格未設定の商品は相談価格として表示します。",
+      "title": "農産物と村の食事会",
       "select": "選択",
       "selected": "選択済み",
       "negotiable": "相談価格"
     },
     "form": {
-      "eyebrow": "注文情報",
-      "title": "オフライン確認情報を入力",
+      "title": "予約内容",
       "nameLabel": "連絡先名",
       "phoneLabel": "電話番号",
       "quantityLabel": "数量",
       "quantityValue": "{count} 点",
-      "confirm": "注文を作成",
-      "submitting": "作成中"
+      "confirm": "予約を送信",
+      "submitting": "送信中"
     },
     "summary": {
       "title": "注文概要",
@@ -1437,34 +1278,55 @@
       "amount": "金額"
     },
     "notice": {
-      "title": "予約説明",
-      "body": "この注文はオフライン確認待ちとなり、実際の支払いは発生しません。運営担当者が管理画面で処理できます。"
+      "body": "注文は別途確認します。オンライン決済はありません。デモでは架空の連絡先をお使いください。"
     },
     "order": {
-      "title": "注文を作成しました",
-      "body": "商品注文はオフライン確認待ちです。",
-      "status": "状態：オフライン確認待ち",
+      "title": "予約を送信しました",
+      "status": "確認待ち",
       "idLabel": "注文番号"
     },
     "messages": {
-      "loading": "商品を読み込み中",
-      "loadFailed": "商品を利用できません",
-      "demoFallback": "実データが空のため、デモ用の商品データを表示しています。",
-      "contactRequired": "連絡先名と電話番号を入力してください",
-      "submitFailed": "注文送信に失敗しました。もう一度お試しください。"
+      "loading": "読み込み中",
+      "loadFailed": "商品を読み込めません",
+      "demoFallback": "商品例",
+      "contactRequired": "氏名と電話番号を入力してください。",
+      "submitFailed": "予約できませんでした。再度お試しください。",
+      "empty": "予約できる商品はありません"
+    },
+    "categories": {
+      "fresh": "生鮮果物",
+      "processed": "加工食品",
+      "meal": "村の食事会"
+    },
+    "stock": {
+      "seasonal": "季節限定",
+      "available": "在庫あり",
+      "reservation": "要予約"
+    },
+    "demo": {
+      "demo-public-product-lychee": {
+        "name": "走馬村のライチギフト",
+        "description": "旬のライチに村の物語カードと里親の木を再訪できる特典が付きます。",
+        "unit": "箱"
+      },
+      "demo-public-product-dried-fruit": {
+        "name": "果樹園のドライフルーツ",
+        "description": "村の果樹園の果物を乾燥させ、小袋に詰めました。",
+        "unit": "袋"
+      },
+      "demo-public-product-meal": {
+        "name": "丘の上の食事会",
+        "description": "日帰りでも宿泊でも参加できる村の食事会です。",
+        "unit": "卓"
+      }
     }
   },
   "calendar": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Farming Calendar MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Farming Calendar",
-      "title": "Zouma Village seasonal farming calendar",
-      "body": "A timeline for pruning, fertilizing, harvest, processing and village events.",
-      "summaryTime": "閲覧目安 3分",
-      "summaryLocation": "重慶市長寿区 · 走馬村"
+      "title": "農作業カレンダー"
     },
     "filters": {
       "title": "Filters",
@@ -1474,7 +1336,7 @@
       "treeSpecies": "Tree species"
     },
     "timeline": {
-      "title": "Solar term timeline"
+      "title": "季節の農作業"
     },
     "activityTypes": {
       "planting": "Planting",
@@ -1494,28 +1356,34 @@
       "longan": "Longan"
     },
     "messages": {
-      "loading": "Loading farming calendar",
-      "empty": "No farming calendar items match the filters",
-      "demoFallback": "実データが空のため、デモ用の農事データを表示しています。"
+      "loading": "読み込み中",
+      "empty": "該当する農作業はありません",
+      "demoFallback": "日程例"
+    },
+    "demo": {
+      "demo-public-calendar-harvest": {
+        "solarTerm": "夏至",
+        "title": "ライチの収穫と食育教室の準備",
+        "description": "熟したライチを収穫し、選別して冷蔵します。親子教室の材料も準備します。"
+      },
+      "demo-public-calendar-processing": {
+        "solarTerm": "立秋",
+        "title": "ドライフルーツとお土産作り",
+        "description": "夏に収穫した果物でドライフルーツや飲み物、お土産を試作します。"
+      }
     }
   },
   "activities": {
     "nav": {
-      "backHome": "ホームへ戻る",
-      "phase": "村の活動紹介"
+      "backHome": "ホームへ戻る"
     },
     "hero": {
-      "eyebrow": "村の活動",
-      "title": "活動は里親関係を現地体験に変えます",
-      "body": "収穫、食育、中庭の食事、共居体験を通じて、一本の樹を再訪できる村の運営イベントへつなげます。",
-      "summaryTime": "約3分で確認",
-      "summaryLocation": "重慶市長寿区 · 走馬村"
+      "title": "村のイベント"
     },
     "showcase": {
-      "label": "本期主活動",
-      "name": "ライチ収穫食育祭",
+      "name": "ライチ収穫・食育祭",
       "date": "6月下旬 · 果樹園と尾根の中庭",
-      "body": "親子収穫、食育講座、果実選別、村の食事、里親樹の再訪を週末の活動単位にまとめます。"
+      "body": "親子でライチの収穫と選別を体験。丘の上の食事会は予約制です。"
     },
     "filters": {
       "title": "活動を絞り込む",
@@ -1541,168 +1409,145 @@
       "closed": "終了"
     },
     "card": {
-      "capacity": "{booked}/{max} 名",
-      "offlinePrice": "現地確認"
+      "capacity": "予約 {booked} 名／定員 {max} 名",
+      "offlinePrice": "料金は別途確認"
     },
     "actions": {
       "book": "活動を予約",
       "full": "満席",
       "cancelled": "中止",
       "closed": "終了",
-      "draft": "準備中"
+      "draft": "準備中",
+      "contactRequired": "先に連絡先を入力"
     },
     "form": {
       "title": "予約情報",
-      "body": "連絡先を残すと活動予約を送信できます。運営側が人数と現地手配を確認します。",
       "name": "氏名",
       "phone": "電話番号",
       "guestCount": "参加人数",
       "guestCountValue": "{count} 名",
-      "noteTitle": "運営メモ",
-      "noteBody": "活動予約は運営コンソールに入り、村民タスク、通知、受け入れ計画に変換できます。"
+      "contactHint": "デモ用の架空の氏名と携帯番号を入力してください。"
     },
     "messages": {
-      "bookingFailed": "予約に失敗しました。氏名、電話番号、人数を確認してください。",
-      "bookingConfirmed": "活動予約を確認しました。",
-      "empty": "該当する活動はありません",
-      "emptyBody": "タイプや日付を調整するか、本期主活動の予約可能ノードを確認してください。",
-      "demoFallback": "実データが空のため、デモ用のアクティビティデータを表示しています。"
+      "bookingFailed": "予約できませんでした。入力内容をご確認ください。",
+      "bookingConfirmed": "予約が確定しました",
+      "empty": "該当するイベントはありません",
+      "demoFallback": "イベント例",
+      "unavailable": "イベントを読み込めません"
     },
     "order": {
-      "title": "予約を作成しました"
+      "idLabel": "予約番号"
+    },
+    "demo": {
+      "demo-public-activity-food": {
+        "title": "村の食事と食育教室",
+        "description": "ライチや山菜、村の食事会にまつわる話を学ぶ半日教室です。"
+      },
+      "demo-public-activity-harvest": {
+        "title": "ライチの収穫日",
+        "description": "木の里親と親子でライチを収穫し、選別して箱に詰めます。"
+      }
     }
   },
   "portfolioDemo": {
     "nav": {
-      "home": "ホームへ戻る",
-      "aria": "デモの主要入口",
-      "tree": "樹木台帳",
-      "villager": "村民画面",
-      "admin": "運営画面",
-      "badCase": "Bad Case"
+      "home": "ホーム",
+      "aria": "デモのナビゲーション",
+      "tree": "木の情報",
+      "villager": "村民ログイン",
+      "admin": "作業の審査",
+      "badCase": "シミュレーション"
     },
     "hero": {
-      "badge": "3 分のプロダクトフロー Demo",
-      "title": "LZ-018 里親と手入れ記録 Demo",
-      "body": "一つの里親 ID から、里親申込、手入れタスク、記録提出、人手審査、権益、例外処理を確認します。",
-      "start": "7 ステップを開始",
-      "treeCta": "LZ-018 樹木台帳を見る",
-      "imageAlt": "LZ-018 妃子笑ライチ樹の台帳写真"
+      "title": "LZ-018 オーナー体験",
+      "start": "手順を見る",
+      "treeCta": "木の情報を見る",
+      "imageAlt": "ライチの木「妃子笑」LZ-018"
     },
     "readiness": {
       "full": {
-        "label": "Demo ケース読込済み",
-        "title": "LZ-018 のプロセス記録を確認可能",
-        "body": "LZ-018 の Demo ケースと 2 版の手入れ記録を確認しました。提出と審査には各ロールのログインが必要です。"
+        "label": "操作可能",
+        "body": "LZ-018 の作業記録は2件です。提出には村民、審査には管理者のログインが必要です。"
       },
       "readonly": {
-        "label": "読取り専用デモ",
-        "title": "安定した読取り専用経路を表示",
-        "body": "データベース停止、機能無効、または Demo データ未投入時は、読取り専用ページと導線だけを表示し、提出、審査、精算の結果を作りません。"
+        "label": "閲覧専用",
+        "body": "各手順を閲覧できます。手入れ記録の提出と審査はできません。"
       }
     },
-    "disclaimer": "デモデータです。シミュレーション運営データは実際の事業成果を示しません。",
-    "facts": {
-      "roles": "協働ロール",
-      "steps": "デモ操作",
-      "case": "主要ケース"
-    },
+    "disclaimer": "シミュレーションのデータは実際の運営実績を示すものではありません。",
     "filters": {
-      "aria": "ロール別にデモ手順を表示",
+      "aria": "役割ごとに手順を強調表示",
       "all": "すべて",
-      "user": "ユーザー",
+      "user": "オーナー",
       "villager": "村民",
       "operator": "運営"
     },
-    "roles": {
-      "user": "里親ユーザー",
-      "villager": "村民の履行",
-      "operator": "運営審査"
-    },
     "journey": {
-      "eyebrow": "唯一の主要フロー",
-      "title": "一回の里親申込を順に確認",
-      "body": "各手順は現在の Demo ページを開きます。ロール絞込みは担当操作だけを強調します。"
+      "title": "体験の手順"
     },
     "steps": {
       "profile": {
-        "title": "LZ-018 の樹木台帳を確認",
-        "body": "品種、樹齢、曖昧位置、健康状態、成長記録、権益を確認し、里親制度を一回の商品購入だけで終わらせません。",
-        "cta": "樹木台帳を開く",
-        "status": {
-          "full": "直接閲覧可能",
-          "readonly": "代替データを閲覧可能"
-        }
+        "title": "LZ-018 の作業記録を見る",
+        "body": "品種、樹齢、最近の手入れを確認できます。",
+        "cta": "木の情報を見る"
       },
       "adopt": {
-        "title": "年間プランを選び支払い待ちへ",
-        "body": "里親一覧で LZ-018 と年間プランを選びます。支払い待ちはデモ状態で、WeChat Pay と Alipay の実課金は未接続です。",
-        "cta": "里親プランを選ぶ",
+        "title": "プランを選ぶ",
+        "body": "募集中の木と期間を選びます。デモ決済での請求はありません。",
+        "cta": "木を選ぶ",
         "status": {
-          "full": "作成にはログインが必要",
+          "full": "申し込みにはログインが必要です",
           "readonly": "プラン閲覧のみ"
         }
       },
       "accept": {
-        "title": "村民が管理タスクを受注",
-        "body": "OTP ログイン後、期限、Demo タスク金額、手入れ写真の要件を確認します。拒否や期限超過は運営の例外処理に入ります。",
-        "cta": "村民ログインへ",
+        "title": "作業を引き受ける",
+        "body": "未受領の一覧から LZ018 の作業を探し、期限を確認します。",
+        "cta": "村民ログイン",
         "status": {
-          "full": "村民 OTP が必要",
-          "readonly": "ログイン入口を閲覧可能"
+          "full": "携帯の認証コードが必要"
         }
       },
       "evidence": {
-        "title": "手入れ写真と説明をアップロード",
-        "body": "手入れ対象と結果が分かる写真を 2 枚以上必要とします。不足や送信失敗時は再提出方法を表示します。",
-        "cta": "村民タスクを見る",
+        "title": "作業記録を提出",
+        "body": "「進行中」から作業を選び、木の様子と作業結果がわかる写真を 2〜8 枚添えて、作業内容を記入します。",
+        "cta": "作業一覧",
         "status": {
-          "full": "村民 OTP が必要",
-          "readonly": "書込み成功を偽装しない"
+          "readonly": "提出不可"
         }
       },
       "review": {
-        "title": "運営が一度差戻し、再審査で承認",
-        "body": "写真不鮮明による差戻し、村民の追加提出、審査担当の確認という 2 版の手入れ記録を保持します。差戻し時は不足内容を明記します。",
-        "cta": "運営タスクを開く",
+        "title": "差し戻しと再審査",
+        "body": "写真が不鮮明な場合は、撮り直す箇所を伝えます。再提出後に写真と説明を確認します。",
+        "cta": "作業一覧を見る",
         "status": {
-          "full": "書込みには管理者口令が必要",
-          "readonly": "ゲストは読取り専用"
+          "full": "管理者ログインが必要",
+          "readonly": "ゲストは閲覧のみ"
         }
       },
       "benefit": {
-        "title": "里親権益、精算、更新状態を確認",
-        "body": "手入れ記録の審査後に収穫配送権益、タスク精算、更新時点を確認します。返金は人手審査チケットだけを作成します。",
-        "cta": "デモユーザーでログイン",
-        "status": {
-          "full": "デモユーザーログインが必要",
-          "readonly": "境界を閲覧可能"
-        }
+        "title": "特典と更新時期を確認",
+        "body": "マイページで登録状況と収穫または配送の予定を確認します。",
+        "cta": "デモログイン"
       },
       "badCase": {
-        "title": "一つの Bad Case でルール境界を説明",
-        "body": "長雨、タスク遅延、権益遅延のイベント列を確認し、シミュレーションが事業価値やルール自動昇格を証明しない理由を説明します。",
-        "cta": "Bad Case を開く",
-        "status": {
-          "full": "ゲスト閲覧可能",
-          "readonly": "シミュレーション代替表示あり"
-        }
+        "title": "遅延事例を見る",
+        "body": "長雨が作業や特典の受け取りに与える影響を確認できます。結果によってルールが自動で変わることはありません。",
+        "cta": "シミュレーションを見る"
       }
     },
     "boundaries": {
-      "eyebrow": "制約を明示",
-      "title": "この Demo が代わりに決めないこと",
-      "body": "現在はフロー、権限、ルールだけを検証します。以下の操作は実運用ではなく、AI が直接決定することもありません。",
-      "payment": "WeChat Pay と Alipay の実課金は未接続で、支払い待ちはデモ状態です。",
-      "refund": "返金申請は人手審査チケットだけを作成します。里親と未受取権益の扱いは運営担当が確認します。",
-      "agent": "AI は説明整理、資料の不足確認、審査意見の下書きだけを行い、注文や精算を変更しません。",
-      "review": "手入れ記録の審査、例外の責任判断、精算承認は運営担当が最終確認します。"
+      "title": "決済と審査",
+      "payment": "デモ決済は注文の状態だけを更新し、請求は発生しません。",
+      "refund": "返金申請は担当者が審査します。自動返金はありません。契約や未使用の特典は運営が確認します。",
+      "agent": "アシスタントは資料の整理、不足の確認と意見の下書きだけを行います。注文や精算は変更できません。",
+      "review": "作業記録の審査、トラブル時の責任の判断、精算の承認は運営が行います。"
     }
   },
   "villagerSystem": {
     "common": {
       "loading": "読み込み中",
-      "error": "ページを表示できません。更新してもう一度お試しください。",
+      "error": "ページを読み込めません",
       "retry": "再試行",
       "refresh": "更新",
       "saving": "保存中"
@@ -1710,121 +1555,120 @@
     "nav": {
       "back": "戻る",
       "dashboard": "ホーム",
-      "tasks": "タスク",
-      "earnings": "Demo タスク金額",
+      "tasks": "作業",
+      "earnings": "金額",
       "notifications": "通知",
-      "logout": "退出"
+      "logout": "ログアウト"
     },
     "login": {
-      "eyebrow": "村民ポータル",
       "title": "村民ログイン",
-      "body": "登録済みの電話番号で手入れタスクと Demo タスク金額を確認できます。",
-      "phone": "電話番号",
-      "phonePlaceholder": "登録済み電話番号",
-      "otp": "確認コード",
-      "otpPlaceholder": "6桁のコード",
-      "request": "コードを取得",
-      "requesting": "生成中",
+      "phone": "登録した携帯電話番号",
+      "phonePlaceholder": "11 桁の携帯電話番号",
+      "otp": "認証コード",
+      "otpPlaceholder": "6 桁の数字",
+      "request": "認証コードを取得",
+      "requesting": "取得中",
       "verify": "ログイン",
       "verifying": "確認中",
-      "developmentOtp": "デモモード：SMS が利用できません。コード {otp} を使用してください。",
-      "requestError": "該当するアカウントがありません。登録済み番号を確認するか、運営担当へ連絡してください。",
-      "verifyError": "コードが無効または期限切れです。新しいコードを取得して再度ログインしてください。"
+      "developmentOtp": "デモ用コード {otp}（SMS 不要）",
+      "requestError": "取得できません。電話番号をご確認ください。",
+      "verifyError": "認証できません。コードを再取得してください。"
     },
     "dashboard": {
-      "eyebrow": "今日の協働",
-      "greeting": "こんにちは、{name}",
-      "monthlyCompleted": "今月完了",
-      "monthlyEarnings": "今月の Demo 金額",
-      "pendingTasks": "未処理",
-      "latestTasks": "最近のタスク",
-      "latestNotifications": "最新通知"
+      "monthlyCompleted": "今月の完了件数",
+      "monthlyEarnings": "今月の完了分（デモ）",
+      "pendingTasks": "未完了",
+      "latestTasks": "最近の作業",
+      "latestNotifications": "新着通知"
     },
     "tasks": {
-      "eyebrow": "タスク協働",
-      "title": "今週必要な手入れ",
-      "empty": "今週の新しい手入れタスクはありません。",
-      "noNode": "場所未指定",
-      "noDescription": "説明なし",
-      "noDeadline": "期限未設定",
+      "title": "担当作業",
+      "empty": "作業はありません",
+      "noNode": "場所未定",
+      "noDescription": "作業内容を運営にご確認ください。",
+      "noDeadline": "期限なし",
       "filters": {
-        "pending": "受取待ち",
-        "active": "手入れ中",
+        "pending": "未受注",
+        "active": "進行中",
         "completed": "完了"
       },
       "actions": {
-        "pending": "手入れタスクを受け取る",
-        "accepted": "手入れを始める",
-        "in_progress": "手入れ記録を追加"
+        "pending": "引き受ける",
+        "accepted": "作業を開始",
+        "in_progress": "完了にする"
       },
       "statuses": {
-        "pending": "受取待ち",
-        "accepted": "手入れ中",
-        "in_progress": "提出待ち",
+        "pending": "未受注",
+        "accepted": "開始待ち",
+        "in_progress": "進行中",
         "submitted": "審査待ち",
-        "rejected": "資料の追加が必要",
-        "resubmitted": "審査待ち",
-        "approved": "完了",
-        "settled": "完了",
-        "exception_reported": "運営対応待ち",
+        "rejected": "再提出が必要",
+        "resubmitted": "再審査待ち",
+        "approved": "承認済み",
+        "settled": "精算済み",
+        "exception_reported": "運営の対応待ち",
         "overdue": "期限超過",
-        "completed": "完了"
+        "completed": "完了",
+        "cancelled": "取消済み"
       },
       "knowledge": {
-        "open": "手入れルールを確認",
-        "placeholder": "このタスクに関するルールを入力してください",
-        "ask": "質問を送信",
+        "open": "手入れの規定を検索",
+        "placeholder": "作業写真には何を写せばいいですか？",
+        "ask": "検索",
         "asking": "検索中",
-        "failed": "手入れルールを読み込めませんでした。通信状態を確認して再試行してください。"
+        "failed": "検索できません。再試行してください。"
       },
       "evidence": {
-        "title": "今回の手入れ記録をアップロード",
-        "help": "手入れ対象と作業結果を確認できる画像を2枚以上アップロードしてください。",
-        "placeholder": "今回行った作業と手入れ後の状態を説明してください",
-        "submit": "手入れ記録を提出",
-        "requirements": "手入れ結果が分かる写真を 2 枚以上追加し、説明を入力してください。",
-        "failed": "手入れ記録を送信できませんでした。通信状態と写真形式を確認して再送信してください。"
-      }
+        "title": "作業写真",
+        "help": "木と作業結果がわかる写真を 2〜8 枚。JPEG・PNG・WebP、各 10 MB まで。",
+        "placeholder": "作業内容と結果を記入（必須）",
+        "submit": "記録を提出",
+        "requirements": "写真 2〜8 枚と作業内容が必要です。",
+        "failed": "提出できません。再試行してください。",
+        "description": "作業内容",
+        "resubmit": "再提出"
+      },
+      "loadFailed": "読み込めません。更新してください。",
+      "updateFailed": "更新できません。再読み込みしてください。",
+      "adoptionId": "注文番号",
+      "rejectionNote": "差し戻し理由",
+      "amountNote": "金額はデモ用です",
+      "deadline": "期限 {date}",
+      "scheduled": "予定日 {date}"
     },
     "earnings": {
-      "eyebrow": "Demo タスク金額",
-      "title": "タスク金額の記録",
-      "total": "Demo 累計金額",
-      "monthly": "今月の Demo 金額",
-      "trend": "最近の Demo 金額",
-      "completedTasks": "完了タスク",
-      "empty": "Demo タスク完了後にタスク金額の記録が表示されます。"
+      "title": "作業報酬（デモ）",
+      "total": "完了分の累計",
+      "monthly": "今月の完了分",
+      "trend": "最近の完了分",
+      "completedTasks": "完了した作業",
+      "empty": "完了した作業はありません"
     },
     "notifications": {
-      "eyebrow": "メッセージ",
       "title": "通知",
-      "markAll": "すべて既読",
+      "markAll": "すべて既読にする",
       "empty": "通知はありません"
     },
     "touristNotifications": {
       "open": "通知を開く",
-      "eyebrow": "果樹園からのお知らせ",
-      "title": "通知センター",
-      "body": "樹木とアクティビティの最新情報を確認します。",
-      "noIdentity": "認養・予約・チケット購入時に電話番号を登録してください。",
+      "title": "通知",
+      "noIdentity": "オーナー登録、予約、チケット購入時に携帯電話番号を登録すると、通知を確認できます。",
       "categories": {
         "all": "すべて",
-        "tree": "樹木",
-        "activity": "活動"
+        "tree": "果樹",
+        "activity": "イベント"
       }
     },
     "touristIdentity": {
-      "phone": "連絡先電話番号",
-      "phonePlaceholder": "11桁の携帯番号"
+      "phone": "携帯電話番号",
+      "phonePlaceholder": "11 桁の携帯電話番号"
     },
     "interactions": {
-      "eyebrow": "認養体験",
-      "title": "マイ体験",
-      "body": "果樹の作業を完了し、手入れ記録を残しましょう。",
-      "empty": "未完了の体験タスクはありません",
-      "notePlaceholder": "任意の作業メモ",
-      "upload": "写真をアップロードして完了",
-      "shareText": "走馬村で果樹 {treeCode} を認養しています。成長を一緒に見守りましょう。",
+      "title": "マイアクティビティ",
+      "empty": "未完了の作業はありません",
+      "notePlaceholder": "メモ（任意）",
+      "upload": "写真を投稿",
+      "shareText": "走馬村で果樹 {treeCode} のオーナーになりました。",
       "points": {
         "watering": "10点",
         "fertilizing": "10点",
@@ -1833,99 +1677,234 @@
         "share": "15点"
       },
       "descriptions": {
-        "watering": "認養した果樹に水を与える",
-        "fertilizing": "施肥作業を記録する",
-        "photo_upload": "最新の成長写真を投稿する",
-        "diary": "手入れの観察を書く",
-        "share": "果樹の成長を共有する"
+        "watering": "木に水をやる",
+        "fertilizing": "施肥を記録",
+        "photo_upload": "木の近況を撮影",
+        "diary": "木の変化を記録",
+        "share": "近況を共有"
       },
       "actions": {
-        "watering": "水やり完了",
-        "fertilizing": "施肥完了",
+        "watering": "水やりを記録",
+        "fertilizing": "施肥を記録",
         "photo_upload": "写真を投稿",
-        "diary": "日記を送信",
-        "share": "コピーして完了"
+        "diary": "日記を保存",
+        "share": "近況を共有"
       },
       "dashboard": {
-        "metaTitle": "体験タスクシステム｜走馬村",
-        "metaDescription": "認養した果樹のタスク、ポイント、交換記録を確認します。",
-        "phase": "認養体験",
-        "title": "体験タスクシステム",
-        "body": "認養した一本の果樹を中心に、手入れタスク、ポイント、再訪関係を管理します。",
-        "entryTitle": "今月の体験タスク",
-        "entryBody": "進捗を確認し、水やりや写真投稿をすばやく完了できます。",
-        "currentAdoption": "現在の認養",
+        "metaTitle": "果樹の記録｜走馬村",
+        "metaDescription": "手入れの作業、ポイント、交換履歴を確認できます。",
+        "title": "果樹の記録",
+        "entryTitle": "今月の作業",
+        "currentAdoption": "登録した木",
         "totalPoints": "利用可能ポイント",
         "availablePoints": "利用可能ポイント",
         "totalEarned": "累計獲得",
         "monthlyProgress": "今月の進捗",
         "pending": "未完了",
-        "pointsTitle": "ポイントセンター",
-        "tasksTitle": "手入れタスク",
-        "viewAll": "体験システムへ",
-        "quickWater": "クイック水やり",
-        "quickPhoto": "クイック写真"
+        "pointsTitle": "ポイント",
+        "tasksTitle": "手入れ",
+        "viewAll": "作業一覧",
+        "quickWater": "水やりを記録",
+        "quickPhoto": "写真を投稿"
       },
       "identity": {
-        "title": "認養情報を確認",
-        "body": "認養時に登録した電話番号を入力すると、active の果樹と体験タスクを読み込みます。",
-        "phone": "認養電話番号",
-        "lookup": "認養を検索",
-        "adoptCta": "果樹を認養する"
+        "title": "登録した木を探す",
+        "phone": "オーナー登録時の携帯電話番号",
+        "lookup": "検索",
+        "adoptCta": "木を選ぶ"
       },
       "timeline": {
-        "title": "手入れタイムライン",
-        "empty": "手入れ記録はまだありません"
+        "title": "手入れの記録",
+        "empty": "記録はありません"
       },
       "redemption": {
         "title": "ポイント交換",
-        "empty": "交換できる特典はまだありません",
-        "redeem": "交換する",
+        "empty": "交換できる特典はありません",
+        "redeem": "交換",
         "success": "交換を申請しました",
         "insufficient": "ポイントが不足しています"
       },
       "season": {
         "eventTag": "季節限定",
-        "bonusPoints": "追加 +{points} 点",
+        "bonusPoints": "+{points} ポイント",
         "endsIn": "残り {days} 日"
       },
       "states": {
-        "loadFailed": "体験データを読み込めませんでした。後でもう一度お試しください。",
-        "noActiveAdoption": "この電話番号には active の認養記録がありません。",
-        "lookupFailed": "認養検索に失敗しました。電話番号を確認してください。",
-        "completed": "タスクが完了し、ポイントが加算されました。",
-        "uploadFailed": "写真のアップロードまたは送信に失敗しました。もう一度選択してください。",
-        "completeFailed": "タスク送信に失敗しました。後でもう一度お試しください。",
-        "demoFallback": "実データが空のため、デモ用の降格データを表示しています。",
-        "demoNotice": "デモモード：タスク、ポイント、交換は体験フローの表示用で、実データベースには保存されません。",
-        "demoCompleted": "デモタスクが完了し、ポイントを画面内で加算しました。",
+        "loadFailed": "読み込めません。再試行してください。",
+        "noActiveAdoption": "この番号で登録中の木はありません",
+        "lookupFailed": "検索できません。電話番号をご確認ください。",
+        "completed": "完了し、ポイントが加算されました。",
+        "uploadFailed": "アップロードできません。写真を選び直してください。",
+        "completeFailed": "送信できません。再試行してください。",
+        "demoNotice": "デモ用の作業、ポイント、特典交換はこのページ内のみ有効です。",
+        "demoCompleted": "完了し、デモ用ポイントが更新されました。",
         "done": "完了"
       }
     },
     "metadata": {
       "login": {
         "title": "村民ログイン｜走馬村",
-        "description": "村民ポータルにログイン"
+        "description": "登録した携帯電話番号と認証コードでログインできます。"
       },
       "dashboard": {
         "title": "村民ホーム｜走馬村",
-        "description": "タスク、Demo タスク金額、通知を確認"
+        "description": "最近の作業、デモ用の報酬、通知を確認できます。"
       },
       "tasks": {
-        "title": "村民タスク｜走馬村",
-        "description": "タスクの進捗を管理"
+        "title": "担当作業｜走馬村",
+        "description": "作業の受注、記録の提出、審査結果の確認ができます。"
       },
       "earnings": {
-        "title": "Demo タスク金額｜走馬村",
-        "description": "Demo タスク金額を確認します。実際の収入ではありません。"
+        "title": "作業報酬（デモ）｜走馬村",
+        "description": "作業報酬と支払い記録はデモ用です。実際の収入ではありません。"
       },
       "notifications": {
-        "title": "村民通知｜走馬村",
-        "description": "タスク通知を確認"
+        "title": "村民向け通知｜走馬村",
+        "description": "作業に関する通知を確認できます。"
       },
       "touristNotifications": {
-        "title": "通知センター｜走馬村",
-        "description": "樹木と活動の通知を確認"
+        "title": "通知｜走馬村",
+        "description": "果樹とイベントに関する通知を確認できます。"
+      }
+    },
+    "skills": {
+      "farming": "農作業",
+      "guiding": "案内",
+      "logistics": "物流",
+      "maintenance": "施設管理",
+      "service": "接客",
+      "handicraft": "手工芸",
+      "tree_care": "果樹の手入れ",
+      "safety": "安全点検",
+      "cooking": "調理",
+      "device": "機器管理"
+    }
+  },
+  "renovation": {
+    "title": "村の改修計画",
+    "demo": "計画例",
+    "map": "改修箇所の概略図",
+    "nodes": "対象地",
+    "strategies": "改修案",
+    "sites": "候補地",
+    "energy": "省エネ評価",
+    "avgEnergy": "省エネ評価の平均",
+    "priority": {
+      "critical": "緊急",
+      "high": "優先度 高",
+      "medium": "優先度 中",
+      "low": "優先度 低"
+    },
+    "urgency": {
+      "critical": "至急対応",
+      "high": "優先改修",
+      "medium": "近日着手",
+      "low": "経過観察"
+    },
+    "types": {
+      "renovation": "改修",
+      "partial_demolish_rebuild": "一部建て替え",
+      "new_construction": "新築",
+      "preserve": "保存",
+      "ecological_restoration": "生態系の再生"
+    },
+    "realm": {
+      "ancient_road": "古道入口",
+      "lychee_field": "ライチ畑",
+      "resilience_valley": "渓谷",
+      "ridge_dwelling": "山腹の中庭"
+    },
+    "condition": {
+      "label": "構造の状態",
+      "good": "良好",
+      "fair": "普通",
+      "poor": "不良"
+    },
+    "age": "築{years}年",
+    "missing": "未評価",
+    "noArea": "未測量",
+    "weeks": "週間",
+    "cost": "費用未定",
+    "duration": "工期未定",
+    "overview": "現状",
+    "suitability": "適性 {score}点",
+    "ecology": "生態系への影響 {score}点",
+    "locations": {
+      "demo-ancient-road": {
+        "name": "古道の東屋",
+        "material": "れんが・木造",
+        "alt": "古道の東屋の改修イメージ",
+        "summary": "断熱性が低く、混雑時には入口で行列と休憩スペースが重なります。"
+      },
+      "demo-lychee-workshop": {
+        "name": "ライチ工房",
+        "material": "れんが・コンクリート造",
+        "alt": "工房の活動スペースのイメージ",
+        "summary": "半屋外の作業場は蒸し暑く、混雑時には複数の活動が重なります。"
+      },
+      "demo-riverbank": {
+        "name": "龍渓河の岸辺",
+        "material": "屋外工作物",
+        "alt": "龍渓河の護岸と親水デッキのイメージ",
+        "summary": "岸が浸食されやすく、水辺のデッキには手すりと滑り止めが必要です。"
+      },
+      "demo-ridge-yard": {
+        "name": "山腹の中庭住宅",
+        "material": "版築",
+        "alt": "中庭住宅の断熱改修イメージ",
+        "summary": "古い版築壁と屋根の断熱性が低く、夏は暑く冬は寒い状態です。"
+      },
+      "demo-granary": {
+        "name": "旧穀物倉庫",
+        "material": "れんが・木造",
+        "alt": "旧倉庫の部分改修イメージ",
+        "summary": "損傷のある部分は危険ですが、れんが壁と木の梁の一部は残せます。"
+      },
+      "demo-lychee-clearance": {
+        "name": "果樹園の空き地",
+        "material": "更地",
+        "alt": "ライチ畑の休憩所のイメージ",
+        "summary": "休憩所の候補地です。木を残し、建物の高さを抑えます。"
+      }
+    },
+    "plans": {
+      "demo-strategy-ancient-road": {
+        "title": "東屋の断熱改修",
+        "body": "壁の内側と屋根に断熱材を入れ、建具の隙間をふさいで夏の暑さを和らげます。"
+      },
+      "demo-strategy-ancient-road-space": {
+        "title": "入口の混雑対策",
+        "body": "待機、休憩、展示の場所を分け、入口の通路を確保します。"
+      },
+      "demo-strategy-lychee-garden": {
+        "title": "中庭の日よけと通風",
+        "body": "日よけを設け、風の通り道と雨庭をつくって蒸し暑さを和らげます。"
+      },
+      "demo-strategy-waterfront-rest": {
+        "title": "護岸とデッキの改修",
+        "body": "護岸に植栽を取り入れ、デッキには手すりと滑りにくい床材を設けます。"
+      },
+      "demo-strategy-ridge-courtyard": {
+        "title": "中庭住宅の断熱改修",
+        "body": "屋根と壁の内側に断熱材を加え、版築の外観と中庭の配置を残します。"
+      },
+      "demo-strategy-village-meal": {
+        "title": "旧倉庫の売店と休憩所",
+        "body": "傷んだ部材を外し、使える壁と梁を残して展示販売と休憩の場所にします。"
+      },
+      "demo-strategy-tree-adoption": {
+        "title": "果樹園の休憩所",
+        "body": "低層の軽量な建物にベンチ、トイレ、展示を設け、混雑を緩和します。"
+      }
+    },
+    "parcels": {
+      "demo-site-1": {
+        "name": "林の北端",
+        "use": "休憩所"
+      },
+      "demo-site-2": {
+        "name": "林内南側",
+        "use": "屋外教室"
       }
     }
   }

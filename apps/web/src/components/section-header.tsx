@@ -24,7 +24,9 @@ export function SectionHeader({
       {kicker ? (
         <p className="text-sm font-semibold text-lychee">{kicker}</p>
       ) : null}
-      <h2 className="hero-serif mt-3 text-3xl font-semibold leading-tight text-ink text-balance sm:text-5xl">
+      <h2
+        className={`hero-serif text-3xl font-semibold leading-tight text-ink text-balance sm:text-5xl ${kicker ? "mt-3" : ""}`}
+      >
         {title}
       </h2>
       {body ? (

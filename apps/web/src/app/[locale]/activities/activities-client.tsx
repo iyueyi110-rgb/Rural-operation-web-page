@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   CircleAlert,
   Filter,
-  UsersRound,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -149,13 +148,12 @@ export function ActivitiesClient() {
 
         {isDemo ? (
           <InlineNotice tone="warning">
-            {t("messages.demoFallback")}
+            {activities.length ? t("messages.demoFallback") : t("messages.unavailable")}
           </InlineNotice>
         ) : null}
 
-        {activities.length === 0 ? (
+        {!isDemo && activities.length === 0 ? (
           <EmptyState
-            body={t("messages.emptyBody")}
             icon={<CalendarDays aria-hidden="true" className="h-5 w-5" />}
             title={t("messages.empty")}
           />
@@ -172,7 +170,7 @@ export function ActivitiesClient() {
                     {t(`types.${activity.activityType}`)}
                   </div>
                   <h2 className="mt-2 text-xl font-extrabold">
-                    {activity.title}
+                    {isDemo && t.has(`demo.${activity.id}.title`) ? t(`demo.${activity.id}.title`) : activity.title}
                   </h2>
                 </div>
                 <span className="status-chip border-line bg-rice text-ink/62">
@@ -180,7 +178,7 @@ export function ActivitiesClient() {
                 </span>
               </div>
               <p className="mt-3 text-sm leading-7 text-ink/66">
-                {activity.description}
+                {isDemo && t.has(`demo.${activity.id}.description`) ? t(`demo.${activity.id}.description`) : activity.description}
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-ink/58">
                 <span>
@@ -207,7 +205,11 @@ export function ActivitiesClient() {
                 onClick={() => bookActivity(activity)}
                 type="button"
               >
-                {disabled ? t(`actions.${activity.status}`) : t("actions.book")}
+                {disabled
+                  ? t(`actions.${activity.status}`)
+                  : !guestName || !guestPhone
+                    ? t("actions.contactRequired")
+                    : t("actions.book")}
               </button>
             </article>
           )
@@ -221,8 +223,8 @@ export function ActivitiesClient() {
         >
           {t("form.title")}
         </PanelTitle>
-        <p className="mt-3 text-sm leading-6 text-ink/62">{t("form.body")}</p>
         <div className="mt-4 grid gap-3">
+          <div className="text-xs text-ink/68">{t("form.contactHint")}</div>
           <FieldLabel label={t("form.name")}>
             <input
               className="input-control"
@@ -252,11 +254,11 @@ export function ActivitiesClient() {
             </select>
           </FieldLabel>
         </div>
-        {message ? (
+        {message && !booking ? (
           <InlineNotice
             className="mt-4"
             icon={<CircleAlert aria-hidden="true" className="h-4 w-4" />}
-            tone={booking ? "success" : "neutral"}
+            tone="danger"
           >
             {message}
           </InlineNotice>
@@ -265,20 +267,13 @@ export function ActivitiesClient() {
           <SurfacePanel className="mt-4" tone="success">
             <div className="flex items-center gap-2 font-bold text-moss">
               <CheckCircle2 className="h-4 w-4" />
-              {t("order.title")}
+              {message}
             </div>
             <div className="mt-2 break-words text-sm text-ink/64">
-              {booking.id}
+              {t("order.idLabel")} · {booking.id}
             </div>
           </SurfacePanel>
         ) : null}
-        <div className="mt-5 rounded-lg bg-rice p-4 text-sm leading-6 text-ink/62">
-          <div className="flex items-center gap-2 font-bold text-ink">
-            <UsersRound aria-hidden="true" className="h-4 w-4 text-water" />
-            {t("form.noteTitle")}
-          </div>
-          <p className="mt-2">{t("form.noteBody")}</p>
-        </div>
       </aside>
     </div>
   )

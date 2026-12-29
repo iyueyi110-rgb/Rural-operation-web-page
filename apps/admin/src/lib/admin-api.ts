@@ -80,6 +80,6 @@ export function nodeDisplayName(slug?: string | null, nameKey?: string | null) {
       adminCopy.nodeNameMap[nameKey as keyof typeof adminCopy.nodeNameMap]) ||
     slug ||
     nameKey ||
-    "未标记点位"
+    adminCopy.common.unknownNode
   )
 }

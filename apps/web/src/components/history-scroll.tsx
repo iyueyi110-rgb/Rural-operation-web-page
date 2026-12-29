@@ -1,4 +1,4 @@
-import { Headphones, ScrollText } from "lucide-react"
+import { ScrollText } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { historySections } from "@web/lib/history-data"
@@ -14,12 +14,7 @@ export async function HistoryScroll() {
           <ScrollText aria-hidden="true" className="h-5 w-5 text-lychee" />
         </div>
         <div className="mt-5">
-          <SectionHeader
-            align="center"
-            body={t("history.description")}
-            kicker={t("history.eyebrow")}
-            title={t("history.title")}
-          />
+          <SectionHeader align="center" title={t("history.title")} />
         </div>
       </div>
 
@@ -43,20 +38,18 @@ export async function HistoryScroll() {
                 <p className="mt-6 text-base leading-8 text-white/82 sm:text-lg sm:leading-9">
                   {t(section.bodyKey)}
                 </p>
-                <p className="mt-5 border-l border-white/28 pl-4 text-xs leading-6 text-white/55">
+                <cite className="mt-5 block border-l border-white/28 pl-4 text-xs not-italic leading-6 text-white/75">
                   {t(section.sourceKey)}
-                </p>
-                <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/18 bg-white/10 px-4 py-2.5 text-xs text-white/68 backdrop-blur">
-                  <Headphones aria-hidden="true" className="h-4 w-4" />
-                  <span>{t(section.audioLabelKey)}</span>
-                  <span aria-hidden="true" className="h-3 w-px bg-white/20" />
-                  <span>{t("history.audio.pending")}</span>
-                  <audio aria-label={t(section.audioLabelKey)} preload="none">
-                    {section.audioUrl ? (
-                      <source src={section.audioUrl} />
-                    ) : null}
-                  </audio>
-                </div>
+                </cite>
+                {section.audioUrl ? (
+                  <audio
+                    aria-label={t(section.audioLabelKey)}
+                    className="mt-6 max-w-full"
+                    controls
+                    preload="none"
+                    src={section.audioUrl}
+                  />
+                ) : null}
               </div>
             </div>
           </article>

@@ -54,6 +54,9 @@ export default async function TreeDetailPage({
 
   if (!tree) notFound()
   const adoptionRights = await getTreeAdoptionRights(tree.id)
+  const harvests = tree.harvestBookings.filter(
+    (booking) => booking.fruitDestination,
+  )
 
   return (
     <main className="min-h-screen bg-rice pb-16 text-ink">
@@ -78,25 +81,31 @@ export default async function TreeDetailPage({
       <Section className="pt-12">
         <div className="grid gap-7 lg:grid-cols-[minmax(0,0.78fr)_minmax(300px,0.42fr)]">
           <div>
-            <p className="flex items-center gap-2 text-sm font-bold text-lychee">
-              <Sprout aria-hidden="true" className="h-4 w-4" />
-              {t("profile.eyebrow")}
-            </p>
-            <h1 className="mt-3 break-words text-3xl font-extrabold leading-tight sm:text-5xl">
-              {t(tree.nameKey)}
+            <h1 className="break-words text-3xl font-extrabold leading-tight sm:text-5xl">
+              {t.has(tree.nameKey) ? t(tree.nameKey) : tree.treeCode}
             </h1>
-            <p className="mt-4 text-sm font-bold text-water">{tree.treeCode}</p>
-            <p className="mt-5 break-words text-base leading-8 text-ink/68">
-              {t(tree.summaryKey)}
-            </p>
+            <div className="mt-4 text-sm font-bold text-water">
+              {tree.treeCode}
+            </div>
+            {t.has(tree.summaryKey) ? (
+              <p className="mt-5 break-words text-base leading-8 text-ink/70">
+                {t(tree.summaryKey)}
+              </p>
+            ) : null}
 
-            <div className="mt-7 grid gap-4 sm:grid-cols-3">
-              <MetricTile label={t("list.species")} value={t(tree.species)} />
+            <div className="mt-7 grid grid-cols-[1.25fr_1fr_1fr] gap-2 sm:gap-4">
               <MetricTile
+                compact
+                label={t("list.species")}
+                value={t.has(tree.species) ? t(tree.species) : tree.species}
+              />
+              <MetricTile
+                compact
                 label={t("list.age")}
                 value={t("list.ageValue", { count: tree.age })}
               />
               <MetricTile
+                compact
                 label={t("list.health")}
                 value={t(`health.${tree.healthStatus}`)}
               />
@@ -106,7 +115,9 @@ export default async function TreeDetailPage({
           <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_12px_28px_rgba(25,32,27,0.08)]">
             <div className="relative aspect-[4/3]">
               <SafeImage
-                alt={t(tree.imageAltKey)}
+                alt={
+                  t.has(tree.imageAltKey) ? t(tree.imageAltKey) : tree.treeCode
+                }
                 className="object-cover"
                 fill
                 sizes="(min-width: 1024px) 420px, 100vw"
@@ -115,7 +126,9 @@ export default async function TreeDetailPage({
             </div>
             <div className="p-5">
               <div className="text-sm font-bold text-water">
-                {t(tree.blurredLocation)}
+                {t.has(tree.blurredLocation)
+                  ? t(tree.blurredLocation)
+                  : tree.blurredLocation}
               </div>
               <Link
                 className="btn-primary mt-4"
@@ -128,42 +141,48 @@ export default async function TreeDetailPage({
         </div>
       </Section>
 
-      <Section className="pt-9">
-        <div className="grid gap-5 lg:grid-cols-2">
+      {tree.fireMemory || tree.newShootsRecord ? (
+        <Section className="pt-9">
+          <div className="grid gap-5 lg:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))]">
+            {tree.fireMemory ? (
+              <SurfacePanel>
+                <PanelTitle
+                  icon={<Leaf aria-hidden="true" className="h-4 w-4" />}
+                  tone="lychee"
+                >
+                  {t("profile.fireMemoryTitle")}
+                </PanelTitle>
+                <p className="mt-3 text-sm leading-7 text-ink/70">
+                  {tree.fireMemory}
+                </p>
+              </SurfacePanel>
+            ) : null}
+            {tree.newShootsRecord ? (
+              <SurfacePanel>
+                <PanelTitle
+                  icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
+                  tone="moss"
+                >
+                  {t("profile.newShootsTitle")}
+                </PanelTitle>
+                <p className="mt-3 text-sm leading-7 text-ink/70">
+                  {tree.newShootsRecord}
+                </p>
+              </SurfacePanel>
+            ) : null}
+          </div>
+        </Section>
+      ) : null}
+
+      {tree.growthPhotos.length ? (
+        <Section className="pt-9">
           <SurfacePanel>
             <PanelTitle
               icon={<Leaf aria-hidden="true" className="h-4 w-4" />}
-              tone="lychee"
-            >
-              {t("profile.fireMemoryTitle")}
-            </PanelTitle>
-            <p className="mt-3 text-sm leading-7 text-ink/68">
-              {tree.fireMemory || t("profile.fireMemoryEmpty")}
-            </p>
-          </SurfacePanel>
-          <SurfacePanel>
-            <PanelTitle
-              icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
               tone="moss"
             >
-              {t("profile.newShootsTitle")}
+              {t("profile.growthPhotosTitle")}
             </PanelTitle>
-            <p className="mt-3 text-sm leading-7 text-ink/68">
-              {tree.newShootsRecord || t("profile.newShootsEmpty")}
-            </p>
-          </SurfacePanel>
-        </div>
-      </Section>
-
-      <Section className="pt-9">
-        <SurfacePanel>
-          <PanelTitle
-            icon={<Leaf aria-hidden="true" className="h-4 w-4" />}
-            tone="moss"
-          >
-            {t("profile.growthPhotosTitle")}
-          </PanelTitle>
-          {tree.growthPhotos.length > 0 ? (
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {tree.growthPhotos.map((photo, index) => (
                 <div
@@ -183,51 +202,39 @@ export default async function TreeDetailPage({
                 </div>
               ))}
             </div>
-          ) : (
-            <EmptyState
-              className="mt-5"
-              title={t("profile.growthPhotosEmpty")}
-            />
-          )}
-        </SurfacePanel>
-      </Section>
+          </SurfacePanel>
+        </Section>
+      ) : null}
 
-      <Section className="pt-9">
-        <SurfacePanel>
-          <PanelTitle
-            icon={<CalendarDays aria-hidden="true" className="h-4 w-4" />}
-            tone="lychee"
-          >
-            {t("profile.fruitDestinationTitle")}
-          </PanelTitle>
-          <div className="mt-5 grid gap-4">
-            {tree.harvestBookings.filter((booking) => booking.fruitDestination)
-              .length > 0 ? (
-              tree.harvestBookings
-                .filter((booking) => booking.fruitDestination)
-                .map((booking) => (
-                  <article
-                    className="border-l border-line pl-4"
-                    key={booking.id}
-                  >
-                    <div className="text-xs font-bold text-lychee">
-                      {booking.scheduledDate} / {booking.timeSlot}
-                    </div>
-                    <h2 className="mt-1 text-base font-extrabold">
-                      {booking.fruitDestination}
-                    </h2>
+      {harvests.length ? (
+        <Section className="pt-9">
+          <SurfacePanel>
+            <PanelTitle
+              icon={<CalendarDays aria-hidden="true" className="h-4 w-4" />}
+              tone="lychee"
+            >
+              {t("profile.fruitDestinationTitle")}
+            </PanelTitle>
+            <div className="mt-5 grid gap-4">
+              {harvests.map((booking) => (
+                <article className="border-l border-line pl-4" key={booking.id}>
+                  <div className="text-xs font-bold text-lychee">
+                    {booking.scheduledDate} / {booking.timeSlot}
+                  </div>
+                  <h2 className="mt-1 text-base font-extrabold">
+                    {booking.fruitDestination}
+                  </h2>
+                  {booking.destinationNote ? (
                     <p className="mt-1 text-sm leading-7 text-ink/68">
-                      {booking.destinationNote ||
-                        t("profile.fruitDestinationFallback")}
+                      {booking.destinationNote}
                     </p>
-                  </article>
-                ))
-            ) : (
-              <EmptyState title={t("profile.fruitDestinationEmpty")} />
-            )}
-          </div>
-        </SurfacePanel>
-      </Section>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </SurfacePanel>
+        </Section>
+      ) : null}
 
       <Section className="pt-9">
         <HarvestShipmentForm treeCode={tree.treeCode} />

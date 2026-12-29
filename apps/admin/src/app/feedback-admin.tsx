@@ -112,7 +112,7 @@ export function FeedbackContent() {
       setRecords((current) => current.map((record) => (record.id === result.data.id ? result.data : record)))
       setNote("")
     } catch {
-      setError(adminCopy.detail.loadFailed)
+      setError(adminCopy.detail.updateFailed)
     } finally {
       setUpdatingStatus("")
     }
@@ -122,21 +122,22 @@ export function FeedbackContent() {
     void loadRecords()
   }, [])
 
-  return (
-    <AdminPageShell
-      description="集中处理游客、服务、设施和支付相关反馈工单。"
-      eyebrow={adminCopy.shell.activeModule}
-      title={adminCopy.table.title}
-    >
+  if (error && records.length === 0) {
+    return (
+      <AdminPageShell title={adminCopy.table.title}>
+        <AdminNotice tone="error">{error}</AdminNotice>
+      </AdminPageShell>
+    )
+  }
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-4">
+  return (
+    <AdminPageShell title={adminCopy.table.title}>
+      <div className="grid gap-3 sm:grid-cols-4">
         <Stat label={adminCopy.stats.total} value={String(stats.total)} />
         <Stat label={adminCopy.stats.open} value={String(stats.open)} />
         <Stat label={adminCopy.stats.urgent} value={String(stats.urgent)} />
         <Stat label={adminCopy.stats.rating} value={stats.average} />
       </div>
-
-      <AdminNotice>{adminCopy.shell.apiHint}</AdminNotice>
 
       {error ? (
         <AdminNotice className="flex items-center gap-2" tone="error">
@@ -145,10 +146,10 @@ export function FeedbackContent() {
         </AdminNotice>
       ) : null}
 
-      <div className="mt-5 grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
         <div className="min-w-0 overflow-hidden rounded-lg border border-stone bg-white shadow-soft">
           <div className="grid grid-cols-[1.1fr_0.65fr_0.65fr_0.65fr] gap-3 border-b border-stone bg-ink px-4 py-3 text-xs font-bold text-white/72 sm:grid-cols-[1.3fr_0.7fr_0.7fr_0.7fr_0.85fr]">
-            <div>{adminCopy.table.title}</div>
+            <div>{adminCopy.detail.content}</div>
             <div>{adminCopy.table.category}</div>
             <div>{adminCopy.table.severity}</div>
             <div>{adminCopy.table.status}</div>

@@ -20,7 +20,7 @@ import {
   fetchAdminApi,
   fetchWithTimeout,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface AlertRow extends Record<string, unknown> {
   id: string
@@ -123,17 +123,17 @@ export default function AlertsPage() {
         method: "PATCH",
         body: JSON.stringify({ id, status: nextStatus }),
       })
-      setMessage("告警状态已更新。")
+      setMessage(adminCopy.alerts.updated)
       await loadRows()
     } catch {
-      setMessage("告警状态没有更新成功，请检查网络后重新提交。")
+      setMessage(adminCopy.alerts.failed)
     }
   }
 
   const columns: Array<TableColumn<AlertRow>> = [
     {
       key: "source",
-      label: "来源",
+      label: adminCopy.common.source,
       render: (value) => sourceLabel(String(value)),
     },
     {
@@ -143,17 +143,17 @@ export default function AlertsPage() {
         adminCopy.alerts.types[value as keyof typeof adminCopy.alerts.types] ??
         String(value),
     },
-    { key: "severity", label: adminCopy.alerts.severity },
-    { key: "status", label: adminCopy.alerts.status },
+    { key: "severity", label: adminCopy.alerts.severity, render: (value) => adminLabel(adminCopy.common.priority, value) },
+    { key: "status", label: adminCopy.alerts.status, render: (value) => adminLabel(adminCopy.alerts.states, value) },
     { key: "message", label: adminCopy.alerts.message },
     {
       key: "createdAt",
-      label: "时间",
+      label: adminCopy.common.time,
       render: (value) => new Date(String(value)).toLocaleString("zh-CN"),
     },
     {
       key: "id",
-      label: "操作",
+      label: adminCopy.common.operation,
       render: (_value, row) => (
         <span className="flex gap-2">
           {row.source === "behavior" && row.status === "active" ? (
@@ -163,7 +163,7 @@ export default function AlertsPage() {
               onClick={() => updateStatus(row.id, "acknowledged")}
               type="button"
             >
-              确认
+              {adminCopy.common.confirm}
             </button>
           ) : null}
           {row.source === "behavior" && row.status === "acknowledged" ? (
@@ -173,7 +173,7 @@ export default function AlertsPage() {
               onClick={() => updateStatus(row.id, "resolved")}
               type="button"
             >
-              解决
+              {adminCopy.alerts.resolve}
             </button>
           ) : null}
         </span>
@@ -182,11 +182,7 @@ export default function AlertsPage() {
   ]
 
   return (
-    <AdminPageShell
-      description="查看行为、传感器和天气告警；现场确认后记录处理结果。"
-      eyebrow={adminCopy.shell.subtitle}
-      title={adminCopy.alerts.title}
-    >
+    <AdminPageShell title={adminCopy.alerts.title}>
       {message ? <AdminNotice>{message}</AdminNotice> : null}
       <AdminPanel className="grid gap-3 p-4 md:grid-cols-2">
         <select
@@ -194,7 +190,7 @@ export default function AlertsPage() {
           onChange={(event) => setType(event.target.value)}
           value={type}
         >
-          <option value="">全部类型</option>
+          <option value="">{adminCopy.common.allTypes}</option>
           {Object.entries(adminCopy.alerts.types).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
@@ -206,9 +202,9 @@ export default function AlertsPage() {
           onChange={(event) => setStatus(event.target.value)}
           value={status}
         >
-          <option value="active">active</option>
-          <option value="acknowledged">acknowledged</option>
-          <option value="resolved">resolved</option>
+          <option value="active">{adminCopy.alerts.states.active}</option>
+          <option value="acknowledged">{adminCopy.alerts.states.acknowledged}</option>
+          <option value="resolved">{adminCopy.alerts.states.resolved}</option>
         </select>
       </AdminPanel>
       <AdminDataTable
@@ -222,7 +218,7 @@ export default function AlertsPage() {
 }
 
 function sourceLabel(value: string) {
-  if (value === "sensor") return "传感器"
-  if (value === "weather") return "天气"
-  return "行为"
+  if (value === "sensor") return adminCopy.alerts.sensor
+  if (value === "weather") return adminCopy.alerts.weather
+  return adminCopy.alerts.behavior
 }

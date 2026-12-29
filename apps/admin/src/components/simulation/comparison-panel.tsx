@@ -1,3 +1,4 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import {
   CircleAlert,
   GitCompareArrows,
@@ -64,13 +65,12 @@ export function ComparisonPanel({
     <div className="grid gap-5">
       <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
         <SectionHeading
-          eyebrow="成对归因"
-          title="模拟 V0/V1 对比"
-          description="只有种子、场景、配置和 worldHash 相同的运行可进行策略归因。"
+          title={adminCopy.simulation.comparison}
+          description={adminCopy.simulation.comparisonRules}
         />
         <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto_1fr_auto] lg:items-end">
           <RunSelect
-            label="模拟 V0 基线"
+            label={adminCopy.simulation.baseline}
             runs={runs.filter((run) => run.policyVersion === "V0")}
             value={ids.v0RunId}
             onChange={(v0RunId) => onChange({ ...ids, v0RunId })}
@@ -79,7 +79,7 @@ export function ComparisonPanel({
             <GitCompareArrows className="h-5 w-5" />
           </div>
           <RunSelect
-            label="模拟 V1 策略"
+            label={adminCopy.simulation.candidate}
             runs={runs.filter((run) => run.policyVersion === "V1")}
             value={ids.v1RunId}
             onChange={(v1RunId) => onChange({ ...ids, v1RunId })}
@@ -97,22 +97,21 @@ export function ComparisonPanel({
                   <GitCompareArrows className="h-4 w-4" />
                 )
               }
-              label="生成模拟对比"
+              label={adminCopy.simulation.compare}
               onClick={onCompare}
             />
           </fieldset>
         </div>
         <div className="mt-4 grid overflow-hidden rounded-xl border border-stone sm:grid-cols-2">
-          <PolicyRail label="V0 · 轮询与人工处理" run={v0} tone="baseline" />
-          <PolicyRail label="V1 · 匹配与规则预检" run={v1} tone="candidate" />
+          <PolicyRail label={adminCopy.simulation.baselineLabel} run={v0} tone="baseline" />
+          <PolicyRail label={adminCopy.simulation.candidateLabel} run={v1} tone="candidate" />
         </div>
       </section>
       <section className="overflow-hidden rounded-xl border border-stone bg-white shadow-soft">
         <div className="border-b border-stone px-5 py-4">
           <SectionHeading
-            eyebrow="同口径"
-            title="模拟指标差值"
-            description="率指标使用百分点差；颜色按指标改善方向计算。"
+            title={adminCopy.simulation.delta}
+            description={adminCopy.simulation.units}
             compact
           />
         </div>
@@ -120,11 +119,11 @@ export function ComparisonPanel({
           <table className="w-full min-w-[700px] text-left text-sm">
             <thead className="bg-rice/80 text-xs font-extrabold text-ink/48">
               <tr>
-                <th className={thClass}>模拟指标</th>
+                <th className={thClass}>{adminCopy.simulation.indicator}</th>
                 <th className={thClass}>V0</th>
                 <th className={thClass}>V1</th>
-                <th className={thClass}>模拟差值</th>
-                <th className={thClass}>口径</th>
+                <th className={thClass}>{adminCopy.simulation.diff}</th>
+                <th className={thClass}>{adminCopy.simulation.definition}</th>
               </tr>
             </thead>
             <tbody>
@@ -149,7 +148,7 @@ export function ComparisonPanel({
                   <td className={`${tdClass} max-w-xs text-xs text-ink/48`}>
                     {row.v1?.definition ??
                       row.v0?.definition ??
-                      "统一模拟事件口径"}
+                      adminCopy.simulation.defaultDefinition}
                   </td>
                 </tr>
               ))}
@@ -159,7 +158,7 @@ export function ComparisonPanel({
                     className="px-5 py-14 text-center font-bold text-ink/42"
                     colSpan={5}
                   >
-                    选择成对运行并生成模拟对比。
+                    {adminCopy.simulation.noComparison}
                   </td>
                 </tr>
               ) : null}
@@ -169,9 +168,7 @@ export function ComparisonPanel({
       </section>
       <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
         <SectionHeading
-          eyebrow="确定性聚合"
-          title="模拟四维核心效果对比"
-          description="从已载入的成对运行任务结果计算，所有比例均显示分子/分母。"
+          title={adminCopy.simulation.summary}
         />
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
           {breakdowns.map((group) => (
@@ -191,7 +188,7 @@ export function ComparisonPanel({
                         {row.label}
                       </span>
                       <span className="text-[10px] font-bold text-ink/42">
-                        任务 V0 {row.taskCountV0} / V1 {row.taskCountV1}
+                        {adminCopy.simulation.tasks} V0 {row.taskCountV0} / V1 {row.taskCountV1}
                       </span>
                     </div>
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -201,7 +198,7 @@ export function ComparisonPanel({
                           key={effect.key}
                         >
                           <div className="text-[10px] font-extrabold text-ink/48">
-                            模拟{effect.label}
+                            {effect.label}
                           </div>
                           <div className="mt-1 grid grid-cols-2 gap-1 text-[11px]">
                             <EffectValue label="V0" value={effect.v0} />
@@ -214,7 +211,7 @@ export function ComparisonPanel({
                 ))}
                 {!group.rows.length ? (
                   <p className="text-xs font-semibold text-ink/42">
-                    尚无可聚合的模拟结果。
+                    {adminCopy.simulation.noResults}
                   </p>
                 ) : null}
               </div>
@@ -226,24 +223,24 @@ export function ComparisonPanel({
         <InsightPanel
           icon={<Sparkles className="h-4 w-4" />}
           items={approved}
-          title="模拟升级建议"
-          empty="生成对比后显示样本判断与规则升级建议。"
+          title={adminCopy.simulation.advice}
+          empty={adminCopy.simulation.noAdvice}
         />
         <InsightPanel
           icon={<CircleAlert className="h-4 w-4" />}
           items={reasons}
-          title="模拟判断依据"
-          empty="当前接口未返回模拟判断依据。"
+          title={adminCopy.simulation.basis}
+          empty={adminCopy.simulation.noReasons}
           tone="risk"
         />
       </div>
       {comparison ? (
         <section className="rounded-xl border border-water/25 bg-water/5 p-5">
           <div className="text-xs font-extrabold uppercase tracking-wider text-water">
-            模拟升级判断
+            {adminCopy.simulation.decision}
           </div>
           <div className="mt-2 text-lg font-extrabold">
-            {approved[0] ?? "模拟结果暂不支持升级"}
+            {approved[0] ?? adminCopy.simulation.doNotUpgrade}
           </div>
         </section>
       ) : null}
@@ -270,7 +267,7 @@ function RunSelect({
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option value="">选择模拟运行</option>
+        <option value="">{adminCopy.simulation.selectRun}</option>
         {runs.map((run) => (
           <option key={run.id} value={run.id}>
             {runLabel(run)} · {scenarioLabel(scenarioOf(run))}
@@ -298,7 +295,7 @@ function PolicyRail({
       />
       <div className="text-sm font-extrabold">{label}</div>
       <div className="mt-2 font-mono text-xs text-ink/42">
-        {run?.simulationRunId ?? run?.id ?? "未选择"}
+        {run?.simulationRunId ?? run?.id ?? adminCopy.simulation.notSelected}
       </div>
       <div className="mt-1 truncate font-mono text-[10px] text-ink/32">
         worldHash {run?.worldHash ?? "—"}

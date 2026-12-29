@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown, RefreshCw } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { useAdminAccess } from "@admin/components/admin-access"
 import { adminCopy } from "@admin/lib/admin-copy"
@@ -26,14 +26,12 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
     activeGroup.key,
   ])
 
-  useEffect(() => {
-    setOpenGroups((current) => (current.includes(activeGroup.key) ? current : [...current, activeGroup.key]))
-  }, [activeGroup.key])
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  const mobileGroupItems = useMemo(
-    () => adminNavGroups.map((group) => ({ group, items: getAdminNavItemsForGroup(group.key) })),
-    [],
-  )
+  useEffect(() => {
+    setMenuOpen(false)
+    setOpenGroups((current) => (current.includes(activeGroup.key) ? current : [...current, activeGroup.key]))
+  }, [activeGroup.key, pathname])
 
   function toggleGroup(groupKey: AdminNavGroupKey) {
     setOpenGroups((current) =>
@@ -46,16 +44,15 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
   }
 
   return (
-    <aside className="border-b border-white/10 bg-[#111b18] p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:p-5">
-      <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.045] p-3">
+    <aside className="border-b border-white/10 bg-[#111b18] grid grid-cols-2 gap-x-2 p-3 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:p-5">
+      <div className="col-span-2 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.045] p-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-lychee text-lg font-extrabold shadow-[0_10px_24px_rgba(185,56,53,0.26)]">走</div>
         <div className="min-w-0">
           <div className="truncate text-sm font-extrabold">{adminCopy.shell.brand}</div>
-          <div className="text-xs font-semibold text-white/52">{adminCopy.shell.subtitle}</div>
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2">
+      <div className="col-span-2 mt-2 flex items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2">
         <span className="text-xs font-bold text-white/62">
           {sessionExpired
             ? adminCopy.shell.sessionExpired
@@ -70,31 +67,21 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-2 lg:hidden">
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {mobileGroupItems.map(({ group }) => {
-            const isActive = group.key === activeGroup.key
+      <button
+        aria-controls="admin-navigation"
+        aria-expanded={menuOpen}
+        className="mt-2 flex w-full items-center justify-between px-3 py-2 text-sm font-bold lg:hidden"
+        onClick={() => setMenuOpen((open) => !open)}
+        type="button"
+      >
+        {adminCopy.shell.menu}
+        <ChevronDown aria-hidden="true" className={menuOpen ? "h-4 w-4 rotate-180" : "h-4 w-4"} />
+      </button>
 
-            return (
-              <button
-                className={
-                  isActive
-                    ? "shrink-0 rounded-full bg-white px-3 py-2 text-xs font-extrabold text-ink"
-                    : "shrink-0 rounded-full border border-white/10 px-3 py-2 text-xs font-bold text-white/58 transition hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
-                }
-                key={group.key}
-                onClick={() => toggleGroup(group.key)}
-                type="button"
-              >
-                {group.label}
-              </button>
-            )
-          })}
-        </div>
-        <div className="text-xs font-semibold text-white/46">{activeGroup.description}</div>
-      </div>
-
-      <nav className="mt-5 grid gap-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
+      <nav
+        className={`${menuOpen ? "grid" : "hidden"} order-last col-span-2 mt-3 gap-3 lg:order-none lg:mt-5 lg:grid lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1`}
+        id="admin-navigation"
+      >
         {adminNavGroups.map((group) => {
           const isOpen = openGroups.includes(group.key)
           const items = getAdminNavItemsForGroup(group.key)
@@ -112,7 +99,6 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
                   <span className={isGroupActive ? "block text-xs font-extrabold text-white" : "block text-xs font-extrabold text-white/66"}>
                     {group.label}
                   </span>
-                  <span className="mt-0.5 block truncate text-[11px] font-semibold text-white/38">{group.description}</span>
                 </span>
                 <ChevronDown
                   aria-hidden="true"
@@ -135,7 +121,7 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
                         }
                         href={item.href}
                         key={item.key}
-                        title={item.description}
+                        onClick={() => setMenuOpen(false)}
                       >
                         <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 truncate">{item.label}</span>
@@ -151,7 +137,7 @@ export function AdminSidebar({ onRefresh }: { onRefresh?: () => void }) {
 
       {onRefresh ? (
         <button
-          className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 text-sm font-bold text-white/72 transition hover:border-white/30 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
+          className="mt-2 flex h-10 w-full items-center lg:mt-5 justify-center gap-2 rounded-full border border-white/15 px-4 text-sm font-bold text-white/72 transition hover:border-white/30 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
           onClick={onRefresh}
           type="button"
         >

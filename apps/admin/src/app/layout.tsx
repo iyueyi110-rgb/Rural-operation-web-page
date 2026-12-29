@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               textAlign: "center",
             }}
           >
-            请启用 JavaScript 以获得完整体验。部分功能在禁用 JS 时不可用。
+            {adminCopy.shell.enableJs}
           </div>
         </noscript>
         <AdminShell canWrite={canWrite}>{children}</AdminShell>

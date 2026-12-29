@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { AlertTriangle, Clock3, MapPinned, MoveRight, Route, Umbrella } from "lucide-react"
+import { Clock3, MapPinned, MoveRight, Route, Umbrella } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
@@ -69,10 +69,7 @@ export function RouteGenerator({ locale }: { locale: Locale }) {
   return (
     <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
       <SurfacePanel className="min-w-0 overflow-hidden">
-        <PanelTitle icon={<Route aria-hidden="true" className="h-4 w-4" />}>{t("form.eyebrow")}</PanelTitle>
-        <h2 className="mt-3 break-words text-2xl font-extrabold">{t("form.title")}</h2>
-        <p className="mt-2 break-words text-sm leading-6 text-ink/68">{t("form.body")}</p>
-
+        <h2 className="break-words text-2xl font-extrabold">{t("form.title")}</h2>
         <div className="mt-6 grid gap-4">
           <FieldLabel label={t("form.durationLabel")}>
             <select
@@ -111,31 +108,20 @@ export function RouteGenerator({ locale }: { locale: Locale }) {
           </FieldLabel>
         </div>
 
-        <div className="mt-6 rounded-lg bg-ink p-4 text-white">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <AlertTriangle aria-hidden="true" className="h-4 w-4" />
-            {t("form.ruleTitle")}
-          </div>
-          <p className="mt-2 break-words text-sm leading-6 text-white/68 [overflow-wrap:anywhere]">
-            {t("form.ruleBody")}
-          </p>
-          <button
-            className="btn-secondary mt-4 bg-white hover:bg-rice"
-            disabled={isGenerating}
-            onClick={generateRoute}
-            type="button"
-          >
-            {isGenerating ? t("form.generating") : t("form.generate")}
-          </button>
-        </div>
+        <button
+          className="btn-primary mt-6 w-full bg-ink hover:bg-moss"
+          disabled={isGenerating}
+          onClick={generateRoute}
+          type="button"
+        >
+          {isGenerating ? t("form.generating") : t("form.generate")}
+        </button>
+        <p className="mt-3 text-sm leading-6 text-ink/68">{t("form.ruleBody")}</p>
       </SurfacePanel>
 
       <SurfacePanel className="min-w-0 overflow-hidden p-0">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-4 sm:items-center">
-          <div className="min-w-0">
-            <div className="text-sm font-bold text-water">{t("map.eyebrow")}</div>
-            <h2 className="mt-1 break-words text-xl font-extrabold">{t("map.title")}</h2>
-          </div>
+          <h2 className="break-words text-xl font-extrabold">{t("map.title")}</h2>
           <SegmentedControl
             className="grid w-full max-w-xs grid-cols-2 sm:w-auto"
             labelFor={(value) => (value === "scope" ? t("map.scope") : t("map.satellite"))}
@@ -176,7 +162,7 @@ export function RouteGenerator({ locale }: { locale: Locale }) {
             ) : (
               <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-moss/20 bg-moss/10 px-3 py-1 text-xs font-bold text-moss">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss" />
-                {t("result.providerOnline", { provider })}
+                {t("result.providerOnline")}
               </div>
             )}
             <div className="mt-5 grid gap-3 sm:grid-cols-3">

@@ -25,7 +25,13 @@ export function SubpageHero({
 }) {
   return (
     <Section className={cx("pt-10 sm:pt-12", className)}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(280px,0.38fr)] lg:items-end">
+      <div
+        className={cx(
+          "grid gap-6",
+          Boolean(aside) &&
+            "lg:grid-cols-[minmax(0,0.82fr)_minmax(280px,0.38fr)] lg:items-end",
+        )}
+      >
         <div className="min-w-0 max-w-3xl">
           {eyebrow ? (
             <div className="flex items-center gap-2 text-sm font-bold text-water">
@@ -33,7 +39,12 @@ export function SubpageHero({
               {eyebrow}
             </div>
           ) : null}
-          <h1 className="mt-3 break-words text-3xl font-extrabold leading-tight tracking-normal text-balance sm:text-5xl">
+          <h1
+            className={cx(
+              "break-words text-3xl font-extrabold leading-tight tracking-normal text-balance sm:text-5xl",
+              Boolean(eyebrow) && "mt-3",
+            )}
+          >
             {title}
           </h1>
           {body ? (
@@ -41,7 +52,9 @@ export function SubpageHero({
               {body}
             </p>
           ) : null}
-          {meta ? <div className="mt-5 flex flex-wrap items-center gap-3">{meta}</div> : null}
+          {meta ? (
+            <div className="mt-5 flex flex-wrap items-center gap-3">{meta}</div>
+          ) : null}
         </div>
         {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>
@@ -49,7 +62,13 @@ export function SubpageHero({
   )
 }
 
-export function HeroMeta({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
+export function HeroMeta({
+  icon,
+  children,
+}: {
+  icon?: ReactNode
+  children: ReactNode
+}) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/72 px-3 py-1.5 text-xs font-semibold text-ink/58">
       {icon}
@@ -77,7 +96,13 @@ export function SurfacePanel({
   }
 
   return (
-    <div className={cx("rounded-xl border p-5 shadow-[0_12px_28px_rgba(25,32,27,0.08)]", tones[tone], className)}>
+    <div
+      className={cx(
+        "rounded-xl border p-5 shadow-[0_12px_28px_rgba(25,32,27,0.08)]",
+        tones[tone],
+        className,
+      )}
+    >
       {children}
     </div>
   )
@@ -101,7 +126,9 @@ export function PanelTitle({
   }
 
   return (
-    <div className={cx("flex items-center gap-2 text-sm font-bold", tones[tone])}>
+    <div
+      className={cx("flex items-center gap-2 text-sm font-bold", tones[tone])}
+    >
       {icon}
       {children}
     </div>
@@ -113,7 +140,9 @@ export function MetricTile({
   value,
   icon,
   tone = "light",
+  compact = false,
 }: {
+  compact?: boolean
   label: ReactNode
   value: ReactNode
   icon?: ReactNode
@@ -122,13 +151,36 @@ export function MetricTile({
   return (
     <div
       className={cx(
-        "min-w-0 rounded-lg p-4",
-        tone === "dark" ? "bg-white/8 text-white" : tone === "muted" ? "bg-rice text-ink" : "border border-line bg-surface text-ink",
+        "min-w-0 rounded-lg",
+        compact ? "p-2.5 sm:p-3" : "p-4",
+        tone === "dark"
+          ? "bg-white/8 text-white"
+          : tone === "muted"
+            ? "bg-rice text-ink"
+            : "border border-line bg-surface text-ink",
       )}
     >
-      {icon ? <div className={tone === "dark" ? "text-white/62" : "text-water"}>{icon}</div> : null}
-      <div className="mt-2 break-words text-2xl font-extrabold tabular-nums">{value}</div>
-      <div className={cx("mt-1 text-xs font-semibold", tone === "dark" ? "text-white/54" : "text-ink/54")}>{label}</div>
+      {icon ? (
+        <div className={tone === "dark" ? "text-white/62" : "text-water"}>
+          {icon}
+        </div>
+      ) : null}
+      <div
+        className={cx(
+          "break-words font-extrabold tabular-nums",
+          compact ? "text-base sm:text-lg" : "mt-2 text-2xl",
+        )}
+      >
+        {value}
+      </div>
+      <div
+        className={cx(
+          "mt-1 text-xs font-semibold",
+          tone === "dark" ? "text-white/54" : "text-ink/54",
+        )}
+      >
+        {label}
+      </div>
     </div>
   )
 }
@@ -153,7 +205,13 @@ export function InlineNotice({
   }
 
   return (
-    <div className={cx("flex items-start gap-2 rounded-lg border p-3 text-sm font-semibold leading-6", tones[tone], className)}>
+    <div
+      className={cx(
+        "flex items-start gap-2 rounded-lg border p-3 text-sm font-semibold leading-6",
+        tones[tone],
+        className,
+      )}
+    >
       {icon ? <span className="mt-0.5 shrink-0">{icon}</span> : null}
       <span className="min-w-0 break-words">{children}</span>
     </div>
@@ -172,10 +230,17 @@ export function EmptyState({
   className?: string
 }) {
   return (
-    <div className={cx("flex min-h-40 flex-col items-center justify-center rounded-xl border border-line bg-rice/70 p-6 text-center", className)}>
+    <div
+      className={cx(
+        "flex min-h-40 flex-col items-center justify-center rounded-xl border border-line bg-rice/70 p-6 text-center",
+        className,
+      )}
+    >
       {icon ? <div className="mb-3 text-water">{icon}</div> : null}
       <div className="text-sm font-extrabold text-ink/68">{title}</div>
-      {body ? <p className="mt-2 max-w-sm text-sm leading-6 text-ink/52">{body}</p> : null}
+      {body ? (
+        <p className="mt-2 max-w-sm text-sm leading-6 text-ink/52">{body}</p>
+      ) : null}
     </div>
   )
 }
@@ -195,7 +260,9 @@ export function FieldLabel({
     <label className={cx("grid gap-2 text-sm font-bold text-ink", className)}>
       <span>{label}</span>
       {children}
-      {helper ? <span className="text-xs font-semibold text-ink/48">{helper}</span> : null}
+      {helper ? (
+        <span className="text-xs font-semibold text-ink/48">{helper}</span>
+      ) : null}
     </label>
   )
 }
@@ -214,12 +281,19 @@ export function SegmentedControl<T extends string>({
   className?: string
 }) {
   return (
-    <div className={cx("grid rounded-full border border-line bg-surface p-1", className)}>
+    <div
+      className={cx(
+        "grid rounded-full border border-line bg-surface p-1",
+        className,
+      )}
+    >
       {options.map((option) => (
         <button
           className={cx(
             "h-10 rounded-full px-3 text-sm font-bold transition active:scale-[0.98] motion-reduce:transition-none",
-            value === option ? "bg-ink text-white" : "text-ink/58 hover:bg-rice hover:text-ink",
+            value === option
+              ? "bg-ink text-white"
+              : "text-ink/58 hover:bg-rice hover:text-ink",
           )}
           key={option}
           onClick={() => onChange(option)}

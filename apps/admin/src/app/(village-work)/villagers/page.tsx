@@ -196,14 +196,7 @@ export default function VillagersPage() {
   return (
     <div className="grid gap-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-water">
-            {adminCopy.villagers.subtitle}
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold">
-            {adminCopy.villagers.title}
-          </h1>
-        </div>
+        <h1 className="text-2xl font-extrabold">{adminCopy.villagers.title}</h1>
         <div className="flex gap-2">
           <button
             className="flex h-10 items-center gap-2 rounded-full border border-stone bg-white px-4 text-sm font-bold"
@@ -235,49 +228,56 @@ export default function VillagersPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <AdminStatCard
-          icon={<Users className="h-4 w-4" />}
-          label={adminCopy.villagers.title}
-          value={isLoading ? "..." : villagers.length}
-        />
-        <AdminStatCard label={adminCopy.villagers.active} value={activeCount} />
-        <AdminStatCard
-          label={adminCopy.villagers.inactive}
-          value={villagers.length - activeCount}
-        />
-      </div>
+      {!error ? (
+        <div className="grid gap-3 md:grid-cols-3">
+          <AdminStatCard
+            icon={<Users className="h-4 w-4" />}
+            label={adminCopy.villagers.title}
+            value={isLoading ? "..." : villagers.length}
+          />
+          <AdminStatCard
+            label={adminCopy.villagers.active}
+            value={activeCount}
+          />
+          <AdminStatCard
+            label={adminCopy.villagers.inactive}
+            value={villagers.length - activeCount}
+          />
+        </div>
+      ) : null}
 
-      <section className="rounded-lg border border-stone bg-white p-4 shadow-soft">
-        <div className="text-sm font-extrabold">
-          {adminCopy.villagers.earningsRanking}
-        </div>
-        <div className="mt-3 grid gap-2 md:grid-cols-5">
-          {earningsRanking.map((villager, index) => (
-            <button
-              className="rounded-md bg-rice p-3 text-left"
-              key={villager.id}
-              onClick={() => selectVillager(villager)}
-              type="button"
-            >
-              <div className="text-xs font-bold text-water">
-                TOP {index + 1}
-              </div>
-              <div className="mt-1 truncate text-sm font-extrabold">
-                {villager.name}
-              </div>
-              <div className="mt-1 text-xs font-semibold text-ink/58">
-                ¥{(villager.taskSummary?.totalEarnings ?? 0).toFixed(0)}
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      {earningsRanking.length > 0 ? (
+        <section className="rounded-lg border border-stone bg-white p-4 shadow-soft">
+          <div className="text-sm font-extrabold">
+            {adminCopy.villagers.earningsRanking}
+          </div>
+          <div className="mt-3 grid gap-2 md:grid-cols-5">
+            {earningsRanking.map((villager, index) => (
+              <button
+                className="rounded-md bg-rice p-3 text-left"
+                key={villager.id}
+                onClick={() => selectVillager(villager)}
+                type="button"
+              >
+                <div className="text-xs font-bold text-water">
+                  TOP {index + 1}
+                </div>
+                <div className="mt-1 truncate text-sm font-extrabold">
+                  {villager.name}
+                </div>
+                <div className="mt-1 text-xs font-semibold text-ink/58">
+                  ¥{(villager.taskSummary?.totalEarnings ?? 0).toFixed(0)}
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
         <AdminDataTable
           columns={columns}
-          emptyLabel={adminCopy.villagers.noData}
+          emptyLabel={error ? null : adminCopy.villagers.noData}
           isLoading={isLoading}
           onRowClick={selectVillager}
           rows={villagers}
@@ -364,34 +364,34 @@ export default function VillagersPage() {
             {adminCopy.villagers.save}
           </button>
 
-          <div className="mt-5 rounded-md bg-rice p-4">
-            <div className="text-sm font-extrabold">
-              {adminCopy.villagers.earnings}
+          {selected ? (
+            <div className="mt-5 rounded-md bg-rice p-4">
+              <div className="text-sm font-extrabold">
+                {adminCopy.villagers.earnings}
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <AdminStatCard
+                  label={adminCopy.villagers.completedTasks}
+                  value={selectedSummary.completedTasks}
+                />
+                <AdminStatCard
+                  label={adminCopy.villagers.totalEarnings}
+                  value={`¥${selectedSummary.totalEarnings.toFixed(0)}`}
+                />
+                <AdminStatCard
+                  label={adminCopy.villagers.monthlyTasks}
+                  value={selectedMonthlySummary.completedTasks}
+                />
+                <AdminStatCard
+                  label={adminCopy.villagers.monthlyEarnings}
+                  value={`¥${selectedMonthlySummary.totalEarnings.toFixed(0)}`}
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold text-ink/52">
+                {selectedSummary.totalTasks} {adminCopy.villagers.taskUnit}
+              </p>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <AdminStatCard
-                label={adminCopy.villagers.completedTasks}
-                value={selectedSummary.completedTasks}
-              />
-              <AdminStatCard
-                label={adminCopy.villagers.totalEarnings}
-                value={`¥${selectedSummary.totalEarnings.toFixed(0)}`}
-              />
-              <AdminStatCard
-                label={adminCopy.villagers.monthlyTasks}
-                value={selectedMonthlySummary.completedTasks}
-              />
-              <AdminStatCard
-                label={adminCopy.villagers.monthlyEarnings}
-                value={`¥${selectedMonthlySummary.totalEarnings.toFixed(0)}`}
-              />
-            </div>
-            <p className="mt-3 text-xs font-semibold text-ink/52">
-              {selected
-                ? `${selectedSummary.totalTasks} 个任务记录`
-                : adminCopy.villagers.noSelection}
-            </p>
-          </div>
+          ) : null}
         </section>
       </div>
     </div>

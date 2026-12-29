@@ -109,10 +109,7 @@ export default function AiAssistantPage() {
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm font-bold text-water">
-          {adminCopy.aiAssistant.subtitle}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">
+        <h1 className="text-2xl font-extrabold">
           {adminCopy.aiAssistant.title}
         </h1>
       </header>
@@ -120,7 +117,7 @@ export default function AiAssistantPage() {
       <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
         <div
           className="mb-4 inline-flex rounded-full bg-rice p-1"
-          aria-label="AI 助手模式"
+          aria-label={adminCopy.aiAssistant.mode}
         >
           <button
             className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${mode === "knowledge" ? "bg-ink text-white" : "text-ink/60"}`}
@@ -172,7 +169,7 @@ export default function AiAssistantPage() {
           <div className="rounded-lg border border-stone bg-white p-5 text-sm font-semibold text-ink/58 shadow-soft">
             <div className="grid items-center gap-5 sm:grid-cols-[180px_1fr]">
               <Image
-                alt="荔枝枝叶环绕纸质规则手册的知识助手插画"
+                alt={adminCopy.aiAssistant.image}
                 className="mx-auto h-auto w-full max-w-44"
                 height={1024}
                 priority

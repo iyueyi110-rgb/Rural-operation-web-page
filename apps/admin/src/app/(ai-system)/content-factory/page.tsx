@@ -1,9 +1,8 @@
 "use client"
 
-import { Copy, WandSparkles } from "lucide-react"
+import { Copy } from "lucide-react"
 import { useState } from "react"
 
-import { AdminStatCard } from "@admin/components/admin-stat-card"
 import { fetchAdminApi } from "@admin/lib/admin-api"
 import { adminCopy } from "@admin/lib/admin-copy"
 
@@ -20,7 +19,7 @@ export default function ContentFactoryPage() {
     audience: "亲子游客",
   })
   const [result, setResult] = useState("")
-  const [message, setMessage] = useState<string>(adminCopy.contentFactory.noSaveNotice)
+  const [message, setMessage] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
 
   async function generateContent() {
@@ -38,7 +37,6 @@ export default function ContentFactoryPage() {
       }
 
       setResult(payload.data.content)
-      setMessage(adminCopy.contentFactory.noSaveNotice)
     } catch (error) {
       console.error("Content factory failed:", error)
       setMessage(adminCopy.contentFactory.failed)
@@ -56,16 +54,14 @@ export default function ContentFactoryPage() {
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm font-bold text-water">{adminCopy.contentFactory.subtitle}</p>
-        <h1 className="mt-1 text-2xl font-extrabold">{adminCopy.contentFactory.title}</h1>
+        <h1 className="text-2xl font-extrabold">{adminCopy.contentFactory.title}</h1>
       </header>
 
       {message ? <div className="rounded-md bg-rice p-3 text-sm font-bold text-ink/70">{message}</div> : null}
 
       <div className="grid gap-5 xl:grid-cols-[380px_minmax(0,1fr)]">
         <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
-          <AdminStatCard icon={<WandSparkles className="h-4 w-4" />} label={adminCopy.contentFactory.type} value={adminCopy.contentFactory.types[form.type]} />
-          <div className="mt-5 grid gap-3">
+          <div className="grid gap-3">
             <label className="grid gap-1 text-sm font-bold text-ink/70">
               {adminCopy.contentFactory.type}
               <select className="h-10 rounded-md border border-stone bg-rice px-3" onChange={(event) => setForm({ ...form, type: event.target.value as ContentType })} value={form.type}>
@@ -89,7 +85,7 @@ export default function ContentFactoryPage() {
         <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold text-water">{adminCopy.contentFactory.result}</p>
+              <label className="text-sm font-bold text-water" htmlFor="content-draft">{adminCopy.contentFactory.result}</label>
               <p className="mt-1 text-xs font-semibold text-ink/52">{adminCopy.contentFactory.noSaveNotice}</p>
             </div>
             <button className="flex h-10 items-center gap-2 rounded-full border border-stone px-4 text-sm font-bold" onClick={copyResult} type="button">
@@ -100,7 +96,7 @@ export default function ContentFactoryPage() {
           <textarea
             className="mt-4 min-h-[520px] w-full rounded-md border border-stone bg-rice p-4 text-sm leading-7 text-ink"
             onChange={(event) => setResult(event.target.value)}
-            placeholder={adminCopy.contentFactory.result}
+            id="content-draft"
             value={result}
           />
         </section>

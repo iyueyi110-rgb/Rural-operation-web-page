@@ -1,7 +1,7 @@
 "use client"
 
 import { KeyRound, LogIn } from "lucide-react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
@@ -9,6 +9,7 @@ import { saveAuthToken } from "@web/lib/auth-client"
 
 export function DemoLoginClient() {
   const locale = useLocale()
+  const t = useTranslations("me.login")
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -34,7 +35,7 @@ export function DemoLoginClient() {
       saveAuthToken(result.token)
       router.replace(`/${locale}/me`)
     } catch {
-      setError("演示登录失败，请稍后重试")
+      setError(t("failed"))
     } finally {
       setBusy(false)
     }
@@ -46,9 +47,9 @@ export function DemoLoginClient() {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-lychee/10 text-lychee">
           <KeyRound aria-hidden="true" className="h-6 w-6" />
         </div>
-        <h1 className="mt-5 text-2xl font-extrabold">演示模式登录</h1>
+        <h1 className="mt-5 text-2xl font-extrabold">{t("title")}</h1>
         <p className="mt-3 text-sm leading-7 text-ink/62">
-          本页面为课程汇报演示专用，无需手机号即可一键登录，体验个人中心、订单和认养记录等功能。
+          {t("notice")}
         </p>
 
         {error ? (
@@ -64,12 +65,8 @@ export function DemoLoginClient() {
           type="button"
         >
           <LogIn aria-hidden="true" className="h-4 w-4" />
-          {busy ? "登录中..." : "一键演示登录"}
+          {busy ? t("busy") : t("action")}
         </button>
-
-        <p className="mt-5 text-xs text-ink/40">
-          演示账户仅用于汇报展示，不会产生真实数据。
-        </p>
       </div>
     </main>
   )

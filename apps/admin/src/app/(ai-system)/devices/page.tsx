@@ -90,10 +90,7 @@ export default function DevicesPage() {
   return (
     <div className="grid gap-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-water">{adminCopy.devices.subtitle}</p>
-          <h1 className="mt-1 text-2xl font-extrabold">{adminCopy.devices.title}</h1>
-        </div>
+        <h1 className="text-2xl font-extrabold">{adminCopy.devices.title}</h1>
         <button
           className="flex h-10 items-center justify-center gap-2 rounded-full border border-stone bg-white px-4 text-sm font-bold"
           onClick={loadData}
@@ -107,7 +104,7 @@ export default function DevicesPage() {
       {message ? <div className="rounded-md bg-rice p-3 text-sm font-bold text-ink/70">{message}</div> : null}
 
       <div className="grid gap-3 md:grid-cols-4">
-        <AdminStatCard icon={<RadioTower className="h-4 w-4" />} label={adminCopy.devices.title} value={isLoading ? "..." : summary.total} />
+        <AdminStatCard icon={<RadioTower className="h-4 w-4" />} label={adminCopy.devices.count} value={isLoading ? "..." : summary.total} />
         <AdminStatCard label={adminCopy.devices.online} value={isLoading ? "..." : summary.online} />
         <AdminStatCard label={adminCopy.devices.offline} value={isLoading ? "..." : summary.offline} />
         <AdminStatCard label={adminCopy.devices.unknown} value={isLoading ? "..." : summary.unknown} />
@@ -126,9 +123,9 @@ export default function DevicesPage() {
           <input className="h-10 rounded-md border border-stone bg-rice px-3" onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder={adminCopy.devices.name} value={form.name} />
           <input className="h-10 rounded-md border border-stone bg-rice px-3" onChange={(event) => setForm({ ...form, type: event.target.value })} placeholder={adminCopy.devices.type} value={form.type} />
           <select className="h-10 rounded-md border border-stone bg-rice px-3" onChange={(event) => setForm({ ...form, status: event.target.value })} value={form.status}>
-            <option value="active">active</option>
-            <option value="maintenance">maintenance</option>
-            <option value="disabled">disabled</option>
+            <option value="active">{adminCopy.devices.states.active}</option>
+            <option value="maintenance">{adminCopy.devices.states.maintenance}</option>
+            <option value="disabled">{adminCopy.devices.states.disabled}</option>
           </select>
           <select className="h-10 rounded-md border border-stone bg-rice px-3" onChange={(event) => setForm({ ...form, nodeId: event.target.value })} value={form.nodeId}>
             <option value="">{adminCopy.devices.node}</option>
@@ -171,7 +168,7 @@ function DeviceCard({ device }: { device: DeviceRow }) {
           </div>
           <p className="mt-1 text-xs font-bold text-ink/52">{device.deviceId} / {device.type}</p>
           <p className="mt-2 text-sm font-semibold text-ink/62">
-            {device.node ? nodeDisplayName(device.node.slug, device.node.nameKey) : adminCopy.devices.node}
+            {device.node ? nodeDisplayName(device.node.slug, device.node.nameKey) : adminCopy.devices.unassigned}
             {device.location ? ` · ${device.location}` : ""}
           </p>
         </div>

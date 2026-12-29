@@ -1,451 +1,310 @@
 {
   "metadata": {
     "home": {
-      "title": "认养一棵树，查看后续养护记录｜走马村",
-      "description": "乡村果树认养产品 Demo，可查看认养、养护任务、审核和认养权益领取流程。"
+      "title": "认养一棵荔枝树｜走马村",
+      "description": "挑一棵走马村的荔枝树，查看村民上传的养护记录和采收安排。"
     },
     "demo": {
-      "title": "LZ-018 认养与养护 3 分钟演示｜走马村",
-      "description": "沿 LZ-018 主案例查看认养、养护任务、人工审核、认养权益和异常处理。"
+      "title": "LZ-018 认养演示｜走马村",
+      "description": "用 LZ-018 演示选树、养护、审核和领取权益。"
     },
     "explore": {
-      "title": "开始浏览｜走马村历史与四境地图",
-      "description": "进入走马村二级探索页，浏览历史长卷、天气提示与四境互动地图。"
+      "title": "村庄导览｜走马村",
+      "description": "走马岭的指路碑、村史与四境地图。"
     },
     "routes": {
-      "title": "走马村路线生成｜可解释游线",
-      "description": "按时长、人群和天气生成走马村四境游线，展示范围图、卫星图和预约节点。"
+      "title": "路线规划｜走马村",
+      "description": "按同行人、天气和游览时间规划路线。"
     },
     "booking": {
-      "title": "走马村院落预约｜日历库存与订单确认",
-      "description": "查看走马村院落库存、日期、人数和预订须知，完成待支付状态的预约确认。"
+      "title": "院落预约｜走马村",
+      "description": "查看院落价格、可订日期和可接待人数。"
     },
     "feedback": {
-      "title": "走马村反馈｜意见提交与工单跟进",
-      "description": "提交走马村内容、服务、设施、支付和其他反馈，并生成可跟进的反馈工单。"
+      "title": "意见反馈｜走马村",
+      "description": "反馈导览、服务、设施或订单问题。"
     },
     "trees": {
-      "title": "走马村荔枝树认养｜树档案与成长记录",
-      "description": "查看可认养荔枝树、模糊位置、权益说明、认养协议和成长记录时间线。"
+      "title": "果树认养｜走马村",
+      "description": "比较荔枝树的品种、树龄、认养价格和收获权益。"
     },
     "tickets": {
-      "title": "走马村门票预购｜活动与体验名额",
-      "description": "查看走马村门票、活动和研学产品预购占位。"
+      "title": "门票预购｜走马村",
+      "description": "查看票价、可选日期和体验名额。"
     },
     "me": {
-      "title": "走马村个人中心｜订单占位",
-      "description": "查看走马村预约、认养和票务订单列表占位。"
+      "title": "个人中心｜走马村",
+      "description": "查询认养记录、订单和预约。"
     },
     "privacy": {
-      "title": "走马村隐私中心｜授权管理占位",
-      "description": "查看隐私政策、数据采集和 AI 处理授权项占位。"
+      "title": "隐私中心｜走马村",
+      "description": "查看数据用途，管理个人授权。"
     },
     "products": {
-      "title": "走马村农产品预订｜线下确认订单",
-      "description": "浏览走马村农产品、伴手礼和村宴服务，提交线下确认订单。"
+      "title": "农产品预订｜走马村",
+      "description": "预订农产品、伴手礼或村宴，订单需线下确认。"
     },
     "calendar": {
-      "title": "走马村农事日历｜节气与农事时间线",
-      "description": "按节气查看走马村的荔枝、龙眼、采摘、加工和节庆农事安排。"
+      "title": "农事日历｜走马村",
+      "description": "按节气查看荔枝、龙眼的种植、采摘和加工安排。"
     },
     "activities": {
-      "title": "走马村活动宣传｜院落活动与研学工坊",
-      "description": "查看走马村荔枝采摘食育节、院落活动、研学工坊与共居体验预约。"
+      "title": "村里活动｜走马村",
+      "description": "查看采摘、食育课和院落活动的时间与地点。"
+    },
+    "renovation": {
+      "title": "村庄改造方案｜走马村",
+      "description": "查看驿亭、院落和河岸的改造示例与估算费用。"
     }
   },
   "common": {
-    "back": "返回上一级",
-    "loading": "正在整理走马村今日内容",
-    "errorTitle": "页面暂时没有加载成功",
-    "errorBody": "请检查网络后重新加载；如果仍然失败，请返回首页选择其他入口。",
+    "back": "返回",
+    "loading": "加载中…",
+    "errorTitle": "页面加载失败",
+    "errorBody": "请检查网络连接",
     "retry": "重新加载",
-    "updatedAt": "更新于 {date}"
+    "updatedAt": "更新于 {date}",
+    "offline": "已离线，数据可能过期",
+    "noScript": "部分功能需要 JavaScript",
+    "notFound": "找不到这个页面",
+    "backHome": "返回首页"
   },
   "demoPayment": {
-    "prepareFailed": "演示支付没有开始，请检查网络后重新进入。",
-    "confirmFailed": "演示支付状态没有更新，请检查网络后重新确认。",
-    "paid": "演示支付状态已更新",
-    "preparing": "正在打开演示说明",
-    "open": "查看演示支付说明",
-    "dialogTitle": "演示支付确认",
+    "prepareFailed": "无法发起支付，请重试",
+    "confirmFailed": "支付未确认，请核对订单",
+    "paid": "演示支付完成",
+    "preparing": "准备中",
+    "open": "演示支付",
+    "dialogTitle": "确认演示支付",
     "close": "关闭",
-    "warningTitle": "演示模式：确认后只更新本地演示状态，不会扣款或生成真实交易",
-    "warningBody": "继续后，订单会显示为“演示支付完成”，便于查看后续流程。",
-    "amount": "支付金额",
+    "warningTitle": "确认后只更新演示订单，不会扣款。",
+    "amount": "演示金额",
     "orderId": "订单编号",
-    "success": "演示支付已完成，订单状态已更新。",
-    "confirming": "正在更新演示状态",
-    "confirm": "确认并更新演示状态"
+    "confirming": "确认中",
+    "confirm": "确认演示支付"
   },
   "home": {
     "nav": {
-      "homeAria": "返回走马村首页顶部",
-      "aria": "首页导航",
+      "homeAria": "返回走马村首页",
+      "aria": "主导航",
       "mark": "走",
       "brand": "走马村",
       "demo": "3 分钟演示",
       "demoLogin": "演示登录",
-      "realms": "四境",
+      "realms": "四境地图",
       "weather": "天气",
-      "routes": "路线",
-      "booking": "院落预定",
-      "tickets": "门票",
-      "adoption": "认养",
+      "routes": "路线规划",
+      "booking": "院落预约",
+      "tickets": "门票预购",
+      "adoption": "果树认养",
       "me": "个人中心",
       "privacy": "隐私中心",
-      "login": "登录",
-      "start": "开始浏览",
-      "products": "农产",
-      "calendar": "农事",
+      "villager": "村民入口",
+      "feedback": "意见反馈",
+      "start": "村庄导览",
+      "calendar": "农事日历",
       "more": "更多",
-      "menu": "打开导航菜单",
-      "closeMenu": "关闭导航菜单",
-      "activities": "活动",
-      "interactions": "互动"
+      "menu": "导航",
+      "closeMenu": "关闭导航",
+      "activities": "村里活动",
+      "interactions": "互动任务"
     },
     "hero": {
-      "badge": "乡村果树认养产品 Demo",
-      "title": "认养一棵树，看看它后来长得怎么样",
-      "subtitle": "从认养到养护，每次任务、审核和权益领取都有记录。",
-      "positioning": "当前可体验认养、养护记录、人工审核和认养权益领取流程，不包含真实订单、支付或结算。",
-      "primaryCta": "查看可认养树",
-      "secondaryCta": "查看流程演示",
-      "imageAlt": "走马村山岭、溪河、村落和田园的整体鸟瞰图",
-      "startBrowsing": "开始浏览",
-      "videoAlt": "龙溪河、山岭与走马村田园的航拍影像",
-      "tagline1": "乡村果树认养 Demo",
-      "tagline2": "养护过程可以查看",
-      "tagline3": "认养 · 养护 · 审核 · 权益",
-      "systemLogic": "每次养护和审核都有记录",
-      "location": "重庆长寿区凤城街道走马村",
-      "narrative": "认养 -> 养护任务 -> 上传记录 -> 审核 -> 权益领取",
-      "spatialSystem": "认养流程记录",
-      "nodes": {
-        "0": "游客端认养入口",
-        "1": "村民端养护任务",
-        "2": "运营端人工审核",
-        "3": "认养权益领取"
-      },
+      "title": "认养一棵荔枝树",
+      "positioning": "可选一季或一年。演示订单不扣款。",
+      "videoAlt": "龙溪河与走马村果林航拍",
+      "location": "重庆市长寿区凤城街道走马村",
       "metricAbout": "约",
       "metricUnits": {
-        "0": "km?",
+        "0": "km²",
         "1": "亩",
         "2": "亩"
       },
-      "scrollHint": "向下浏览下一屏",
       "activityShowcase": {
         "name": "荔枝采摘食育节",
-        "kicker": "村落活动宣传展示",
-        "summary": "从果园采摘、食育课堂到岭上村宴，把一棵荔枝树变成可参与的周末活动。",
-        "date": "06.28 周日 09:30",
+        "date": "6 月 28 日 周日 09:30",
         "location": "荔田共生境",
         "highlights": {
-          "0": "亲子采摘体验",
-          "1": "荔枝食育课堂",
-          "2": "岭上村宴预约",
-          "3": "认养树回访礼"
+          "0": "亲子采摘",
+          "1": "荔枝食育课",
+          "2": "岭上村宴",
+          "3": "认养回访礼"
         }
       }
     },
     "history": {
-      "eyebrow": "历史纵深",
-      "title": "沿一条山岭，读懂四段走马",
-      "description": "从地方志中的建制沿革到走马岭实物遗存，再到今天的四境共建，这是一条经过来源校对的村落叙事线。",
+      "title": "走马岭与走马村",
       "sections": {
         "tang": {
-          "title": "唐代乐温县：地域历史的远景",
-          "body": "《长寿区志》所载唐代乐温县建制，为今天长寿地域的历史沿革提供了时间坐标。这里把它作为区域背景呈现，不将古代县域边界或治所位置直接等同于今天的走马村。",
-          "source": "来源依据：《长寿区志》相关建制沿革记载；文案已按区域史口径校对。"
+          "title": "唐代的乐温县",
+          "body": "唐代，今天的长寿一带曾设乐温县。",
+          "source": "《长寿区志》建制沿革"
         },
         "lychee": {
-          "title": "荔枝古道：妃子园留下的线索",
-          "body": "《涪州志》保存了天宝年间妃子园相关记载，为长寿一带荔枝生产与山地交通的历史联系留下线索。走马岭古道的叙事由此连接果林、驿路与季节性的行旅记忆。",
-          "source": "来源依据：《涪州志》天宝年间妃子园相关记载；不把文献线索扩写为未经证实的具体路线。"
+          "title": "荔枝与妃子园",
+          "body": "《涪州志》记下了天宝年间的妃子园。那时荔枝从哪条山路运出，单凭这条记载还无法确定。",
+          "source": "《涪州志》妃子园相关记载"
         },
         "milestone": {
-          "title": "光绪二十三年：一方指路碑",
-          "body": "走马岭出土的清光绪二十三年指路碑，是古道交通可被触摸的实物见证。碑刻所指向的道路网络，让地方志中的宏观时间落到村民往来、商旅辨路的日常尺度。",
-          "source": "来源依据：走马岭出土清光绪二十三年指路碑实物；后续展示以文物核验信息为准。"
+          "title": "光绪二十三年的指路碑",
+          "body": "走马岭出土了一方清代指路碑。碑上刻着路的去向，过岭的人靠它辨认方向。",
+          "source": "走马岭出土指路碑，清光绪二十三年（1897 年）"
         },
         "modern": {
-          "title": "当代走马村：四境共同生长",
-          "body": "今天的长寿区凤城街道走马村，以古道叙事境、荔田共生境、韧谷研学境和岭上共居境组织新的乡村体验。这里所说的走马村并非九龙坡区走马古镇，两者是不同的地理实体。",
-          "source": "来源依据：当代走马村四境规划；行政区划明确为重庆市长寿区凤城街道走马村。"
+          "title": "今天的走马村",
+          "body": "走马村在重庆市长寿区凤城街道。村里的古道、荔枝林、河谷和山间院落，在规划图上分成四片，合称“四境”。",
+          "source": "走马村四境规划"
         }
       },
       "audio": {
-        "tang": "收听乐温县建制讲述",
-        "lychee": "收听荔枝古道讲述",
-        "milestone": "收听指路碑讲述",
-        "modern": "收听当代四境讲述",
-        "pending": "音频制作中"
+        "tang": "听乐温县的历史",
+        "lychee": "听妃子园的故事",
+        "milestone": "听指路碑的故事",
+        "modern": "听走马村四境介绍"
       }
-    },
-    "quickActions": {
-      "tickets": "门票预购",
-      "me": "个人中心",
-      "villager": "村民入口",
-      "privacy": "隐私中心"
     },
     "stats": {
       "area": {
         "value": "约 1.8 km²",
-        "label": "概念研究范围"
+        "label": "研究范围"
       },
       "forest": {
         "value": "3107 亩",
-        "label": "林地与山岭本底"
+        "label": "林地与山岭"
       },
       "fields": {
         "value": "2383 亩",
-        "label": "耕地与果林资源"
+        "label": "耕地与果林"
       }
     },
     "weather": {
-      "eyebrow": "今日天气与出行提示",
-      "temperature": "19.7℃",
-      "summary": "以温和天气作为首页默认示例；后续阶段接入天气服务后，将根据降雨、高温和预警自动调整路线建议。",
-      "realtime": "重庆市长寿区走马村",
-      "pending": "待配置",
-      "configureHint": "配置 QWEATHER_API_KEY 后自动切换为实时天气",
-      "configureLink": "查看路线建议"
+      "eyebrow": "村里天气",
+      "pending": "暂无天气数据"
     },
     "playCards": {
       "route": {
-        "title": "半日轻游",
-        "body": "云驿报到、古道漫行、荔田停留和水岸休憩，适合首次到访。",
-        "link": "生成路线"
+        "title": "半日游",
+        "link": "规划路线"
       },
       "courtyard": {
-        "title": "最近可订院落",
-        "body": "优先展示岭上共居院和低碳民宿院，后续接入日历库存。",
-        "link": "查看院落"
+        "title": "院落预约",
+        "link": "查空位"
       },
       "tree": {
-        "title": "荔枝树认养",
-        "body": "先看树档案和认养权益，再决定是否认养。",
-        "link": "查看可认养树"
+        "title": "果树认养",
+        "link": "去选树"
       }
-    },
-    "guardrails": {
-      "title": "当前是产品 Demo",
-      "body": "页面使用演示和模拟数据，用来验证流程与权限，不代表项目已经真实运营。"
     },
     "systemModules": {
-      "kicker": "认养之后",
-      "title": "认养以后，可以继续查看这些记录",
-      "body": "认养人查看树木状态，村民领取养护任务，运营人员审核养护记录并确认权益领取。",
-      "items": {
-        "0": {
-          "tag": "关系入口",
-          "title": "荔枝树认养",
-          "body": "查看树档案、认养方案、养护记录和认养权益。",
-          "status": "可查看"
-        },
-        "1": {
-          "tag": "游客服务",
-          "title": "路线推荐",
-          "body": "结合天气、人群、时长和节点容量，生成可解释的山地游线。",
-          "status": "演示中"
-        },
-        "2": {
-          "tag": "空间经营",
-          "title": "院落预约",
-          "body": "把岭上院落、食育课堂和古道驿站转成可预订、可确认的运营单元。",
-          "status": "流程演示"
-        },
-        "3": {
-          "tag": "养护任务",
-          "title": "本周需要完成的养护",
-          "body": "村民可以查看任务要求、截止时间和需要上传的养护照片。",
-          "status": "Demo 可用"
-        },
-        "4": {
-          "tag": "人工审核",
-          "title": "检查养护记录",
-          "body": "运营人员查看照片和说明，缺少材料时写明原因并退回补充。",
-          "status": "人工确认"
-        },
-        "5": {
-          "tag": "建筑结果",
-          "title": "空间更新",
-          "body": "持续运营暴露出的停留、风险和产业需求，反推驿站、院落、工坊与水岸修复。",
-          "status": "方案展示"
-        }
-      }
-    },
-    "cloudPreview": {
-      "kicker": "后台记录",
-      "title": "任务、审核和权益进度",
-      "cards": {
-        "0": {
-          "label": "认养人",
-          "value": "查看树木近况",
-          "body": "从同一认养记录进入树档案、养护更新和权益领取。"
-        },
-        "1": {
-          "label": "现场协作",
-          "value": "任务分派",
-          "body": "村民可以看到任务要求、截止时间和提交记录。"
-        },
-        "2": {
-          "label": "运营审核",
-          "value": "确认是否完成",
-          "body": "运营人员检查养护照片和说明，最终结果由人工确认。"
-        }
-      }
+      "title": "村内服务",
+      "imageAlt": "村民在荔枝古道旁查看地图"
     },
     "operationFlow": {
-      "kicker": "认养流程",
-      "title": "认养一棵树以后会发生什么",
-      "body": "认养 ID 会关联订单、养护任务和养护记录，方便三类角色查看同一件事。",
+      "title": "果树养护分工",
       "steps": {
         "0": {
-          "label": "游客端",
-          "title": "认养一棵树",
-          "body": "查看树档案和认养权益，确认方案后生成演示认养单。"
+          "label": "认养人",
+          "body": "选树、定期限，查看养护记录，按约定领取果实。"
         },
         "1": {
-          "label": "村民端",
-          "title": "生成养护任务",
-          "body": "浇灌、修剪、拍照、导览、采摘和物流被拆成可执行任务。"
+          "label": "村民",
+          "body": "按任务浇水、修枝，上传照片和养护记录。"
         },
         "2": {
-          "label": "运营端",
-          "title": "审核养护记录",
-          "body": "检查照片和说明；材料不足时写明缺少内容并退回。"
-        },
-        "3": {
           "label": "运营人员",
-          "title": "确认权益进度",
-          "body": "审核通过后再确认认养权益和结算状态，高风险操作仍需人工处理。"
-        },
-        "4": {
-          "label": "建筑空间",
-          "title": "反推更新节点",
-          "body": "高频停留、产业需求和风险点成为院落、驿站、工坊与水岸更新依据。"
+          "body": "核对照片和养护记录。材料不全时，注明缺项并退回。"
         }
       },
-      "result": "退款、判责和结算不会由 AI 或规则直接决定，必须由运营人员确认。"
+      "imageAlt": "村民和设计人员在老院落旁讨论改造方案"
     },
     "realms": {
-      "eyebrow": "Four Realms",
-      "title": "四境不是四个景点，而是四种可运营的乡村体验",
-      "description": "每个场景都连接内容、路线、预约、认养或反馈，帮助游客从看见走马村走向参与走马村。",
       "ancientRoad": {
         "title": "古道叙事境",
-        "summary": "修复古道节点、驿站记忆和长寿文化展示，形成慢行游线、声音导览和文化研学入口。",
-        "cta": "下一步开放详情",
-        "titleImageAlt": "山岭古道与清晨光线中的行旅场景"
+        "summary": "走马岭古道、指路碑与驿站。",
+        "cta": "看古道"
       },
       "lycheeField": {
         "title": "荔田共生境",
-        "summary": "围绕荔枝种植、采摘、加工、食育、认养和节庆活动，把一棵树延展成一桌宴。",
-        "cta": "查看认养预告",
-        "titleImageAlt": "走马村果林与田园肌理"
+        "summary": "荔枝采摘、果树认养和食育课。",
+        "cta": "看果园"
       },
       "resilienceValley": {
         "title": "韧谷研学境",
-        "summary": "把龙溪河、山谷雨洪、湿地净化和水电记忆转化为生态修复、自然观察和水安全教育。",
-        "cta": "查看天气提示",
-        "titleImageAlt": "水岸、院落和山谷形成的韧性生态场景"
+        "summary": "沿龙溪河观察湿地与山谷水流。",
+        "cta": "看河谷"
       },
       "ridgeDwelling": {
         "title": "岭上共居境",
-        "summary": "通过绿色建筑改造、院落更新和公共空间补足，承载民宿、乡创、工坊和村民共享生活。",
-        "cta": "查看院落预告",
-        "titleImageAlt": "岭上院落与庭院中的乡村共居场景"
+        "summary": "岭上的院落、民宿和工坊。",
+        "cta": "看院落"
       }
     },
     "mapGateway": {
-      "eyebrow": "四境空间",
-      "title": "选择你的探索方向",
-      "description": "在地图上进入四种乡村体验。点击境域多边形或下方入口，即可继续查看场景、路线、预约与认养内容。",
-      "mapAria": "走马村四境互动地图",
-      "legendAria": "四境场景入口",
+      "title": "四境地图",
+      "mapAria": "走马村四境地图",
+      "legendAria": "四境导览",
       "locationLabel": "重庆市长寿区走马村",
-      "anchorHint": "指路碑、古树与药铺合院",
       "provider": {
-        "loading": "地图加载中",
+        "loading": "地图加载中…",
         "amap": "高德卫星图",
-        "leaflet": "Leaflet 地图"
-      },
-      "anchors": {
-        "milestone": "光绪指路碑",
-        "ancientTree": "古荔枝树",
-        "courtyard": "药铺合院"
+        "leaflet": "卫星图"
       }
     },
-    "booking": {
-      "eyebrow": "Courtyard Preview",
-      "title": "院落预约先从可理解的入住入口开始",
-      "body": "首页先展示院落资源、入住提示和库存接入位置。下一阶段后，将补齐日历、人数、预订须知和订单确认。",
-      "status": "预约流程将在院落预约阶段开放",
-      "imageAlt": "走马村石头房子和传统院落空间"
-    },
     "adoption": {
-      "eyebrow": "Tree Adoption Preview",
-      "title": "认养一棵树，并查看后续的养护记录",
-      "body": "先查看树档案和认养权益。认养后，每次养护任务、照片说明和审核结果都会留下记录。",
-      "imageAlt": "走马村荔枝果林与可认养荔枝树",
-      "imageBadge": "树木近况会持续更新",
-      "cta": "查看可认养树",
-      "ctaHint": "进入树木列表，先查看树档案、认养权益和养护记录。",
+      "title": "认养方案",
+      "imageAlt": "走马村荔枝林",
+      "cta": "去选树",
       "steps": {
         "1": {
-          "title": "树档案",
-          "body": "展示树种、树龄、健康状态和模糊位置。"
+          "title": "品种与树龄",
+          "body": "按树编号查品种、树龄和健康状况。"
         },
         "2": {
-          "title": "成长记录",
-          "body": "用养护日志记录浇灌、修剪、采摘和照片。"
+          "title": "认养期限",
+          "body": "可选一季或一年，费用按树和期限计算。"
         },
         "3": {
-          "title": "权益兑现",
-          "body": "明确活动参与、收获领取和认养证书。"
+          "title": "采收与配送",
+          "body": "收获份额、到村采摘和配送方式以所选方案为准。"
         }
       }
     },
     "deck": {
-      "page1": "项目总览",
-      "page2": "历史纵深",
-      "page3": "四境空间",
-      "page4": "参与方式"
+      "page1": "走马村",
+      "page2": "村内服务",
+      "page3": "村史与地图",
+      "page4": "认养方案",
+      "position": "第 {current} 页，共 {total} 页",
+      "page": "第 {number} 页",
+      "previous": "上一页",
+      "next": "下一页"
     }
   },
   "booking": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "院落预约阶段"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Courtyard Booking",
-      "title": "院落预约先把可订、可住、待支付说清楚",
-      "body": "本阶段使用本地结构化库存，不接真实支付。用户可以选择院落、日期、人数和支付方式，生成待支付订单确认。"
+      "title": "院落预约"
     },
     "guardrail": {
-      "title": "支付入口待接入",
-      "body": "当前只展示预约确认和待支付状态，不模拟真实扣款；后续接入支付时必须走统一支付单、幂等键和沙箱模式。"
+      "body": "演示预约，不扣款、不留房。请勿填写真实手机号。"
     },
     "list": {
-      "eyebrow": "院落列表",
-      "title": "选择一个本次可预约的院落",
-      "body": "院落先按岭上共居、荔田食育和古道驿站三类资源组织，后续再迁移到 /api/v1/courtyards。",
-      "capacity": "可接待人数",
-      "price": "价格提示",
+      "capacity": "人数上限",
+      "price": "价格",
       "minNights": "最少晚数",
-      "select": "选择院落",
+      "select": "选择",
       "selected": "已选择"
     },
     "form": {
-      "eyebrow": "预约信息",
-      "title": "确认日期、人数和支付方式",
-      "dateLabel": "入住或使用日期",
-      "guestsLabel": "到访人数",
+      "title": "预约信息",
+      "dateLabel": "使用日期",
+      "guestsLabel": "人数",
       "guestsValue": "{count} 人",
       "paymentModeLabel": "支付方式",
-      "confirm": "确认预约",
-      "confirming": "正在生成预约"
+      "confirm": "提交演示预约",
+      "confirming": "提交中"
     },
     "dates": {
       "jun20": "2026 年 6 月 20 日",
@@ -455,7 +314,7 @@
     },
     "inventory": {
       "available": "可订",
-      "limited": "余量紧张",
+      "limited": "余量不多",
       "booked": "已订满",
       "maintenance": "维护中"
     },
@@ -473,44 +332,42 @@
     "notice": {
       "title": "预订须知",
       "activitiesTitle": "近期活动",
-      "activitiesEmpty": "这座院落近期没有活动，可返回列表查看其他院落。"
+      "activitiesEmpty": "近期暂无活动"
     },
     "messages": {
-      "capacityExceeded": "当前人数超过该院落接待上限，请减少人数或选择更大院落。",
-      "submitFailed": "预约没有提交成功，请检查日期、人数和网络后重新提交。"
+      "capacityExceeded": "人数超限，请减少人数",
+      "submitFailed": "预约失败，请重试"
     },
     "order": {
-      "title": "预约已生成",
-      "body": "订单已进入待支付状态。当前支付入口尚未接入，不会发生真实扣款。",
-      "status": "订单状态：待支付",
-      "paymentStatus": "支付状态：待接入支付",
-      "paymentEntry": "支付入口待接入",
+      "title": "预约单已提交",
       "idLabel": "订单号",
-      "createdAtLabel": "创建时间"
+      "createdAtLabel": "创建时间",
+      "pending": "待演示支付",
+      "paid": "演示支付已完成"
     },
     "courtyards": {
       "ridgeShared": {
         "name": "岭上共居院",
-        "summary": "适合小团队住一晚或做半日共创活动，连接村宴、晨间农事和岭上慢行。",
-        "location": "岭上共居境 · 靠近程家湾与涂家湾",
+        "summary": "可过夜或办半日活动，附近有村宴和晨间农事体验。",
+        "location": "岭上共居境 · 程家湾与涂家湾附近",
         "price": "¥680 起",
-        "notice": "建议提前一天确认到达时间；夜宿需携带有效证件，停车后以短程接驳或步行为主。",
-        "imageAlt": "岭上共居院的院落空间"
+        "notice": "建议提前一天确认到达时间。住宿需带有效证件，停车后可步行或换乘接驳车。",
+        "imageAlt": "岭上共居院"
       },
       "lycheeFood": {
         "name": "荔下共享院",
-        "summary": "面向亲子家庭和食育小组，适合采摘、食育课堂、村宴前置准备和短暂停留。",
+        "summary": "亲子采摘、食育课和村宴备餐。",
         "location": "荔田共生境 · 靠近荔枝与桂圆果园",
         "price": "¥298 起",
-        "notice": "食育课程需提前确认物料；雨天保留室内课堂，取消泥地采摘段。",
+        "notice": "课前需确认材料。雨天照常上室内课，取消泥地采摘。",
         "imageAlt": "荔下共享院和石屋院落"
       },
       "ancientStation": {
         "name": "古道驿站院",
-        "summary": "服务古道轻游、声音导览和茶歇补给，当前处于维护准备状态。",
-        "location": "古道叙事境 · 靠近走马岭古道节点",
+        "summary": "古道沿线的茶歇点，设有语音导览。",
+        "location": "古道叙事境 · 走马岭古道旁",
         "price": "待定",
-        "notice": "该院落正在维护准备，暂不开放确认预约；可先选择其他院落。",
+        "notice": "维护期间暂停预约。",
         "imageAlt": "古道驿站院和传统庭院"
       }
     },
@@ -522,52 +379,45 @@
       "foodClassroom": "食育课堂",
       "harvestTable": "采摘餐桌",
       "familyFriendly": "亲子友好",
-      "rainShelter": "雨天转场",
-      "audioGuide": "声音导览",
-      "teaBreak": "茶歇补给",
-      "lightWalk": "轻体力慢行",
+      "rainShelter": "雨天可转室内",
+      "audioGuide": "语音导览",
+      "teaBreak": "茶歇",
+      "lightWalk": "轻松步行",
       "historyWall": "古道故事墙"
     }
   },
   "feedback": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "反馈和后台阶段"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Feedback",
-      "title": "把现场反馈变成可跟进的运营工单",
-      "body": "本阶段开放前台反馈提交入口，支持分类、紧急程度、满意度和文字说明。提交后会生成工单编号，并进入后台反馈管理列表。"
+      "title": "意见反馈"
     },
     "guardrail": {
-      "title": "反馈内容会先脱敏",
-      "body": "手机号和精确坐标等敏感信息会在进入工单前做基础遮盖。后续若接入 AI 总结，也必须先通过脱敏与后端模型适配层。"
+      "body": "反馈可能交由外部 AI 分类。系统会遮盖识别出的手机号和坐标，请勿填写个人信息。"
     },
     "form": {
-      "eyebrow": "提交反馈",
-      "title": "告诉我们这次体验哪里需要跟进",
-      "body": "请尽量描述发生的位置、时间和现象。系统会先生成待处理工单，不会公开展示你的反馈内容。",
       "categoryLabel": "反馈分类",
       "severityLabel": "紧急程度",
       "ratingLabel": "满意度",
-      "ratingAria": "{count} 分满意度",
-      "contentLabel": "反馈内容",
-      "contentPlaceholder": "例如：游客中心到陶家湾停车点的导视不够明显，老人找路时需要工作人员二次说明。",
+      "ratingAria": "满意度 {count} 分",
+      "contentLabel": "反馈内容（至少 8 字）",
+      "contentPlaceholder": "例如，游客中心到陶家湾停车场的路标看不清。",
       "remaining": "还可输入 {count} 字",
       "submit": "提交反馈",
       "submitting": "正在提交"
     },
     "categories": {
-      "content": "内容讲解",
-      "service": "服务接待",
-      "facility": "设施导视",
-      "payment": "支付订单",
+      "content": "导览讲解",
+      "service": "接待服务",
+      "facility": "设施与指引",
+      "payment": "订单与支付",
       "other": "其他问题"
     },
     "severities": {
-      "low": "普通记录",
+      "low": "一般意见",
       "medium": "需要跟进",
-      "high": "影响体验",
+      "high": "影响游览",
       "urgent": "现场紧急"
     },
     "statuses": {
@@ -578,48 +428,34 @@
       "closed": "已关闭"
     },
     "messages": {
-      "contentRequired": "请至少输入 8 个字的反馈内容。",
-      "submitFailed": "反馈没有提交成功，请检查网络后重新提交。"
+      "contentRequired": "请至少输入 8 个字",
+      "submitFailed": "提交失败，请重试"
     },
     "result": {
-      "title": "提交结果",
-      "body": "提交成功后，这里会显示工单编号和当前状态；后台可继续更新处理记录。",
-      "empty": "填写并提交反馈后，系统会生成一个可跟进的工单。",
       "success": "反馈已提交",
-      "ticketId": "工单编号",
+      "ticketId": "工单号",
       "status": "当前状态"
     }
   },
   "trees": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "荔枝树认养阶段"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Tree Adoption",
-      "title": "先看看这棵树，再决定是否认养",
-      "body": "这里可以查看树档案、养护记录和认养权益。当前只生成演示认养单，不会发生真实扣款。"
-    },
-    "guardrail": {
-      "locationTitle": "只展示模糊位置",
-      "locationBody": "树档案不公开精确 GPS，只展示果园片区和相对方位，保护果园经营安全与用户隐私。",
-      "paymentTitle": "支付入口待接入",
-      "paymentBody": "当前仅生成待支付认养确认。后续接入支付时必须走统一支付单、幂等键和沙箱模式。"
+      "title": "果树认养",
+      "body": "位置仅标到果园片区。演示订单不扣款。"
     },
     "list": {
-      "eyebrow": "可认养树",
-      "title": "查看目前可以认养的荔枝树",
-      "body": "每棵树都有树龄、健康状态、模糊位置和最近的养护记录。",
-      "species": "树种",
+      "species": "品种",
       "age": "树龄",
       "ageValue": "{count} 年",
       "health": "健康状态",
-      "select": "查看这棵树",
-      "selected": "正在查看"
+      "select": "选这棵",
+      "selected": "已选中"
     },
     "availability": {
       "available": "可认养",
-      "limited": "可认养",
+      "limited": "名额有限",
       "maintenance": "养护观察中"
     },
     "health": {
@@ -629,30 +465,23 @@
       "poor": "需养护"
     },
     "profile": {
-      "eyebrow": "树档案",
+      "eyebrow": "树木档案",
       "planTitle": "认养方案",
-      "selectCta": "认养这棵树",
+      "selectCta": "查看认养方案",
       "fireMemoryTitle": "山火记忆",
-      "fireMemoryEmpty": "运营后台尚未录入山火记忆。",
       "newShootsTitle": "新梢记录",
-      "newShootsEmpty": "运营后台尚未录入新梢记录。",
       "growthPhotosTitle": "成长照片",
       "growthPhotoAlt": "{name} 成长照片 {index}",
-      "growthPhotosEmpty": "还没有成长照片。运营人员上传后会显示在这里。",
       "fruitDestinationTitle": "果实去向",
-      "fruitDestinationFallback": "运营后台已记录本次采摘果实去向。",
-      "fruitDestinationEmpty": "还没有果实去向记录。采摘完成后由运营人员补充。",
-      "careLogsEmpty": "还没有养护记录。完成养护任务并通过审核后会显示在这里。"
+      "careLogsEmpty": "暂无已审核的养护记录"
     },
     "experience": {
       "environment": {
-        "eyebrow": "果园微气候",
-        "title": "树下环境",
-        "description": "优先读取 LoRa 传感数据；断线或维护时切换为当季历史气候基准值。",
+        "title": "果园环境",
         "status": {
-          "loading": "读取传感数据",
-          "active": "LoRa 实时",
-          "warning": "传感断线",
+          "loading": "读取中",
+          "active": "实时监测",
+          "warning": "设备离线",
           "inactive": "设备维护中"
         },
         "metrics": {
@@ -661,13 +490,12 @@
           "lightIntensity": "光照强度"
         },
         "progressAria": "{label}指标进度",
-        "baselineNote": "当前显示走马村当季历史气候基准值，传感恢复后会自动切回实时数据。",
-        "inactiveNote": "设备正在维护，指标暂以历史基准灰显。"
+        "baselineNote": "显示走马村同期历史基准值。",
+        "inactiveNote": "暂无实时读数",
+        "baseline": "历史值"
       },
       "rights": {
-        "eyebrow": "Adoption Rights",
-        "title": "认养权益领取进度",
-        "description": "这里显示收获、到访、树牌和配送权益目前是否可以领取。",
+        "title": "认养权益",
         "state": {
           "unlocked": "已生效",
           "locked": "待支付",
@@ -675,50 +503,47 @@
         },
         "cards": {
           "harvestQuota": {
-            "title": "最低产量保障",
-            "body": "本周期保障 {quota} 收获额度或等值农产品。"
+            "title": "保底收获",
+            "body": "每期至少 {quota} 荔枝或等值农产品。"
           },
           "onsiteBooking": {
-            "title": "实地采摘预约",
-            "body": "采收季可优先选择到村采摘时段。"
+            "title": "优先预约采摘",
+            "body": "采收季可优先选时段。"
           },
           "nameplate": {
-            "title": "专属树牌定制",
-            "body": "为认养树生成专属姓名与祝福树牌。"
+            "title": "定制树牌",
+            "body": "树牌可写姓名和祝福。"
           },
           "coldChain": {
             "title": "冷链包邮",
-            "body": "无法到村时可选择采摘后冷链配送。"
+            "body": "可代摘，冷藏寄送。"
           }
         },
-        "lockedNote": "当前是待支付演示状态，尚不能领取这些权益。",
-        "previewNote": "确认认养方案后，可以查看对应的认养权益。"
+        "lockedNote": "完成演示支付后可领取。"
       },
       "growth": {
-        "eyebrow": "Growth Timeline",
-        "title": "一颗荔枝的生长旅程",
-        "description": "横向滑动选择生长节点，查看花期、挂果、转熟与采收的阶段变化。",
+        "title": "荔枝生长期",
         "timelineAria": "荔枝生长阶段",
         "stages": {
           "flowering": {
             "label": "花期",
             "body": "花序展开，等待授粉。",
-            "detail": "花期重点观察温湿度与降雨，保持树冠通风，减少花序损伤。"
+            "detail": "花期留意气温、湿度和降雨，保持树冠通风。"
           },
           "fruiting": {
             "label": "挂果",
-            "body": "幼果形成，进入稳果期。",
-            "detail": "挂果期记录幼果密度与枝条承载，结合土壤水分安排精细养护。"
+            "body": "幼果长出。",
+            "detail": "查看每枝挂果多少、枝条能否承重，再检查土壤水分。"
           },
           "ripening": {
             "label": "转熟",
-            "body": "果皮着色，糖度累积。",
-            "detail": "转熟期持续观察光照、果色和天气，准备采收预约与品质记录。"
+            "body": "果皮转红，果肉变甜。",
+            "detail": "看日照、果色和天气，安排采摘时间。"
           },
           "harvest": {
             "label": "采收",
-            "body": "成熟采摘，兑现权益。",
-            "detail": "按预约时段采收并记录果实去向，可到村体验或选择冷链配送。"
+            "body": "荔枝成熟，可以采摘。",
+            "detail": "按预约时间到村采摘，或选择冷链寄送。"
           }
         }
       }
@@ -726,17 +551,17 @@
     "plans": {
       "seasonal": {
         "label": "一季认养",
-        "body": "适合首次体验，包含阶段性成长记录和一次收获权益。"
+        "body": "成长记录、一次收获。"
       },
       "annual": {
         "label": "全年认养",
-        "body": "适合长期陪伴，覆盖节气提醒、养护更新、活动和证书。"
+        "body": "节气提醒、养护记录、活动和认养证书。"
       }
     },
     "rights": {
-      "title": "权益说明",
-      "harvestBox": "季节收获礼盒或等值农产品权益",
-      "careUpdates": "节气养护记录和照片更新",
+      "title": "认养权益",
+      "harvestBox": "当季礼盒或等值农产品",
+      "careUpdates": "按节气更新养护记录和照片",
       "certificate": "电子认养证书",
       "farmEvent": "优先参与采摘或养护活动",
       "familyClass": "亲子食育课堂优先名额"
@@ -746,84 +571,82 @@
       "spring": {
         "date": "2026 年 3 月",
         "title": "春梢观察",
-        "body": "新梢抽发稳定，叶色均匀，进入春季巡护记录。"
+        "body": "新梢长势平稳，叶色均匀。"
       },
       "pruning": {
         "date": "2026 年 4 月",
         "title": "轻修剪",
-        "body": "完成通风枝整理，保留树冠形态，不做过度修剪。"
+        "body": "疏剪过密枝条，保留原有树形。"
       },
       "photo": {
         "date": "2026 年 6 月",
         "title": "档案照片更新",
-        "body": "补充树冠、树干和果园片区照片，用于后续认养证书。"
+        "body": "补拍了树冠、树干和果园照片，供制作认养证书使用。"
       },
       "flower": {
         "date": "2026 年 4 月",
         "title": "花期观察",
-        "body": "花序状态良好，适合亲子课堂讲解荔枝生长节律。"
+        "body": "花序长势良好，适合亲子课堂观察。"
       },
       "care": {
         "date": "2026 年 5 月",
         "title": "养护观察",
-        "body": "进入养护观察期，暂缓开放认养确认。"
+        "body": "养护观察期间暂停认养。"
       },
       "note": {
         "date": "2026 年 6 月",
         "title": "维护备注",
-        "body": "建议完成下一次专业复核后再开放认养。"
+        "body": "建议复查后再开放认养。"
       }
     },
     "agreement": {
-      "title": "认养协议确认",
-      "body": "我已了解认养权益、养护记录更新频率、收获领取方式，以及当前不会发生真实支付。"
+      "title": "认养协议",
+      "body": "我已了解认养权益、养护记录更新频率和收获方式。本次为演示，不扣款。"
     },
     "messages": {
-      "unavailable": "这棵树目前不能认养，请返回列表选择其他树木。",
-      "needAgreement": "请先阅读并勾选认养协议，再认养这棵树。",
-      "submitFailed": "认养单没有生成，请检查网络后重新提交。"
+      "unavailable": "暂不可认养，请另选",
+      "submitFailed": "下单失败，请重试"
     },
     "form": {
-      "confirm": "认养这棵树",
-      "confirming": "正在生成认养单"
+      "confirm": "提交认养单",
+      "confirming": "提交中"
     },
     "order": {
-      "title": "演示认养单已生成",
-      "body": "本次认养进入待支付演示状态。页面不会扣款，也不会生成真实订单。",
-      "status": "订单状态：待支付",
-      "paymentStatus": "支付状态：待接入支付",
-      "paymentEntry": "支付入口待接入",
+      "title": "已生成演示认养单",
+      "paymentStatus": "待演示支付",
       "idLabel": "认养单号",
-      "createdAtLabel": "创建时间"
+      "createdAtLabel": "创建时间",
+      "amount": "订单金额",
+      "activated": "认养已生效"
     },
     "trees": {
       "lz018": {
         "name": "云荔 018 号",
-        "species": "妃子笑荔枝",
-        "summary": "树势和养护记录较完整，可用于查看认养与养护流程。",
-        "location": "荔田共生境北侧果园片区，靠近村道但不展示精确坐标。",
+        "species": "妃子笑",
+        "summary": "3 月新梢长势平稳，4 月疏剪了过密的枝条。",
+        "location": "荔田共生境北侧果园，近村道",
         "imageAlt": "云荔 018 号十二年生妃子笑荔枝树",
         "prices": {
-          "seasonal": "¥399",
-          "annual": "¥999"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz026": {
         "name": "云荔 026 号",
-        "species": "桂味荔枝",
-        "summary": "养护记录包含亲子食育活动相关说明。",
-        "location": "荔田共生境中部果园片区，靠近食育课堂动线。",
+        "species": "桂味",
+        "summary": "4 月花序长势良好，适合亲子课堂观察。",
+        "location": "荔田共生境中部果园，近食育课堂",
         "imageAlt": "云荔 026 号八年生桂味荔枝树",
         "prices": {
-          "seasonal": "¥359",
-          "annual": "¥899"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz041": {
         "name": "云荔 041 号",
-        "species": "老树荔枝",
-        "summary": "树龄较高，当前以养护观察和记录展示为主。",
-        "location": "荔田共生境南侧老树片区，坐标仅作内部养护使用。",
+        "species": "老荔枝树",
+        "summary": "老树正在养护观察，暂不开放认养。",
+        "location": "荔田共生境南侧老树区",
         "imageAlt": "云荔 041 号二十三年生养护观察老荔枝树",
         "prices": {
           "seasonal": "待定",
@@ -833,20 +656,20 @@
     },
     "shipment": {
       "title": "代摘代寄",
-      "body": "可在树档案页提交代摘时间和收货信息。前台展示物流时会自动脱敏手机号和地址。",
-      "enableLabel": "需要代摘并寄送果实",
+      "body": "物流信息会隐藏部分手机号和地址。",
+      "enableLabel": "委托采摘并寄送",
       "dateLabel": "采摘日期",
       "timeSlotLabel": "时间段",
       "guestCountLabel": "采摘人数",
       "recipientNameLabel": "收件人",
       "recipientPhoneLabel": "手机号",
       "recipientAddressLabel": "收货地址",
-      "submit": "提交代摘代寄",
+      "submit": "提交申请",
       "submitting": "提交中",
-      "success": "代摘代寄单已生成，等待后台确认采摘和物流。",
-      "failed": "代摘代寄单没有生成，请检查填写内容和网络后重新提交。",
+      "success": "已提交，待确认采摘和配送",
+      "failed": "提交失败，请检查后重试",
       "destination": "代摘代寄",
-      "destinationNote": "游客在树档案页选择代摘代寄，果实寄往填写地址。",
+      "destinationNote": "按收货地址寄送。",
       "statusTitle": "物流状态",
       "courier": "快递公司",
       "trackingNumber": "快递单号",
@@ -860,61 +683,49 @@
   },
   "tickets": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "门票预购 MVP"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Tickets",
-      "title": "门票和活动先做可预购的产品占位",
-      "body": "本阶段不接真实支付，先展示门票、食育课和研学工坊的产品结构，后续接入票务库存与统一支付单。"
-    },
-    "card": {
-      "price": "预购价格",
-      "stock": "名额状态",
-      "pendingPayment": "支付入口待接入"
+      "title": "门票预购"
     },
     "notice": {
-      "title": "预购说明",
-      "body": "当前仅展示产品和待支付入口，不生成真实票务核销码。后续接入 /api/v1/tickets/products 与 /api/v1/ticket-orders。"
+      "body": "演示预购，不扣款、不发入场码。请勿填写真实手机号。"
     },
     "products": {
       "ancientRoad": {
         "scene": "古道叙事境",
-        "name": "古道声音导览票",
-        "summary": "包含古道节点讲解、茶歇预留和轻量导览设备占位。",
+        "name": "古道语音导览票",
+        "summary": "含沿途讲解和茶歇预约。",
         "price": "¥39 起",
-        "stock": "每日 40 个名额"
+        "stock": "每天 40 人"
       },
       "lycheeClass": {
         "scene": "荔田共生境",
         "name": "亲子荔枝食育课",
-        "summary": "围绕果树档案、采摘知识和小型加工体验组织。",
+        "summary": "认识荔枝树，学习采摘和加工果实。",
         "price": "¥98 起",
-        "stock": "周末余量紧张"
+        "stock": "周末余位不多"
       },
       "resilienceWorkshop": {
         "scene": "韧谷研学境",
         "name": "雨洪韧性工坊",
-        "summary": "面向研学团队的水安全和生态修复课程。",
+        "summary": "研学团体课程，学习水边安全和生态修复。",
         "price": "¥128 起",
-        "stock": "团队预约制"
+        "stock": "需团体预约"
       }
     },
     "list": {
-      "eyebrow": "可预购产品",
-      "title": "选择门票或活动",
-      "body": "当前为产品占位，后续接入真实库存与核销码。",
-      "select": "选择预购",
+      "title": "门票与课程",
+      "select": "选择",
       "selected": "已选择"
     },
     "form": {
-      "eyebrow": "预购信息",
-      "title": "选择日期和数量",
+      "title": "预购信息",
       "dateLabel": "日期",
       "quantityLabel": "数量",
       "quantityValue": "{count} 张",
-      "confirm": "确认预购",
-      "confirming": "正在生成预购单"
+      "confirm": "提交演示预购",
+      "confirming": "提交中"
     },
     "summary": {
       "title": "订单摘要",
@@ -923,14 +734,13 @@
       "quantity": "数量"
     },
     "order": {
-      "title": "预购已生成",
-      "body": "门票预购订单已进入待支付状态。当前支付尚未接入。",
-      "status": "订单状态：待支付",
-      "paymentEntry": "支付入口待接入",
-      "idLabel": "订单编号"
+      "title": "预购单已提交",
+      "idLabel": "订单编号",
+      "pending": "待演示支付",
+      "paid": "演示支付已完成"
     },
     "messages": {
-      "submitFailed": "预购单没有生成，请检查填写内容和网络后重新提交。"
+      "submitFailed": "预购失败，请重试"
     },
     "dates": {
       "jun21": "2026 年 6 月 21 日",
@@ -940,51 +750,42 @@
   },
   "me": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "个人中心 MVP"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Member Center",
-      "title": "查看订单和认养记录",
-      "body": "登录后可以查看演示订单、已认养树木、养护记录和认养权益状态。"
+      "title": "个人中心"
     },
     "orders": {
       "booking": {
         "type": "院落预约",
         "title": "岭上共居院 · 待支付",
-        "status": "待接入支付",
+        "status": "待支付",
         "date": "2026 年 6 月 20 日"
       },
       "tree": {
-        "type": "树木认养",
+        "type": "果树认养",
         "title": "云荔 018 号 · 一季认养",
         "status": "待支付",
         "date": "2026 年 6 月 12 日"
       },
       "ticket": {
         "type": "活动票务",
-        "title": "雨洪韧性工坊 · 预购占位",
+        "title": "雨洪韧性工坊 · 预购",
         "status": "未核销",
         "date": "待确认"
       }
     },
-    "reminder": {
-      "title": "荔枝采摘季提醒",
-      "body": "当前采用站内横幅提醒替代在线推送。认养用户可在采摘季前查看养护日志、活动预约和线下核销说明。"
-    },
     "lookup": {
-      "title": "我的认养",
-      "initialMessage": "输入认养时预留的手机号，系统会按脱敏号码查询。",
-      "found": "已找到认养记录。",
-      "empty": "没有找到对应的认养记录，请检查手机号后重新查询。",
-      "failed": "认养记录没有加载成功，请检查网络后重新查询。",
-      "phonePlaceholder": "请输入手机号",
+      "title": "查询认养记录",
+      "empty": "未找到记录，请核对手机号",
+      "failed": "查询失败，请重试",
+      "phonePlaceholder": "认养时的手机号",
       "loading": "查询中",
-      "submit": "查看认养记录",
+      "submit": "查询",
       "tree": "树木",
       "plan": "方案",
       "status": "状态",
-      "noShipment": "还没有代摘物流记录；提交代摘代寄后可在这里查看。",
+      "noShipment": "暂无寄送记录",
       "shipmentTitle": "代摘物流",
       "signed": "已签收",
       "harvestBooking": "采摘预约：{date} / {status}",
@@ -993,114 +794,164 @@
         "picking": "采摘中",
         "shipping": "运输中",
         "delivered": "已送达"
+      },
+      "booking": {
+        "pending": "待确认",
+        "completed": "已完成",
+        "confirmed": "已确认",
+        "cancelled": "已取消"
       }
     },
     "dashboard": {
-      "loading": "正在读取订单和认养记录。",
-      "loginTitle": "登录后查看订单和认养记录",
-      "loginBody": "当前尚未登录。完成手机号登录后，可查看演示订单、已认养树木和认养权益状态。",
-      "loginAction": "返回首页登录",
-      "emptyTitle": "还没有订单或认养记录",
-      "emptyBody": "认养一棵树后，树档案、养护记录和认养权益会显示在这里。",
-      "emptyAction": "查看可认养树",
+      "loading": "加载中",
+      "loginTitle": "登录后查看本次演示订单",
+      "loginAction": "演示登录",
+      "emptyTitle": "暂无订单或认养记录",
+      "emptyAction": "去选树",
       "adoptionType": "果树认养",
-      "viewCare": "查看养护记录"
+      "viewCare": "互动任务",
+      "states": {
+        "pending_payment": "待演示支付",
+        "cancelled": "已取消",
+        "active": "认养中",
+        "benefit_pending": "权益领取中",
+        "fulfilled": "权益已兑现",
+        "renewal_pending": "续养待审核",
+        "renewed": "续养已通过",
+        "expired": "已到期",
+        "refund_requested": "退款待受理",
+        "refund_reviewing": "退款审核中",
+        "refunded": "演示退款已通过",
+        "refund_rejected": "退款未通过",
+        "paid": "演示支付完成",
+        "pending": "待确认",
+        "confirmed": "已确认",
+        "completed": "已完成",
+        "pending_confirmation": "待确认"
+      },
+      "types": {
+        "courtyard_booking": "院落预约",
+        "ticket_order": "门票",
+        "tree_adoption": "果树认养",
+        "product_order": "农产品预订",
+        "activity_booking": "活动预约"
+      }
+    },
+    "login": {
+      "title": "演示登录",
+      "action": "登录",
+      "busy": "登录中",
+      "failed": "登录失败，请重试",
+      "notice": "无需手机号。每次登录都会创建新的演示账号。"
+    },
+    "sample": {
+      "water": "本月浇水",
+      "waterNote": "清晨浇水，记录土壤湿度和叶片状态。",
+      "photo": "本周成长照片",
+      "photoNote": "拍下树冠、新梢或果实。",
+      "diary": "养护日记",
+      "diaryNote": "记下天气和叶片、果实的变化。",
+      "watered": "清晨浇水",
+      "shared": "分享成长记录",
+      "redeemed": "兑换荔枝明信片",
+      "postcard": "走马村荔枝明信片",
+      "postcardNote": "下次到村可领取一套。",
+      "tea": "果园茶歇券",
+      "teaNote": "可抵扣一次村内活动茶歇。",
+      "term": "小暑",
+      "event": "小暑护果周",
+      "eventNote": "浇水、拍照并写日记可获额外积分。"
     }
   },
   "privacy": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "隐私中心 MVP"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "隐私中心先展示授权项占位",
-      "body": "当前用于展示隐私政策、数据采集和 AI 处理授权结构。后续接入 consent_record 后可支持授权和撤回。"
+      "title": "隐私中心"
     },
     "items": {
       "policy": {
         "title": "隐私政策",
-        "body": "展示当前隐私政策版本和用户确认状态。",
-        "status": "已确认"
+        "body": "记录你是否同意隐私政策。",
+        "status": "同意记录"
       },
       "data": {
         "title": "数据采集",
-        "body": "说明行程偏好、预约信息和反馈内容的采集范围。",
+        "body": "包括出行偏好、预约信息和反馈内容。",
         "status": "可管理"
       },
       "ai": {
         "title": "AI 处理",
-        "body": "路线生成和反馈总结前必须完成脱敏处理。",
+        "body": "路线推荐和反馈分类可能使用外部 AI。反馈中的手机号和坐标经识别后会被遮盖。",
         "status": "默认关闭"
       },
       "location": {
         "title": "位置信息",
-        "body": "路线和树档案只使用区域级位置，精确坐标不会进入外部 AI 服务。",
+        "body": "路线和树木档案只使用大致位置，精确坐标不会发送给外部 AI。",
         "status": "可撤回"
       }
-    }
+    },
+    "loginRequired": "登录后可管理授权",
+    "grant": "同意",
+    "revoke": "撤回同意",
+    "grantLabel": "同意{item}",
+    "revokeLabel": "撤回对{item}的同意",
+    "saving": "保存中",
+    "grantedAt": "已同意 · {date}",
+    "revokedAt": "已撤回 · {date}"
   },
   "routes": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "路线生成阶段"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Route Generator",
-      "title": "按时长、人群和天气生成可解释游线",
-      "body": "第一版采用规则模拟，不调用真实 AI 或地图 API。路线结果会说明总时长、步行强度、天气策略、预约节点和雨天备选。",
-      "summaryTime": "预计浏览 3 分钟",
-      "summaryLocation": "重庆长寿区 · 走马村"
+      "title": "路线规划"
     },
     "form": {
-      "eyebrow": "输入条件",
-      "title": "告诉系统这次怎么走",
-      "body": "结合你提供的规划范围图和卫星地图，先用模板规则生成适合 MVP 的路线卡。",
+      "title": "出行安排",
       "durationLabel": "游览时长",
       "durationOptions": {
         "halfDay": "半日",
         "oneDay": "一日",
         "twoDays": "两日"
       },
-      "audienceLabel": "人群类型",
+      "audienceLabel": "同行人员",
       "audienceOptions": {
-        "senior": "老人友好",
-        "family": "亲子家庭",
+        "senior": "有老人同行",
+        "family": "亲子出游",
         "regular": "普通游客"
       },
-      "weatherLabel": "天气偏好",
+      "weatherLabel": "预计天气",
       "weatherOptions": {
         "sunny": "晴天",
         "rainy": "雨天",
         "hot": "高温"
       },
-      "ruleTitle": "通过后端模型适配层生成",
-      "ruleBody": "前端只提交时长、人群和天气标签到 /api/v1/routes/generate；后端通过 ModelProviderAdapter 调用 DeepSeek 模型返回推荐路线。",
-      "generate": "生成路线",
-      "generating": "正在生成"
+      "ruleBody": "出行条件可能交由外部 AI 匹配路线。出发前请核对天气和路况。",
+      "generate": "推荐路线",
+      "generating": "查找中"
     },
     "map": {
-      "eyebrow": "地图底图",
-      "title": "范围图与卫星图对照",
+      "title": "走马村地图",
       "scope": "范围图",
       "satellite": "卫星图",
       "scopeAlt": "走马村规划范围、现状道路、新建道路和停车设施示意图",
       "satelliteAlt": "走马村周边卫星地图"
     },
     "result": {
-      "eyebrow": "推荐结果",
+      "eyebrow": "行程",
       "totalTime": "总时长",
       "mobility": "步行强度",
-      "weather": "天气策略",
-      "waypoints": "路线节点",
-      "reservationNodes": "需提前预约",
-      "fallback": "雨天备选",
+      "weather": "适合天气",
+      "waypoints": "沿途地点",
+      "reservationNodes": "行前预约与准备",
+      "fallback": "雨天安排",
       "notice": "出行提示",
-      "bookingCta": "查看可预约节点",
-      "provider": "生成来源：{provider}",
-      "providerFallback": "AI 调用暂不可用，已临时切换为本地推荐路线",
-      "providerOnline": "AI 路线建议草稿 · {provider}",
-      "providerPreview": "AI 可以生成路线建议草稿，出行前请人工核对天气和现场情况"
+      "bookingCta": "院落预约",
+      "providerFallback": "推荐失败，已用备选路线",
+      "providerOnline": "推荐路线",
+      "providerPreview": "示例路线"
     },
     "waypoints": {
       "visitorCenter": "游客中心",
@@ -1109,11 +960,11 @@
       "lycheeGarden": "荔枝与桂圆果园",
       "waterfrontRest": "龙溪水岸休憩点",
       "foodClassroom": "荔下共享院食育课堂",
-      "treeAdoption": "数字果树认养点",
+      "treeAdoption": "果树认养点",
       "resilienceWorkshop": "龙溪韧性工坊",
       "ridgeCourtyard": "岭上共居院",
-      "indoorStory": "室内古道故事点",
-      "shadedAncientRoad": "树荫古道短线",
+      "indoorStory": "古道室内讲解点",
+      "shadedAncientRoad": "林荫古道短线",
       "villageMeal": "村宴与农产品展销点",
       "morningFarm": "晨间农事体验点",
       "xikouStation": "溪口驿站",
@@ -1141,15 +992,15 @@
       "audioGuide": "声音导览设备",
       "shuttle": "接驳或短程代步",
       "foodClass": "亲子食育课程",
-      "treeAdoption": "荔枝树认养名额",
+      "treeAdoption": "荔枝树认养",
       "villageMeal": "村宴席位",
       "courtyardTea": "院落茶歇",
       "indoorWorkshop": "室内研学工坊",
-      "rainGear": "雨具与防滑提示",
+      "rainGear": "雨具与防滑用品",
       "coolRest": "避暑休息点",
       "courtyardStay": "岭上院落住宿",
       "xikouParking": "溪口驿站集散与停车",
-      "teaRoom": "岭望茶室接待",
+      "teaRoom": "岭望茶室订座",
       "lycheeWorkshop": "荔枝加工与认养讲解",
       "serviceCenterMeal": "综合服务中心餐厅席位",
       "serviceCenterStay": "综合服务中心住宿与停车",
@@ -1157,278 +1008,268 @@
     },
     "plans": {
       "gentleAncientRoad": {
-        "title": "老人友好古道轻游",
-        "summary": "从游客中心进入，控制坡度和步行距离，重点体验古道叙事、陶家湾节点和水岸休憩。",
+        "title": "古道慢行",
+        "summary": "从溪口驿站出发，在岭望茶室歇脚，再去走马文化中心。",
         "totalTime": "2.5 小时",
         "mobility": "低强度",
-        "weather": "晴天优先",
-        "rainFallback": "如遇降雨，缩短古道段，转入室内故事点和院落茶歇。",
-        "notice": "建议避开正午时段，优先选择陶家湾或游客中心附近停车点。"
+        "weather": "晴天",
+        "rainFallback": "缩短古道行程，改听室内讲解、到院里喝茶。",
+        "notice": "建议避开正午，提前确认停车地点。"
       },
       "familyLycheeClass": {
-        "title": "亲子荔田食育线",
-        "summary": "围绕荔枝果园、食育课堂和认养入口组织，减少长距离爬坡，适合带娃家庭。",
+        "title": "亲子荔园游",
+        "summary": "带孩子看古荔亭，到田园体验点参加农事活动。",
         "totalTime": "3 小时",
         "mobility": "低到中",
-        "weather": "晴天友好",
-        "rainFallback": "雨天保留食育课堂和树档案讲解，取消泥地采摘段。",
-        "notice": "建议提前预约食育课程和认养讲解，儿童需避开水岸边界。"
+        "weather": "晴天",
+        "rainFallback": "保留食育课和树木档案讲解，取消泥地采摘。",
+        "notice": "建议提前预约食育课和认养讲解。请照看孩子，远离水边。"
       },
       "regularFourRealms": {
-        "title": "四境一日串联线",
-        "summary": "从古道、荔田、水岸到岭上院落完整串联，适合普通游客第一次系统理解走马村。",
+        "title": "走马村一日游",
+        "summary": "从溪口驿站出发，逛走马文化中心、研学中心和生态示范中心。",
         "totalTime": "6 小时",
         "mobility": "中强度",
-        "weather": "晴天最佳",
-        "rainFallback": "雨天改为古道短线、食育课堂、韧性工坊和院落停留。",
-        "notice": "一日线跨越节点较多，建议预留午餐和院落休息时间。"
+        "weather": "晴天",
+        "rainFallback": "改走古道短线，安排食育课、工坊和院落休息。",
+        "notice": "建议预留午餐和院落休息时间。"
       },
       "rainStudyRoute": {
-        "title": "雨天韧谷研学线",
-        "summary": "以韧性工坊、食育课堂和室内古道故事为主，降低湿滑路段风险。",
+        "title": "雨天室内研学",
+        "summary": "主要参观走马文化中心和研学工坊，少走湿滑路段。",
         "totalTime": "2.5 小时",
         "mobility": "低强度",
-        "weather": "雨天降级",
-        "rainFallback": "若出现强降雨或预警，仅保留游客中心和室内工坊。",
-        "notice": "雨天不建议进入临水边界和未铺装坡道，优先使用停车点接驳。"
+        "weather": "雨天",
+        "rainFallback": "强降雨或发布预警时，只去游客中心和室内工坊。",
+        "notice": "雨天请远离水边和未铺装的坡道，优先从停车点乘接驳车。"
       },
       "hotLowRiskRoute": {
-        "title": "高温低风险短线",
-        "summary": "选择树荫、院落和水岸休息点，压缩暴晒路段，适合老人或体力较弱游客。",
+        "title": "避暑短线",
+        "summary": "途经岭望茶室和综合服务中心，方便中途休息。",
         "totalTime": "2 小时",
         "mobility": "低强度",
-        "weather": "高温避晒",
-        "rainFallback": "如高温后遇阵雨，转入院落茶歇和室内讲解。",
-        "notice": "高温时段建议上午或傍晚出行，补水点和休息点优先。"
+        "weather": "高温",
+        "rainFallback": "遇阵雨改到院落喝茶、听室内讲解。",
+        "notice": "建议上午或傍晚出发，途中多休息、勤补水。"
       },
       "twoDayCourtyard": {
-        "title": "两日岭上共居线",
-        "summary": "第一天完成四境主线和村宴，夜宿岭上院落；第二天做晨间农事和韧谷研学。",
+        "title": "岭上两日游",
+        "summary": "第一天逛村、吃村宴，夜宿岭上。第二天体验晨间农事，参加研学工坊。",
         "totalTime": "2 天",
         "mobility": "中强度",
-        "weather": "晴天最佳",
-        "rainFallback": "雨天保留院落、村宴、工坊和室内课程，取消长距离山地慢行。",
-        "notice": "需提前锁定院落住宿、村宴和第二天研学课程名额。"
+        "weather": "晴天",
+        "rainFallback": "保留院落、村宴、工坊和室内课，取消长途山路徒步。",
+        "notice": "需提前预约住宿、村宴和次日课程。"
       },
       "narrativeSixStops": {
-        "title": "六站叙事联动线",
-        "summary": "串联游客中心、古道、荔田、水岸、岭上院落和韧性工坊的完整叙事路线。",
+        "title": "走马村六站游",
+        "summary": "从溪口驿站到生态示范中心，沿途可到茶室、文化中心和工坊参观。",
         "totalTime": "5.5 小时",
         "mobility": "中等强度",
-        "weather": "晴天最佳",
-        "rainFallback": "雨天缩短水岸停留，把更多时间转入室内工坊和院落茶歇。",
-        "notice": "建议提前预留午餐、工坊和院落接待名额。"
+        "weather": "晴天",
+        "rainFallback": "缩短水岸停留，改去室内工坊和院落茶歇。",
+        "notice": "建议提前预约午餐、工坊和院落。"
       }
     }
   },
   "scenes": {
     "detail": {
-      "backHome": "返回首页",
-      "ruleTitle": "内容边界",
-      "ruleBody": "本页只使用已整理的项目资料与概念文本，不编造历史，不替代后续实地核验。后续 AI 讲解必须绑定来源、更新时间和置信度。",
-      "nextTitle": "下一步体验",
-      "nextBody": "四境页面目前提供内容和行动入口，后续再接入路线生成、预约、认养和反馈功能。"
+      "ruleTitle": "村庄概念规划"
     },
     "ancientRoad": {
       "eyebrow": "古道 · 驿站 · 长寿文化",
       "title": "古道叙事境",
-      "summary": "把走马岭古道从零散遗存转译为可行走、可讲述、可传播的长寿文化线路。",
+      "summary": "走马岭曾出土一块清代指路碑，沿线还有古道和古泉的遗迹。",
       "imageAlt": "走马岭古道与山地行旅场景",
       "tags": {
         "heritage": "遗存保护",
-        "walk": "慢行游线",
-        "audio": "声音导览"
+        "walk": "徒步",
+        "audio": "语音导览"
       },
       "metrics": {
         "length": {
-          "value": "约 670m",
-          "label": "现存古道线索"
+          "value": "约 670 米",
+          "label": "现存古道线索长度"
         },
         "nodes": {
           "value": "3 类",
-          "label": "古道、古泉、驿站节点"
+          "label": "古道、古泉、驿站"
         },
         "audience": {
-          "value": "轻体力",
-          "label": "适合首次到访"
+          "value": "轻松步行",
+          "label": "适合初次来访"
         }
       },
       "blocks": {
         "story": {
-          "title": "让历史成为可行走的空间",
-          "body": "围绕古道、驿站、指路碑、古泉和长寿文化建立统一解说体系，把交通记忆转化为游客能理解的行走顺序。"
+          "title": "古道上的指路碑",
+          "body": "走马岭出土的指路碑已有百余年历史，年代为清光绪二十三年。"
         },
         "experience": {
-          "title": "叙事不只停留在展板",
-          "body": "页面后续会承接声音导览、AI 摘要、研学问题卡和预约节点，让游客从看介绍进入现场行动。"
+          "title": "语音导览",
+          "body": "计划沿途介绍驿站和古泉的故事，并为研学团准备问题卡。"
         },
         "operation": {
-          "title": "低干预更新优先",
-          "body": "古道节点以小修小补、边界保护、安全提示和村民生活继续在场为原则，不做脱离真实村落的仿古包装。"
+          "title": "古道修缮",
+          "body": "计划修补破损路段、标出遗存边界，并保留村民日常通行的路。"
         }
       },
       "ctas": {
-        "route": "生成古道路线",
-        "booking": "查看附近院落"
+        "route": "规划路线",
+        "booking": "院落预约"
       }
     },
     "lycheeField": {
       "eyebrow": "荔枝 · 食育 · 认养",
       "title": "荔田共生境",
-      "summary": "把荔枝从单一农产品升级为可认养、可采摘、可加工、可食育、可复访的乡村产业入口。",
+      "summary": "这里的荔枝园以果树认养、亲子采摘和食育课为主。",
       "imageAlt": "走马村荔枝果林与田园肌理",
       "tags": {
-        "adoption": "数字树档案",
+        "adoption": "树木档案",
         "food": "食育工坊",
         "festival": "节气活动"
       },
       "metrics": {
         "tree": {
-          "value": "一棵树",
-          "label": "认养关系起点"
+          "value": "按棵认养",
+          "label": "每棵树单独建档"
         },
         "season": {
-          "value": "四时",
-          "label": "农事与节庆节奏"
+          "value": "四季",
+          "label": "农事与节庆"
         },
         "family": {
           "value": "亲子友好",
-          "label": "采摘与食育适配"
+          "label": "采摘与食育"
         }
       },
       "blocks": {
         "tree": {
-          "title": "从一棵树建立长期关系",
-          "body": "认养页面后续会展示树种、树龄、健康状态、模糊位置、养护日志和证书权益，让信任可追踪。"
+          "title": "树木档案",
+          "body": "档案里有树种、树龄、健康状况和养护记录。位置只标到所在区域。"
         },
         "table": {
-          "title": "从一棵树到一桌宴",
-          "body": "荔枝采摘、加工、饮品、伴手礼、村宴和亲子课程共同形成可购买、可参与、可传播的体验链路。"
+          "title": "亲子食育课",
+          "body": "课程围绕荔枝采摘和加工，介绍果实分级、饮品和伴手礼。"
         },
         "trust": {
-          "title": "权益兑现要清楚",
-          "body": "认养不是一次性购买，必须明确活动参与、收获领取、物流回传和养护更新频率。"
+          "title": "认养前确认",
+          "body": "各方案的活动名额、果实领取方式和养护更新频率以认养协议为准。"
         }
       },
       "ctas": {
-        "adoption": "进入认养预告",
-        "route": "生成亲子路线"
+        "adoption": "挑选荔枝树",
+        "route": "规划路线"
       }
     },
     "resilienceValley": {
       "eyebrow": "龙溪水脉 · 雨洪 · 研学",
       "title": "韧谷研学境",
-      "summary": "把水系从被动治理对象转化为韧性生态廊道、亲水体验带和自然课堂。",
+      "summary": "沿龙溪观察雨水怎样流过田坎、池塘和湿地，最后汇入河道。",
       "imageAlt": "龙溪水脉、山谷和生态工坊场景",
       "tags": {
         "water": "水系修复",
         "study": "自然观察",
-        "weather": "雨天降级"
+        "weather": "雨天安排"
       },
       "metrics": {
         "system": {
           "value": "6 类",
-          "label": "屋面、院坝、田坎、塘体、湿地、河岸"
+          "label": "屋面、院坝、田坎、池塘、湿地、河岸"
         },
         "safety": {
-          "value": "预警优先",
-          "label": "雨天与高温提示"
+          "value": "天气预警",
+          "label": "关注降雨和高温"
         },
         "course": {
-          "value": "研学友好",
-          "label": "水安全与生态课程"
+          "value": "研学课程",
+          "label": "水边安全与生态"
         }
       },
       "blocks": {
         "water": {
-          "title": "生态织补是底盘",
-          "body": "雨水花园、生态沟渠、塘体净化、湿地缓冲和河岸整理共同构成可维护的韧性水系统。"
+          "title": "雨水的去向",
+          "body": "规划中的雨水花园和沟渠收集径流，再由池塘和湿地过滤。"
         },
         "learning": {
-          "title": "把治理转成课程",
-          "body": "水位、水质、雨洪路径和水电记忆可转译为自然观察、水安全教育和生态工坊内容。"
+          "title": "水边观察",
+          "body": "研学课计划观察水位和水质变化，记录雨后水流经过的地方。"
         },
         "weather": {
-          "title": "路线必须响应天气",
-          "body": "后续路线生成会根据降雨、高温和预警自动降低风险，提示老人、亲子和普通游客的不同选择。"
+          "title": "雨天出行",
+          "body": "下雨时避开水边和湿滑坡道。强降雨或发布预警时，只安排室内活动。"
         }
       },
       "ctas": {
-        "route": "生成雨天路线",
-        "feedback": "提交现场反馈"
+        "route": "规划路线",
+        "feedback": "意见反馈"
       }
     },
     "ridgeDwelling": {
-      "eyebrow": "岭上院落 · 民宿 · 共创生活",
+      "eyebrow": "岭上院落与民宿",
       "title": "岭上共居境",
-      "summary": "让闲置院落重新承载村民生活、游客停留、青年创业和低碳乡村运营。",
+      "summary": "岭上闲置的老院子计划改作民宿、共享厨房和村民活动室。",
       "imageAlt": "岭上院落、庭院和乡村共居场景",
       "tags": {
-        "stay": "院落停留",
-        "lowCarbon": "绿色改造",
+        "stay": "院落住宿",
+        "lowCarbon": "节能改造",
         "shared": "村民共享"
       },
       "metrics": {
         "courtyard": {
-          "value": "多院",
-          "label": "分布式运营单元"
+          "value": "多处院落",
+          "label": "分布在山岭各处"
         },
         "stay": {
-          "value": "半日到两日",
-          "label": "不同停留产品"
+          "value": "半天至两天",
+          "label": "建议停留时间"
         },
         "community": {
-          "value": "共益",
-          "label": "房屋入股与运营分成预留"
+          "value": "村民参与",
+          "label": "房屋入股与分成仍在规划中"
         }
       },
       "blocks": {
         "renovation": {
-          "title": "低干预更新",
-          "body": "保留坡屋顶、石基、灰瓦、院坝和田坎肌理，以安全修缮、自然通风和雨水回用提升使用价值。"
+          "title": "老屋修缮",
+          "body": "计划保留坡屋顶、石基、灰瓦和院坝，修缮房屋并改善通风、回收雨水。"
         },
         "life": {
-          "title": "院落不是景观背景",
-          "body": "民宿、研学工坊、共享厨房、村民活动室和农产品展销应共同服务真实生活和游客停留。"
+          "title": "院落里的活动",
+          "body": "研学工坊和农产品展销计划设在院内，村民和游客都能参加。"
         },
         "operation": {
-          "title": "从可订到可复访",
-          "body": "后续院落预约会接入日历库存、入住须知、订单确认和支付入口，避免只做展示页。"
+          "title": "住宿预约",
+          "body": "住宿需携带有效证件。各院落的接待人数和最少入住晚数不同。"
         }
       },
       "ctas": {
-        "booking": "查看院落预约",
-        "route": "生成两日路线"
+        "booking": "院落预约",
+        "route": "规划路线"
       }
     }
   },
   "products": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "农产品 MVP"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Products",
-      "title": "把村庄产品变成可浏览、可复访的订单入口",
-      "body": "当前不接真实支付。游客可选择农产品、伴手礼或村宴服务，留下联系方式并生成线下确认订单。"
+      "title": "农产品预订"
     },
     "list": {
-      "eyebrow": "农产品列表",
-      "title": "选择农产品或村宴服务",
-      "body": "产品来自后台 Product 表，可关联消费节点；未填写价格的产品显示为面议。",
+      "title": "农产品与村宴",
       "select": "选择",
       "selected": "已选择",
       "negotiable": "面议"
     },
     "form": {
-      "eyebrow": "订单信息",
-      "title": "填写线下确认信息",
+      "title": "预订信息",
       "nameLabel": "联系人",
       "phoneLabel": "联系电话",
       "quantityLabel": "数量",
       "quantityValue": "{count} 件",
-      "confirm": "生成线下订单",
-      "submitting": "正在生成"
+      "confirm": "提交预订",
+      "submitting": "提交中"
     },
     "summary": {
       "title": "订单摘要",
@@ -1437,34 +1278,55 @@
       "amount": "金额"
     },
     "notice": {
-      "title": "预订说明",
-      "body": "该订单仅进入线下确认状态，不会发生真实支付。运营人员可在后台订单中继续处理。"
+      "body": "订单需线下确认，不在线扣款。演示请用虚构联系信息。"
     },
     "order": {
-      "title": "订单已生成",
-      "body": "农产品订单已进入线下确认状态。",
-      "status": "订单状态：待线下确认",
+      "title": "预订已提交",
+      "status": "待线下确认",
       "idLabel": "订单编号"
     },
     "messages": {
-      "loading": "正在加载产品",
-      "loadFailed": "产品暂时不可用",
-      "demoFallback": "真实产品数据暂为空，已切换为降级演示数据。",
-      "contactRequired": "请填写联系人和联系电话",
-      "submitFailed": "订单没有提交成功，请检查联系方式和网络后重新提交。"
+      "loading": "加载中",
+      "loadFailed": "暂时无法加载商品",
+      "demoFallback": "演示商品",
+      "contactRequired": "请填写联系人和电话",
+      "submitFailed": "预订失败，请重试",
+      "empty": "暂无可订商品"
+    },
+    "categories": {
+      "fresh": "鲜果",
+      "processed": "加工食品",
+      "meal": "村宴"
+    },
+    "stock": {
+      "seasonal": "应季供应",
+      "available": "有货",
+      "reservation": "需预约"
+    },
+    "demo": {
+      "demo-public-product-lychee": {
+        "name": "走马荔枝礼盒",
+        "description": "当季鲜荔枝，附村庄故事卡和认养树回访权益。",
+        "unit": "盒"
+      },
+      "demo-public-product-dried-fruit": {
+        "name": "果园风味果干",
+        "description": "村里果园出产的水果制成果干，小袋装。",
+        "unit": "袋"
+      },
+      "demo-public-product-meal": {
+        "name": "岭上村宴",
+        "description": "适合在院落住宿或游览途中用餐的客人。",
+        "unit": "桌"
+      }
     }
   },
   "calendar": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "农事日历 MVP"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "Farming Calendar",
-      "title": "按节气看见走马村的农事节奏",
-      "body": "从修剪、施肥、采摘到加工和节庆，把荔枝果园的农事节奏、农产品和村宴服务整合成一条可查看、可预订的体验线。",
-      "summaryTime": "预计浏览 3 分钟",
-      "summaryLocation": "重庆长寿区 · 走马村"
+      "title": "农事日历"
     },
     "filters": {
       "title": "筛选",
@@ -1474,7 +1336,7 @@
       "treeSpecies": "树种"
     },
     "timeline": {
-      "title": "节气时间线"
+      "title": "节气农事"
     },
     "activityTypes": {
       "planting": "栽种",
@@ -1494,28 +1356,34 @@
       "longan": "龙眼"
     },
     "messages": {
-      "loading": "正在加载农事日历",
-      "empty": "没有符合条件的农事安排，请调整节气、类型或树种筛选。",
-      "demoFallback": "真实农事数据暂为空，已切换为降级演示数据。"
+      "loading": "加载中",
+      "empty": "没有符合条件的农事",
+      "demoFallback": "演示日程"
+    },
+    "demo": {
+      "demo-public-calendar-harvest": {
+        "solarTerm": "夏至",
+        "title": "荔枝采摘与食育备课",
+        "description": "采摘成熟荔枝，分级冷藏，备好亲子食育课的材料。"
+      },
+      "demo-public-calendar-processing": {
+        "solarTerm": "立秋",
+        "title": "果干与伴手礼加工",
+        "description": "用夏天收获的水果试做果干、果饮和伴手礼。"
+      }
     }
   },
   "activities": {
     "nav": {
-      "backHome": "返回首页",
-      "phase": "村落活动宣传"
+      "backHome": "返回首页"
     },
     "hero": {
-      "eyebrow": "村落活动",
-      "title": "活动不是单次热闹，而是认养关系的现场化",
-      "body": "从果园采摘、食育课堂、岭上村宴到共居体验，把一棵树延展成可参与、可预约、可复访的村落运营事件。",
-      "summaryTime": "预计浏览 3 分钟",
-      "summaryLocation": "重庆长寿区 · 走马村"
+      "title": "村里活动"
     },
     "showcase": {
-      "label": "本期主活动",
       "name": "荔枝采摘食育节",
       "date": "6 月下旬 · 果园与岭上院落",
-      "body": "亲子采摘、食育课堂、果实分级、村宴预约和认养树回访共同组成一个周末活动单元。"
+      "body": "带孩子摘荔枝、学分级，再去岭上吃村宴。村宴需预约。"
     },
     "filters": {
       "title": "筛选活动",
@@ -1541,272 +1409,250 @@
       "closed": "已结束"
     },
     "card": {
-      "capacity": "{booked}/{max} 人",
-      "offlinePrice": "线下确认"
+      "capacity": "已约 {booked}/{max} 人",
+      "offlinePrice": "价格线下确认"
     },
     "actions": {
       "book": "预约活动",
       "full": "已满",
       "cancelled": "已取消",
       "closed": "已结束",
-      "draft": "筹备中"
+      "draft": "筹备中",
+      "contactRequired": "先填姓名和手机号"
     },
     "form": {
       "title": "预约信息",
-      "body": "留下联系人后即可为开放活动提交预约，运营端会继续确认人数和现场安排。",
       "name": "姓名",
       "phone": "手机号",
       "guestCount": "参与人数",
       "guestCountValue": "{count} 人",
-      "noteTitle": "运营提示",
-      "noteBody": "活动预约会进入统一运营后台，后续可生成村民协作任务、通知和现场接待安排。"
+      "contactHint": "演示请用虚构姓名和手机号。"
     },
     "messages": {
-      "bookingFailed": "预约没有提交成功，请检查姓名、手机号、人数和网络后重试。",
-      "bookingConfirmed": "活动预约已确认。",
-      "empty": "没有符合条件的活动，请调整类型或状态筛选。",
-      "emptyBody": "可以调整类型或日期，也可以回到本期主活动查看可预约节点。",
-      "demoFallback": "真实活动数据暂为空，已切换为降级演示数据。"
+      "bookingFailed": "预约失败，请核对信息",
+      "bookingConfirmed": "预约已确认",
+      "empty": "没有符合条件的活动",
+      "demoFallback": "演示活动",
+      "unavailable": "暂时无法加载活动"
     },
     "order": {
-      "title": "预约已生成"
+      "idLabel": "预约号"
+    },
+    "demo": {
+      "demo-public-activity-food": {
+        "title": "岭上村宴食育课",
+        "description": "半日课程，认识荔枝和山野菜，听村宴的故事。"
+      },
+      "demo-public-activity-harvest": {
+        "title": "荔枝采摘回访日",
+        "description": "认养人和亲子家庭一起摘荔枝、分级、装箱。"
+      }
     }
   },
   "portfolioDemo": {
     "nav": {
       "home": "返回首页",
-      "aria": "演示核心入口",
-      "tree": "树档案",
-      "villager": "村民端",
-      "admin": "运营端",
-      "badCase": "Bad Case"
+      "aria": "演示导航",
+      "tree": "树木档案",
+      "villager": "村民登录",
+      "admin": "养护审核",
+      "badCase": "规则模拟"
     },
     "hero": {
-      "badge": "3 分钟产品流程演示",
-      "title": "LZ-018 认养与养护记录演示",
-      "body": "沿同一个认养 ID 查看认养、养护任务、记录提交、人工审核、认养权益和异常处理。",
-      "start": "开始 7 步演示",
-      "treeCta": "查看 LZ-018 树档案",
-      "imageAlt": "LZ-018 妃子笑荔枝树档案照片"
+      "title": "LZ-018 认养演示",
+      "start": "查看演示步骤",
+      "treeCta": "查看树木档案",
+      "imageAlt": "LZ-018 妃子笑荔枝树"
     },
     "readiness": {
       "full": {
-        "label": "演示案例已加载",
-        "title": "LZ-018 流程记录可查看",
-        "body": "已检测到 LZ-018 演示案例与两版养护记录；提交和审核仍需要对应角色登录。"
+        "label": "可操作",
+        "body": "LZ-018 有两次养护记录。提交和审核需分别登录村民端和后台。"
       },
       "readonly": {
-        "label": "只读降级导览",
-        "title": "当前展示稳定只读路径",
-        "body": "数据库不可用、功能关闭或演示数据未导入时，只展示只读页面和流程入口，不会显示虚假的提交、审核或结算结果。"
+        "label": "只读演示",
+        "body": "可浏览各步骤，暂不能提交或审核养护记录。"
       }
     },
-    "disclaimer": "演示数据；模拟运营数据，不代表真实业务结果。",
-    "facts": {
-      "roles": "协作角色",
-      "steps": "演示动作",
-      "case": "唯一主案例"
-    },
+    "disclaimer": "模拟运营数据，不代表真实业务结果。",
     "filters": {
-      "aria": "按角色查看演示步骤",
+      "aria": "按角色突出显示步骤",
       "all": "全部",
-      "user": "用户",
+      "user": "认养人",
       "villager": "村民",
       "operator": "运营"
     },
-    "roles": {
-      "user": "认养用户",
-      "villager": "村民养护",
-      "operator": "运营审核"
-    },
     "journey": {
-      "eyebrow": "唯一核心链路",
-      "title": "按顺序查看一次认养如何推进",
-      "body": "每一步都指向当前 Demo 中的实际页面，角色筛选只突出对应操作。"
+      "title": "演示步骤"
     },
     "steps": {
       "profile": {
-        "title": "查看 LZ-018 树档案",
-        "body": "先确认树种、树龄、模糊位置、健康状态、成长记录和可获得权益，避免把认养理解为一次性商品购买。",
-        "cta": "打开树档案",
-        "status": {
-          "full": "可直接浏览",
-          "readonly": "降级数据可浏览"
-        }
+        "title": "查看 LZ-018 养护记录",
+        "body": "查看品种、树龄和最近的养护记录。",
+        "cta": "查看树木档案"
       },
       "adopt": {
-        "title": "选择一年期方案并进入待支付",
-        "body": "在认养列表选择 LZ-018 和一年期方案。系统只创建待支付演示状态，未接入微信或支付宝真实扣款。",
-        "cta": "选择认养方案",
+        "title": "选择认养方案",
+        "body": "选一棵可认养的树，按季或按年认养。演示支付不扣款。",
+        "cta": "去选树",
         "status": {
-          "full": "创建需用户登录",
+          "full": "下单需登录",
           "readonly": "仅查看方案"
         }
       },
       "accept": {
-        "title": "村民接取养护任务",
-        "body": "村民通过 OTP 登录后查看待领取任务、截止时间、演示任务金额和照片说明要求；拒单或超时会进入运营异常处理。",
-        "cta": "进入村民登录",
+        "title": "领取养护任务",
+        "body": "在待领取列表找到 LZ018 的养护任务，核对截止时间。",
+        "cta": "村民登录",
         "status": {
-          "full": "需村民 OTP",
-          "readonly": "登录入口可查看"
+          "full": "需手机验证码"
         }
       },
       "evidence": {
-        "title": "上传养护照片和说明",
-        "body": "本次任务至少需要两张能看清养护对象和结果的照片。缺少照片或上传失败时，页面会提示如何重新提交。",
-        "cta": "查看村民任务",
+        "title": "提交养护记录",
+        "body": "在“进行中”找到刚领取的任务。上传 2 至 8 张能看清树木和养护结果的照片，写明做了什么。",
+        "cta": "查看任务",
         "status": {
-          "full": "需村民 OTP",
-          "readonly": "写入不会伪造"
+          "readonly": "暂不能提交"
         }
       },
       "review": {
-        "title": "运营退回一次，再复核通过",
-        "body": "演示案例保留“照片模糊退回—村民补充—审核人员确认”两版养护记录。审核人员需要写明缺少什么。",
-        "cta": "打开运营任务台",
+        "title": "退回补交，再复核",
+        "body": "照片不清楚时，写明需要补拍的内容。村民补交后，再核对照片和说明。",
+        "cta": "查看养护任务",
         "status": {
-          "full": "写操作需管理员口令",
+          "full": "审核需管理员登录",
           "readonly": "访客只读"
         }
       },
       "benefit": {
-        "title": "查看认养权益、结算和续养状态",
-        "body": "养护记录通过审核后，再查看采摘配送权益、任务结算和续养节点。退款只创建人工审核工单。",
-        "cta": "演示用户登录",
-        "status": {
-          "full": "需演示用户登录",
-          "readonly": "只读边界可查看"
-        }
+        "title": "查看权益和续养时间",
+        "body": "在个人中心查看认养状态，核对采摘或配送安排。",
+        "cta": "演示账号登录"
       },
       "badCase": {
-        "title": "用一个 Bad Case 解释规则边界",
-        "body": "最后查看连续降雨、任务延期或权益延迟的事件链，说明为什么模拟结果不能直接证明业务收益，也不能自动升级规则。",
-        "cta": "打开 Bad Case",
-        "status": {
-          "full": "访客可读",
-          "readonly": "模拟页可降级"
-        }
+        "title": "查看延期案例",
+        "body": "在规则模拟中查看连续降雨如何影响养护进度和权益领取时间。模拟结果不会自动更改规则。",
+        "cta": "查看规则模拟"
       }
     },
     "boundaries": {
-      "eyebrow": "主动说明限制",
-      "title": "这个 Demo 不会替你完成这些决定",
-      "body": "当前项目只验证流程、权限和规则。以下操作没有接入真实业务，也不会由 AI 直接决定。",
-      "payment": "真实微信、支付宝扣款未接入，待支付只用于演示状态流转。",
-      "refund": "退款申请只创建人工审核工单；退款后认养和未领取权益如何处理，需由运营人员确认。",
-      "agent": "AI 只整理说明、检查材料完整性和生成意见草稿，不直接修改订单或结算。",
-      "review": "养护记录审核、异常判责和结算放行的最终结果由运营人员确认。"
+      "title": "支付与审核",
+      "payment": "演示支付只更新订单状态，不扣款。",
+      "refund": "退款申请交由人工审核，不会自动退款。认养关系和未领权益由运营人员处理。",
+      "agent": "助手只整理材料、检查缺项和起草意见，不能修改订单或结算。",
+      "review": "运营人员审核养护记录、认定异常责任并确认结算。"
     }
   },
   "villagerSystem": {
     "common": {
-      "loading": "正在加载",
-      "error": "页面暂时无法显示，请刷新后重试。",
-      "retry": "重新尝试",
+      "loading": "加载中",
+      "error": "页面加载失败",
+      "retry": "重试",
       "refresh": "刷新",
-      "saving": "正在保存"
+      "saving": "保存中"
     },
     "nav": {
       "back": "返回",
-      "dashboard": "仪表盘",
+      "dashboard": "概览",
       "tasks": "任务",
-      "earnings": "演示任务金额",
+      "earnings": "金额",
       "notifications": "通知",
       "logout": "退出"
     },
     "login": {
-      "eyebrow": "村民轻门户",
       "title": "村民登录",
-      "body": "使用登记手机号获取临时验证码，查看养护任务和演示任务金额。",
-      "phone": "手机号",
-      "phonePlaceholder": "请输入登记手机号",
+      "phone": "登记手机号",
+      "phonePlaceholder": "11 位手机号",
       "otp": "验证码",
-      "otpPlaceholder": "6 位验证码",
+      "otpPlaceholder": "6 位数字",
       "request": "获取验证码",
-      "requesting": "正在生成",
+      "requesting": "获取中",
       "verify": "登录",
-      "verifying": "正在验证",
-      "developmentOtp": "演示模式：短信不可用，直接使用验证码 {otp}",
-      "requestError": "没有找到对应账号，请确认登记手机号或联系运营人员。",
-      "verifyError": "验证码错误或已过期，请重新获取后再登录。"
+      "verifying": "验证中",
+      "developmentOtp": "演示验证码 {otp}，无需短信",
+      "requestError": "获取失败，请核对手机号",
+      "verifyError": "验证失败，请重新获取"
     },
     "dashboard": {
-      "eyebrow": "今日协作",
-      "greeting": "你好，{name}",
       "monthlyCompleted": "本月完成",
-      "monthlyEarnings": "本月演示金额",
+      "monthlyEarnings": "本月完工金额（演示）",
       "pendingTasks": "待处理",
       "latestTasks": "最近任务",
       "latestNotifications": "最新通知"
     },
     "tasks": {
-      "eyebrow": "任务协作",
-      "title": "本周需要完成的养护",
-      "empty": "这周还没有新的养护任务。",
-      "noNode": "未指定节点",
-      "noDescription": "这项任务还没有说明，请联系运营人员补充后再开始。",
-      "noDeadline": "未设置截止日期",
+      "title": "我的任务",
+      "empty": "暂无任务",
+      "noNode": "地点待定",
+      "noDescription": "请先向运营确认任务要求",
+      "noDeadline": "未设截止日期",
       "filters": {
         "pending": "待领取",
-        "active": "养护中",
+        "active": "进行中",
         "completed": "已完成"
       },
       "actions": {
-        "pending": "领取养护任务",
-        "accepted": "开始养护",
-        "in_progress": "上传养护记录"
+        "pending": "领取任务",
+        "accepted": "开始任务",
+        "in_progress": "确认完成"
       },
       "statuses": {
         "pending": "待领取",
-        "accepted": "养护中",
-        "in_progress": "等待提交",
-        "submitted": "等待审核",
-        "rejected": "需要补充材料",
-        "resubmitted": "等待审核",
-        "approved": "已完成",
-        "settled": "已完成",
-        "exception_reported": "等待运营处理",
-        "overdue": "已超过截止时间",
-        "completed": "已完成"
+        "accepted": "待开始",
+        "in_progress": "进行中",
+        "submitted": "待审核",
+        "rejected": "待补交",
+        "resubmitted": "待复核",
+        "approved": "审核通过",
+        "settled": "已结算",
+        "exception_reported": "待运营处理",
+        "overdue": "已逾期",
+        "completed": "已完成",
+        "cancelled": "已取消"
       },
       "knowledge": {
-        "open": "询问养护规则",
-        "placeholder": "输入与当前任务相关的规则问题",
-        "ask": "发送问题",
+        "open": "查养护规则",
+        "placeholder": "养护照片要拍哪些地方？",
+        "ask": "查询",
         "asking": "查询中",
-        "failed": "养护规则没有加载成功，请检查网络后重新查询。"
+        "failed": "查询失败，请重试"
       },
       "evidence": {
-        "title": "上传本次养护记录",
-        "help": "至少上传两张能够识别养护对象和操作结果的图片。",
-        "placeholder": "说明这次做了什么，以及养护后的情况",
+        "title": "养护照片",
+        "help": "拍清树木和养护结果。2–8 张 JPEG、PNG 或 WebP，每张不超过 10 MB。",
+        "placeholder": "写明做了什么、结果如何（必填）",
         "submit": "提交养护记录",
-        "requirements": "请上传至少两张能看清养护结果的照片，并填写养护说明。",
-        "failed": "养护记录上传失败，请检查网络和照片格式后重新提交。"
-      }
+        "requirements": "需 2–8 张照片和说明",
+        "failed": "提交失败，请重试",
+        "description": "养护说明",
+        "resubmit": "重新提交"
+      },
+      "loadFailed": "加载失败，请刷新",
+      "updateFailed": "更新失败，请刷新",
+      "adoptionId": "认养单号",
+      "rejectionNote": "退回原因",
+      "amountNote": "金额仅供演示",
+      "deadline": "截止 {date}",
+      "scheduled": "计划日期 {date}"
     },
     "earnings": {
-      "eyebrow": "演示任务金额",
-      "title": "任务金额记录",
-      "total": "累计演示金额",
-      "monthly": "本月演示金额",
-      "trend": "近期演示金额",
+      "title": "任务金额（演示）",
+      "total": "累计完工金额",
+      "monthly": "本月完工金额",
+      "trend": "近期完工金额",
       "completedTasks": "已完成任务",
-      "empty": "完成演示任务后，任务金额记录会显示在这里。"
+      "empty": "暂无完工记录"
     },
     "notifications": {
-      "eyebrow": "消息中心",
-      "title": "我的通知",
-      "markAll": "全部标记为已读",
-      "empty": "还没有通知。领取任务或提交养护记录后，可在这里查看进度提醒。"
+      "title": "通知",
+      "markAll": "全部标为已读",
+      "empty": "暂无通知"
     },
     "touristNotifications": {
-      "open": "打开通知中心",
-      "eyebrow": "果园消息",
-      "title": "通知中心",
-      "body": "查看认养树木与活动的最新消息。",
-      "noIdentity": "完成认养、预约或购票并留下手机号后即可查看通知。",
+      "open": "查看通知",
+      "title": "通知",
+      "noIdentity": "认养、预约或购票时留下手机号后可查看通知。",
       "categories": {
         "all": "全部",
         "tree": "树木",
@@ -1814,17 +1660,15 @@
       }
     },
     "touristIdentity": {
-      "phone": "联系电话",
-      "phonePlaceholder": "请输入 11 位手机号"
+      "phone": "手机号",
+      "phonePlaceholder": "11 位手机号"
     },
     "interactions": {
-      "eyebrow": "认养互动",
       "title": "我的互动",
-      "body": "完成果树互动任务，留下属于你的养护记录。",
-      "empty": "当前没有待完成的互动任务",
-      "notePlaceholder": "可选：记录本次操作",
-      "upload": "拍照并完成",
-      "shareText": "我正在走马村认养果树 {treeCode}，一起见证它的成长。",
+      "empty": "暂无待办任务",
+      "notePlaceholder": "备注（选填）",
+      "upload": "上传照片",
+      "shareText": "这是我在走马村认养的果树 {treeCode}。",
       "points": {
         "watering": "10 分",
         "fertilizing": "10 分",
@@ -1833,99 +1677,234 @@
         "share": "15 分"
       },
       "descriptions": {
-        "watering": "为认养果树完成一次浇水",
-        "fertilizing": "记录一次施肥养护",
-        "photo_upload": "上传一张最新成长照片",
-        "diary": "写下本次养护观察",
-        "share": "把果树成长分享给朋友"
+        "watering": "给果树浇水",
+        "fertilizing": "记录一次施肥",
+        "photo_upload": "拍下果树近况",
+        "diary": "记下果树的变化",
+        "share": "把近况分享给朋友"
       },
       "actions": {
-        "watering": "完成浇水",
-        "fertilizing": "完成施肥",
+        "watering": "记录浇水",
+        "fertilizing": "记录施肥",
         "photo_upload": "上传照片",
         "diary": "提交日记",
-        "share": "复制分享并完成"
+        "share": "分享近况"
       },
       "dashboard": {
-        "metaTitle": "互动任务系统｜走马村",
-        "metaDescription": "查看认养果树任务、积分与兑换记录。",
-        "phase": "认养互动",
-        "title": "互动任务系统",
-        "body": "围绕一棵认养树，完成养护任务、记录积分，也把复访关系留在系统里。",
+        "metaTitle": "果树互动｜走马村",
+        "metaDescription": "查看养护任务、积分和兑换记录。",
+        "title": "果树互动",
         "entryTitle": "本月互动任务",
-        "entryBody": "查看进度，快速完成浇水或照片上传。",
-        "currentAdoption": "当前认养",
+        "currentAdoption": "认养树",
         "totalPoints": "可用积分",
         "availablePoints": "可用积分",
         "totalEarned": "累计获得",
         "monthlyProgress": "本月完成",
         "pending": "待完成",
-        "pointsTitle": "积分中心",
+        "pointsTitle": "我的积分",
         "tasksTitle": "养护任务",
-        "viewAll": "进入互动系统",
-        "quickWater": "快速浇水",
-        "quickPhoto": "快速拍照"
+        "viewAll": "全部互动任务",
+        "quickWater": "记录浇水",
+        "quickPhoto": "上传照片"
       },
       "identity": {
-        "title": "识别认养身份",
-        "body": "输入认养时留下的手机号，系统会读取你的 active 认养树和互动任务。",
-        "phone": "认养手机号",
-        "lookup": "查询认养",
-        "adoptCta": "去认养一棵树"
+        "title": "查找认养树",
+        "phone": "认养时登记的手机号",
+        "lookup": "查询",
+        "adoptCta": "去选树"
       },
       "timeline": {
-        "title": "养护时间线",
-        "empty": "还没有养护记录"
+        "title": "养护记录",
+        "empty": "暂无养护记录"
       },
       "redemption": {
         "title": "积分兑换",
-        "empty": "还没有可领取的认养权益。完成对应任务后再回来查看。",
-        "redeem": "立即兑换",
-        "success": "兑换已提交",
+        "empty": "暂无可兑换权益",
+        "redeem": "兑换",
+        "success": "兑换申请已提交",
         "insufficient": "积分不足"
       },
       "season": {
         "eventTag": "季节限定",
-        "bonusPoints": "额外 +{points} 分",
+        "bonusPoints": "加 {points} 分",
         "endsIn": "剩余 {days} 天"
       },
       "states": {
-        "loadFailed": "养护任务没有加载成功，请检查网络后重新加载。",
-        "noActiveAdoption": "当前手机号没有 active 认养记录。",
-        "lookupFailed": "认养查询失败，请检查手机号后重试。",
-        "completed": "任务已完成，积分已入账。",
-        "uploadFailed": "照片没有上传成功，请检查网络和图片格式后重新选择。",
-        "completeFailed": "养护任务没有提交成功，请检查网络后重新提交。",
-        "demoFallback": "真实互动数据暂为空，已切换为降级演示数据。",
-        "demoNotice": "演示模式：当前任务、积分和兑换只用于展示页面流程，不会写入真实数据库。",
-        "demoCompleted": "演示任务已完成，积分已在页面内模拟入账。",
+        "loadFailed": "加载失败，请重试",
+        "noActiveAdoption": "该手机号暂无有效认养",
+        "lookupFailed": "查询失败，请核对手机号",
+        "completed": "已完成，积分已入账",
+        "uploadFailed": "上传失败，请重选照片",
+        "completeFailed": "提交失败，请重试",
+        "demoNotice": "当前为演示任务，积分和兑换记录仅在本页有效。",
+        "demoCompleted": "已完成，演示积分已更新",
         "done": "已完成"
       }
     },
     "metadata": {
       "login": {
         "title": "村民登录｜走马村",
-        "description": "走马村村民轻门户登录"
+        "description": "用登记手机号和验证码登录。"
       },
       "dashboard": {
-        "title": "村民仪表盘｜走马村",
-        "description": "查看村民任务、演示任务金额与通知"
+        "title": "村民概览｜走马村",
+        "description": "查看最近任务、演示金额和通知。"
       },
       "tasks": {
-        "title": "村民任务｜走马村",
-        "description": "管理村民任务进度"
+        "title": "我的任务｜走马村",
+        "description": "领取任务、提交养护记录、查看审核结果。"
       },
       "earnings": {
-        "title": "演示任务金额｜走马村",
-        "description": "查看村民演示任务金额，不代表真实收入"
+        "title": "任务金额（演示）｜走马村",
+        "description": "完工金额和支付记录仅供演示，不代表真实收入。"
       },
       "notifications": {
         "title": "村民通知｜走马村",
-        "description": "查看村民任务通知"
+        "description": "查看任务通知。"
       },
       "touristNotifications": {
-        "title": "通知中心｜走马村",
-        "description": "查看树木与活动通知"
+        "title": "通知｜走马村",
+        "description": "查看树木和活动通知。"
+      }
+    },
+    "skills": {
+      "farming": "农事养护",
+      "guiding": "导览",
+      "logistics": "物流",
+      "maintenance": "设施维护",
+      "service": "接待",
+      "handicraft": "手工制作",
+      "tree_care": "果树养护",
+      "safety": "安全巡查",
+      "cooking": "烹饪",
+      "device": "设备管理"
+    }
+  },
+  "renovation": {
+    "title": "村庄改造方案",
+    "demo": "方案示例",
+    "map": "改造点位示意图",
+    "nodes": "改造地点",
+    "strategies": "改造方案",
+    "sites": "备选地块",
+    "energy": "节能评分",
+    "avgEnergy": "平均节能评分",
+    "priority": {
+      "critical": "紧急",
+      "high": "高优先级",
+      "medium": "中优先级",
+      "low": "低优先级"
+    },
+    "urgency": {
+      "critical": "立即处理",
+      "high": "优先改造",
+      "medium": "近期安排",
+      "low": "继续观察"
+    },
+    "types": {
+      "renovation": "改造",
+      "partial_demolish_rebuild": "局部拆改",
+      "new_construction": "新建",
+      "preserve": "保护",
+      "ecological_restoration": "生态修复"
+    },
+    "realm": {
+      "ancient_road": "古道入口",
+      "lychee_field": "荔枝园",
+      "resilience_valley": "河谷",
+      "ridge_dwelling": "岭上院落"
+    },
+    "condition": {
+      "label": "结构状况",
+      "good": "良好",
+      "fair": "一般",
+      "poor": "较差"
+    },
+    "age": "{years} 年",
+    "missing": "待评估",
+    "noArea": "待测绘",
+    "weeks": "周",
+    "cost": "造价待估",
+    "duration": "工期待估",
+    "overview": "现状",
+    "suitability": "适宜度 {score} 分",
+    "ecology": "生态影响 {score} 分",
+    "locations": {
+      "demo-ancient-road": {
+        "name": "古道驿亭",
+        "material": "砖木",
+        "alt": "古道驿亭改造示意图",
+        "summary": "驿亭隔热差。客流高峰时，排队和休息的人挤在入口。"
+      },
+      "demo-lychee-workshop": {
+        "name": "荔田工坊",
+        "material": "砖混",
+        "alt": "荔田工坊活动区示意图",
+        "summary": "工坊半室外区域闷热。人多时，几场活动挤在一起。"
+      },
+      "demo-riverbank": {
+        "name": "龙溪河岸",
+        "material": "景观构筑物",
+        "alt": "龙溪河岸护坡与亲水平台示意图",
+        "summary": "岸坡易受冲刷，临水平台需要补装护栏和防滑铺装。"
+      },
+      "demo-ridge-yard": {
+        "name": "岭上合院",
+        "material": "夯土",
+        "alt": "岭上合院保温改造示意图",
+        "summary": "老院的夯土墙和屋面保温差，屋里冬冷夏热。"
+      },
+      "demo-granary": {
+        "name": "废弃粮仓",
+        "material": "砖木",
+        "alt": "老粮仓局部拆改示意图",
+        "summary": "粮仓局部破损，有安全隐患。部分砖墙和木梁仍可保留。"
+      },
+      "demo-lychee-clearance": {
+        "name": "荔枝林间空地",
+        "material": "空地",
+        "alt": "荔枝林间驿站示意图",
+        "summary": "林间空地可供游客歇脚。新建筑宜低矮，保留现有树木。"
+      }
+    },
+    "plans": {
+      "demo-strategy-ancient-road": {
+        "title": "驿亭隔热修缮",
+        "body": "墙内加保温层，屋面隔热，封好门窗缝隙，减轻夏季闷热。"
+      },
+      "demo-strategy-ancient-road-space": {
+        "title": "入口分流",
+        "body": "将排队区、休息区和展区分开，留出入口通道。"
+      },
+      "demo-strategy-lychee-garden": {
+        "title": "院落遮阳与通风",
+        "body": "加遮阳棚，留出穿堂风道，设置雨水花园，缓解工坊闷热。"
+      },
+      "demo-strategy-waterfront-rest": {
+        "title": "河岸护坡与平台改造",
+        "body": "用生态护坡替代硬质岸线，补齐平台护栏，铺设防滑地面。"
+      },
+      "demo-strategy-ridge-courtyard": {
+        "title": "合院保温修缮",
+        "body": "从墙内侧和屋面加做保温，保留夯土外墙和院落格局。"
+      },
+      "demo-strategy-village-meal": {
+        "title": "粮仓展售与茶歇区",
+        "body": "拆除破损构件，保留可用的老墙与木梁，腾出展售和茶歇空间。"
+      },
+      "demo-strategy-tree-adoption": {
+        "title": "林间驿站",
+        "body": "新建低矮的轻型驿站，设休息区、卫生间和展区，分散高峰客流。"
+      }
+    },
+    "parcels": {
+      "demo-site-1": {
+        "name": "林缘北侧",
+        "use": "游客驿站"
+      },
+      "demo-site-2": {
+        "name": "林下南侧",
+        "use": "林下课堂"
       }
     }
   }

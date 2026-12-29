@@ -1,5 +1,6 @@
 "use client"
 
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Building2, CheckCircle2, CircleAlert, LoaderCircle, RefreshCw, Sparkles, X } from "lucide-react"
@@ -40,7 +41,7 @@ function StrategyPhotoThumb({ row }: { row: StrategyRow }) {
   const photo = getRenovationDemoPhoto(row.node?.slug)
   return (
     <div
-      aria-label={photo?.alt ?? "空间改造示意照片"}
+      aria-label={photo?.alt ?? adminCopy.renovation.photo}
       className="h-10 w-16 rounded-md bg-rice bg-cover bg-center"
       role="img"
       style={{ backgroundImage: photo ? `url(${photo.url})` : undefined }}
@@ -67,12 +68,12 @@ export default function RenovationPage() {
       setRows(nextRows)
       if (!payload.data?.length) {
         setMessageTone("neutral")
-        setMessage("后端暂无改造策略，已展示完整降级演示数据。")
+        setMessage(adminCopy.renovation.empty)
       }
     } catch {
       setRows(demoRenovationStrategies)
       setMessageTone("neutral")
-      setMessage("改造策略数据暂不可用，已切换为降级演示数据。")
+      setMessage(adminCopy.renovation.failed)
     } finally {
       setIsLoading(false)
     }
@@ -89,11 +90,11 @@ export default function RenovationPage() {
       const strategyCount = payload.data.results.reduce((sum, result) => sum + (Array.isArray(result.strategies) ? result.strategies.length : 0), 0)
       await loadRows()
       setMessageTone("success")
-      setMessage(`诊断完成：处理 ${payload.data.nodeCount} 个节点，返回 ${strategyCount} 条策略。`)
+      setMessage(adminCopy.renovation.result(payload.data.nodeCount, strategyCount))
     } catch {
       setRows(demoRenovationStrategies)
       setMessageTone("neutral")
-      setMessage("诊断生成暂不可用，已保留可验收的降级演示策略。")
+      setMessage(adminCopy.renovation.generationFailed)
     } finally {
       setIsGenerating(false)
     }
@@ -147,15 +148,15 @@ export default function RenovationPage() {
   }
 
   const columns: Array<TableColumn<StrategyRow>> = [
-    { key: "photo", label: "示意", render: (_value, row) => <StrategyPhotoThumb row={row} /> },
-    { key: "node", label: "空间节点", render: (_value, row) => nodeDisplayName(row.node?.slug, row.node?.nameKey) },
-    { key: "title", label: "策略" },
-    { key: "interventionType", label: "干预", render: (value) => getInterventionLabel(isString(value) ? value : undefined) },
-    { key: "dimension", label: "维度", render: (value) => getDimensionLabel(isString(value) ? value : undefined) },
-    { key: "priority", label: "优先级" },
-    { key: "status", label: "状态" },
-    { key: "estimatedDuration", label: "工期", render: (value) => String(value ?? "-") },
-    { key: "estimatedCostRange", label: "造价", render: (value) => String(value ?? "-") },
+    { key: "photo", label: adminCopy.renovation.preview, render: (_value, row) => <StrategyPhotoThumb row={row} /> },
+    { key: "node", label: adminCopy.nodes.title, render: (_value, row) => nodeDisplayName(row.node?.slug, row.node?.nameKey) },
+    { key: "title", label: adminCopy.renovation.strategy },
+    { key: "interventionType", label: adminCopy.renovation.interventionLabel, render: (value) => getInterventionLabel(isString(value) ? value : undefined) },
+    { key: "dimension", label: adminCopy.renovation.dimension, render: (value) => getDimensionLabel(isString(value) ? value : undefined) },
+    { key: "priority", label: adminCopy.renovation.priority, render: (value) => adminLabel(adminCopy.common.priority, value) },
+    { key: "status", label: adminCopy.common.status, render: (value) => adminLabel(adminCopy.renovation.states, value) },
+    { key: "estimatedDuration", label: adminCopy.renovation.duration, render: (value) => String(value ?? "-") },
+    { key: "estimatedCostRange", label: adminCopy.renovation.cost, render: (value) => String(value ?? "-") },
   ]
 
   return (
@@ -169,7 +170,7 @@ export default function RenovationPage() {
             type="button"
           >
             <RefreshCw className="h-4 w-4" />
-            刷新
+            {adminCopy.common.refresh}
           </button>
           <button
             className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-rice disabled:cursor-not-allowed disabled:opacity-50"
@@ -178,20 +179,18 @@ export default function RenovationPage() {
             type="button"
           >
             {isGenerating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-            {isGenerating ? "生成中..." : "生成诊断与策略"}
+            {isGenerating ? adminCopy.renovation.generating : adminCopy.renovation.generate}
           </button>
         </div>
       }
-      description="查看由后端诊断引擎和 AI 增强层生成的空间改造策略，并通过示意图理解节点、诊断和干预关系。"
-      eyebrow="空间改造"
-      title="空间改造工作台"
+      title={adminCopy.renovation.title}
     >
       {message ? <AdminNotice tone={messageTone}>{message}</AdminNotice> : null}
       <div className="grid gap-3 md:grid-cols-4">
-        <AdminStatCard icon={<Building2 className="h-4 w-4" />} label="策略总数" value={stats.total} />
-        <AdminStatCard icon={<CircleAlert className="h-4 w-4" />} label="紧急策略" value={stats.critical} />
-        <AdminStatCard icon={<LoaderCircle className="h-4 w-4" />} label="进行中" value={stats.active} />
-        <AdminStatCard icon={<CheckCircle2 className="h-4 w-4" />} label="已完成" value={stats.completed} />
+        <AdminStatCard icon={<Building2 className="h-4 w-4" />} label={adminCopy.renovation.total} value={stats.total} />
+        <AdminStatCard icon={<CircleAlert className="h-4 w-4" />} label={adminCopy.renovation.critical} value={stats.critical} />
+        <AdminStatCard icon={<LoaderCircle className="h-4 w-4" />} label={adminCopy.common.active} value={stats.active} />
+        <AdminStatCard icon={<CheckCircle2 className="h-4 w-4" />} label={adminCopy.common.completed} value={stats.completed} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
@@ -199,25 +198,25 @@ export default function RenovationPage() {
           <AdminPanel>
             <div className="flex flex-wrap items-end gap-3">
               <FilterSelect
-                label="干预类型"
+                label={adminCopy.renovation.intervention}
                 onChange={(value) => setFilters((current) => ({ ...current, interventionType: value }))}
                 options={filterOptions.interventionType.map((value) => ({ label: getInterventionLabel(value), value }))}
                 value={filters.interventionType}
               />
               <FilterSelect
-                label="优先级"
+                label={adminCopy.renovation.priority}
                 onChange={(value) => setFilters((current) => ({ ...current, priority: value }))}
-                options={filterOptions.priority.map((value) => ({ label: value, value }))}
+                options={filterOptions.priority.map((value) => ({ label: adminLabel(adminCopy.common.priority, value), value }))}
                 value={filters.priority}
               />
               <FilterSelect
-                label="状态"
+                label={adminCopy.common.status}
                 onChange={(value) => setFilters((current) => ({ ...current, status: value }))}
-                options={filterOptions.status.map((value) => ({ label: value, value }))}
+                options={filterOptions.status.map((value) => ({ label: adminLabel(adminCopy.renovation.states, value), value }))}
                 value={filters.status}
               />
               <FilterSelect
-                label="分区"
+                label={adminCopy.renovation.region}
                 onChange={(value) => setFilters((current) => ({ ...current, realm: value }))}
                 options={filterOptions.realm.map((value) => ({ label: getRealmLabel(value), value }))}
                 value={filters.realm}
@@ -229,18 +228,18 @@ export default function RenovationPage() {
                   type="button"
                 >
                   <X className="h-4 w-4" />
-                  清除
+                  {adminCopy.renovation.clear}
                 </button>
               ) : null}
             </div>
             <div className="mt-3 text-xs font-bold text-ink/42">
-              当前显示 {filteredRows.length} / {rows.length} 条策略
+              {filteredRows.length} / {rows.length} {adminCopy.renovation.strategyCount}
             </div>
           </AdminPanel>
 
           <AdminDataTable
             columns={columns}
-            emptyLabel="暂无改造策略。可通过后端诊断接口生成。"
+            emptyLabel={adminCopy.renovation.noResults}
             isLoading={isLoading}
             onRowClick={(row) => router.push(`/renovation/${row.id}`)}
             rows={filteredRows}
@@ -278,7 +277,7 @@ function FilterSelect({
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option value="">全部</option>
+        <option value="">{adminCopy.common.all}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

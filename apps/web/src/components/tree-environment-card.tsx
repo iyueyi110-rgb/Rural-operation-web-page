@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Activity, CloudSun, Droplets, SunMedium } from "lucide-react"
+import { CloudSun, Droplets, SunMedium } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import {
@@ -76,16 +76,7 @@ export function TreeEnvironmentCard({ treeId }: { treeId: string }) {
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-water">
-            <Activity aria-hidden="true" className="h-4 w-4" />
-            {t("eyebrow")}
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold">{t("title")}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/58">
-            {t("description")}
-          </p>
-        </div>
+        <h2 className="text-2xl font-extrabold">{t("title")}</h2>
         <span
           aria-live="polite"
           className={`rounded-full px-3 py-1.5 text-xs font-bold ${
@@ -115,6 +106,9 @@ export function TreeEnvironmentCard({ treeId }: { treeId: string }) {
                   {t(`metrics.${metric.id}`)}
                 </div>
                 <span className="text-base font-extrabold">
+                  {status === "active" && metric.isBaseline ? (
+                    <small className="mr-1">{t("baseline")}</small>
+                  ) : null}
                   {displayValues ? Math.round(metric.value) : "--"}{" "}
                   {metric.unit}
                 </span>

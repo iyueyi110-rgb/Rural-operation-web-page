@@ -41,17 +41,9 @@ export async function AdoptionRightsPanel({
   return (
     <article className="rounded-xl border border-white/10 bg-ink p-5 text-white shadow-[0_12px_28px_rgba(25,32,27,0.18)] sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-bold text-white/55">
-            {t("experience.rights.eyebrow")}
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold">
-            {t("experience.rights.title")}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-white/60">
-            {t("experience.rights.description")}
-          </p>
-        </div>
+        <h2 className="text-2xl font-extrabold">
+          {t("experience.rights.title")}
+        </h2>
         <div className="rounded-full border border-white/14 bg-white/8 px-3 py-1.5 text-xs font-bold text-white/72">
           {t(`plans.${normalizedPlan}.label`)} /{" "}
           {t(`experience.rights.state.${visualState}`)}
@@ -100,13 +92,9 @@ export async function AdoptionRightsPanel({
         })}
       </div>
 
-      {visualState !== "unlocked" ? (
-        <p className="mt-4 text-xs font-semibold text-white/45">
-          {t(
-            visualState === "locked"
-              ? "experience.rights.lockedNote"
-              : "experience.rights.previewNote",
-          )}
+      {visualState === "locked" ? (
+        <p className="mt-4 text-xs font-semibold text-white/70">
+          {t("experience.rights.lockedNote")}
         </p>
       ) : null}
     </article>

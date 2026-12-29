@@ -160,7 +160,7 @@ export function FarmingCalendar() {
           {t("timeline.title")}
         </PanelTitle>
 
-        {isDemo ? (
+        {isDemo && rows.length > 0 ? (
           <InlineNotice className="mt-4" tone="warning">
             {t("messages.demoFallback")}
           </InlineNotice>
@@ -179,7 +179,7 @@ export function FarmingCalendar() {
               >
                 <div className="text-center sm:text-left">
                   <div className="text-2xl font-extrabold text-water">
-                    {row.solarTerm}
+                    {isDemo && t.has(`demo.${row.id}.solarTerm`) ? t(`demo.${row.id}.solarTerm`) : row.solarTerm}
                   </div>
                   <div className="mt-2 text-xs font-bold text-ink/52">
                     {row.startDate}
@@ -205,10 +205,10 @@ export function FarmingCalendar() {
                     ) : null}
                   </div>
                   <h2 className="mt-3 break-words text-2xl font-extrabold">
-                    {row.title}
+                    {isDemo && t.has(`demo.${row.id}.title`) ? t(`demo.${row.id}.title`) : row.title}
                   </h2>
                   <p className="mt-3 break-words text-sm leading-7 text-ink/66">
-                    {row.description}
+                    {isDemo && t.has(`demo.${row.id}.description`) ? t(`demo.${row.id}.description`) : row.description}
                   </p>
                 </div>
               </article>

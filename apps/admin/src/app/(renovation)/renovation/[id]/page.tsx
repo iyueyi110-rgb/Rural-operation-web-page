@@ -1,11 +1,13 @@
 "use client"
 
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 import { useCallback, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 
 import { AdminNotice, AdminPageShell, AdminPanel } from "@admin/components/admin-page-shell"
 import { RenovationStrategyMiniDiagram } from "@admin/components/renovation-spatial-diagram"
 import { fetchAdminApi, nodeDisplayName } from "@admin/lib/admin-api"
+import { getDimensionLabel, getInterventionLabel } from "@admin/lib/renovation-diagram"
 import { getDemoRenovationStrategy, getRenovationDemoPhoto } from "@admin/lib/renovation-demo-data"
 
 interface StrategyDetail {
@@ -44,7 +46,7 @@ function text(value: unknown, fallback = "-") {
 
 function getStrategyPhoto(strategy: StrategyDetail) {
   const slug = strategy.node?.slug ?? ""
-  return getRenovationDemoPhoto(slug) ?? { url: "/images/renovation/hero-village.webp", alt: "空间改造示意照片" }
+  return getRenovationDemoPhoto(slug) ?? { url: "/images/renovation/hero-village.webp", alt: adminCopy.renovation.photo }
 }
 
 function hasRenderableField(row: Record<string, unknown>, fields: string[]) {
@@ -76,9 +78,10 @@ export default function RenovationDetailPage() {
     try {
       const payload = await fetchAdminApi<{ data: StrategyDetail }>(`/renovation/strategies/${params.id}`)
       setStrategy(payload.data ?? getDemoRenovationStrategy(params.id))
+      if (!payload.data) setMessage(adminCopy.renovation.detailDemo)
     } catch {
       setStrategy(getDemoRenovationStrategy(params.id))
-      setMessage("后端详情暂不可用，已切换为空间改造降级演示。")
+      setMessage(adminCopy.renovation.detailDemo)
     } finally {
       setIsLoading(false)
     }
@@ -89,13 +92,13 @@ export default function RenovationDetailPage() {
   }, [loadStrategy])
 
   if (isLoading) {
-    return <AdminPageShell eyebrow="空间改造" title="改造策略详情"><AdminPanel>加载中...</AdminPanel></AdminPageShell>
+    return <AdminPageShell title={adminCopy.renovation.detail}><AdminPanel>{adminCopy.common.loading}</AdminPanel></AdminPageShell>
   }
 
   if (!strategy) {
     return (
-      <AdminPageShell eyebrow="空间改造" title="改造策略详情">
-        <AdminNotice tone="error">{message || "未找到改造策略。"}</AdminNotice>
+      <AdminPageShell title={adminCopy.renovation.detail}>
+        <AdminNotice tone="error">{message || adminCopy.renovation.notFound}</AdminNotice>
       </AdminPageShell>
     )
   }
@@ -111,8 +114,7 @@ export default function RenovationDetailPage() {
 
   return (
     <AdminPageShell
-      description={`${nodeDisplayName(strategy.node?.slug, strategy.node?.nameKey)} / ${strategy.priority} / ${strategy.status}`}
-      eyebrow="空间改造"
+      description={`${nodeDisplayName(strategy.node?.slug, strategy.node?.nameKey)} / ${adminLabel(adminCopy.common.priority, strategy.priority)} / ${adminLabel(adminCopy.renovation.states, strategy.status)}`}
       title={strategy.title}
     >
       {message ? <AdminNotice>{message}</AdminNotice> : null}
@@ -127,12 +129,9 @@ export default function RenovationDetailPage() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(25,32,27,0.78),rgba(25,32,27,0.18)_55%,rgba(25,32,27,0.05))]" />
           <div className="absolute bottom-6 left-6 right-6 max-w-2xl text-white">
             <div className="inline-flex rounded-full border border-white/18 bg-white/12 px-3 py-1 text-xs font-bold text-white/78 backdrop-blur">
-              空间改造示意照片
+              {adminCopy.renovation.photo}
             </div>
             <h2 className="mt-3 text-2xl font-extrabold tracking-normal">{nodeDisplayName(strategy.node?.slug, strategy.node?.nameKey)}</h2>
-            <p className="mt-2 text-sm font-semibold leading-6 text-white/72">
-              {strategy.expectedImpact ?? strategy.oldNewRelationship ?? photo.alt}
-            </p>
           </div>
         </div>
       </AdminPanel>
@@ -141,45 +140,42 @@ export default function RenovationDetailPage() {
 
       <AdminPanel>
         <div className="grid gap-3 text-sm text-ink/70 md:grid-cols-4">
-          <Meta label="维度" value={strategy.dimension} />
-          <Meta label="类型" value={strategy.interventionType ?? "-"} />
-          <Meta label="工期" value={strategy.estimatedDuration ?? "-"} />
-          <Meta label="造价" value={strategy.estimatedCostRange ?? "-"} />
+          <Meta label={adminCopy.renovation.dimension} value={getDimensionLabel(strategy.dimension)} />
+          <Meta label={adminCopy.common.type} value={getInterventionLabel(strategy.interventionType)} />
+          <Meta label={adminCopy.renovation.duration} value={strategy.estimatedDuration ?? "-"} />
+          <Meta label={adminCopy.renovation.cost} value={strategy.estimatedCostRange ?? "-"} />
         </div>
       </AdminPanel>
 
       <AdminPanel>
-        <h2 className="text-base font-extrabold text-ink">诊断依据</h2>
-        <p className="mt-2 text-sm leading-6 text-ink/64">{strategy.diagnosis?.aiSummary ?? "暂无 AI 诊断摘要。"}</p>
+        <h2 className="text-base font-extrabold text-ink">{adminCopy.renovation.basis}</h2>
+        <p className="mt-2 text-sm leading-6 text-ink/64">{strategy.diagnosis?.aiSummary ?? adminCopy.renovation.noDiagnosis}</p>
       </AdminPanel>
 
-      <AdminPanel>
-        <h2 className="text-base font-extrabold text-ink">改造描述</h2>
-        <p className="mt-2 text-sm leading-6 text-ink/64">{strategy.description}</p>
-        <p className="mt-3 text-sm leading-6 text-ink/64">{strategy.oldNewRelationship ?? "暂无新旧关系描述。"}</p>
-      </AdminPanel>
+      {strategy.description && strategy.description !== form.formLanguage ? (
+        <AdminPanel>
+          <h2 className="text-base font-extrabold text-ink">{adminCopy.renovation.summary}</h2>
+          <p className="mt-2 text-sm leading-6 text-ink/64">{strategy.description}</p>
+        </AdminPanel>
+      ) : null}
 
-      <Section title="推荐材质" rows={materials} fields={["name", "category", "specification", "localAvailability"]} />
-      <Section title="施工手法" rows={techniques} fields={["name", "category", "description", "laborRequirement"]} />
-      <Section title="节能构造" rows={energy} fields={["type", "name", "description", "estimatedEnergySaving"]} />
-      <Section title="生态措施" rows={ecology} fields={["type", "name", "description", "expectedEcologicalBenefit"]} />
+      <Section title={adminCopy.renovation.materials} rows={materials} fields={["name", "category", "specification", "localAvailability"]} />
+      <Section title={adminCopy.renovation.techniques} rows={techniques} fields={["name", "category", "description", "laborRequirement"]} />
+      <Section title={adminCopy.renovation.energy} rows={energy} fields={["type", "name", "description", "estimatedEnergySaving"]} />
+      <Section title={adminCopy.renovation.ecology} rows={ecology} fields={["type", "name", "description", "expectedEcologicalBenefit"]} />
 
       <AdminPanel>
-        <h2 className="text-base font-extrabold text-ink">建筑形式语言</h2>
+        <h2 className="text-base font-extrabold text-ink">{adminCopy.renovation.architecture}</h2>
         <div className="mt-3 grid gap-2 text-sm text-ink/64 md:grid-cols-2">
-          <Meta label="形式" value={text(form.formLanguage)} />
-          <Meta label="体量" value={text(form.massingStrategy)} />
-          <Meta label="屋顶" value={text(form.roofType)} />
-          <Meta label="立面" value={text(form.elevationStrategy)} />
+          <Meta label={adminCopy.renovation.form} value={text(form.formLanguage)} />
+          <Meta label={adminCopy.renovation.volume} value={text(form.massingStrategy)} />
+          <Meta label={adminCopy.renovation.roof} value={text(form.roofType)} />
+          <Meta label={adminCopy.renovation.facade} value={text(form.elevationStrategy)} />
         </div>
       </AdminPanel>
 
-      <Section title="空间策划" rows={programs} fields={["space", "area", "capacity", "requirements"]} />
+      <Section title={adminCopy.renovation.space} rows={programs} fields={["space", "area", "capacity", "requirements"]} />
 
-      <AdminPanel>
-        <h2 className="text-base font-extrabold text-ink">预期效果</h2>
-        <p className="mt-2 text-sm leading-6 text-ink/64">{strategy.expectedImpact ?? "暂无预期效果。"}</p>
-      </AdminPanel>
     </AdminPageShell>
   )
 }
@@ -202,12 +198,12 @@ function Section({ title, rows, fields }: { title: string; rows: Array<Record<st
           <div className="rounded-lg border border-line bg-rice p-3" key={`${title}-${index}`}>
             {fields.map((field) => (
               <div className="text-sm leading-6 text-ink/64" key={field}>
-                <span className="font-bold text-ink/70">{field}: </span>
+                <span className="font-bold text-ink/70">{adminCopy.renovation.fields[field as keyof typeof adminCopy.renovation.fields] ?? field} </span>
                 {Array.isArray(row[field]) ? row[field].join(" / ") : String(row[field] ?? "-")}
               </div>
             ))}
           </div>
-        )) : <p className="text-sm text-ink/54">还没有改造记录，请先补充一条现场记录。</p>}
+        )) : <p className="text-sm text-ink/54">{adminCopy.renovation.noRecords}</p>}
       </div>
     </AdminPanel>
   )
