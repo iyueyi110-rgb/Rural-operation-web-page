@@ -225,8 +225,6 @@ export function RealmMapGateway() {
     <section className="bg-rice py-16 sm:py-24" id="realms">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          body={t("mapGateway.description")}
-          kicker={t("mapGateway.eyebrow")}
           title={t("mapGateway.title")}
         />
 
@@ -237,7 +235,7 @@ export function RealmMapGateway() {
             ref={containerRef}
             role="region"
           />
-          <div className="pointer-events-none absolute left-4 top-4 z-[500] rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-xs font-bold text-ink shadow-soft backdrop-blur">
+          <div className="pointer-events-none absolute left-14 top-4 z-[500] rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-xs font-bold text-ink shadow-soft backdrop-blur">
             {t(`mapGateway.provider.${provider}`)}
           </div>
           <nav

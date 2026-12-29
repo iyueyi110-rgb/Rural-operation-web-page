@@ -12,7 +12,7 @@ import {
   fetchAdminApi,
   fetchWithTimeout,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface SensorReading {
   id: string
@@ -35,11 +35,11 @@ interface ControlCommand {
 }
 
 const sensorMeta = {
-  rainfall: { label: "降雨量", icon: CloudRain },
-  soil_moisture: { label: "土壤湿度", icon: Droplets },
-  water_level: { label: "水位", icon: Waves },
-  temperature: { label: "温度", icon: Thermometer },
-  humidity: { label: "湿度", icon: Gauge },
+  rainfall: { label: adminCopy.infrastructure.rainfall, icon: CloudRain },
+  soil_moisture: { label: adminCopy.infrastructure.soil, icon: Droplets },
+  water_level: { label: adminCopy.infrastructure.water, icon: Waves },
+  temperature: { label: adminCopy.infrastructure.temperature, icon: Thermometer },
+  humidity: { label: adminCopy.infrastructure.humidity, icon: Gauge },
 } as const
 
 export default function InfrastructurePage() {
@@ -83,10 +83,10 @@ export default function InfrastructurePage() {
     setMessage("")
     try {
       await fetchAdminApi("/infrastructure/decide", { method: "POST" })
-      setMessage("设施调度建议已生成，请核对传感器读数后再决定是否采用。")
+      setMessage(adminCopy.infrastructure.generated)
       await loadData()
     } catch {
-      setMessage("设施调度建议没有生成，请检查传感器数据和网络后重试。")
+      setMessage(adminCopy.infrastructure.failed)
     } finally {
       setIsDeciding(false)
     }
@@ -101,10 +101,10 @@ export default function InfrastructurePage() {
         method: "PATCH",
         body: JSON.stringify({ id, status }),
       })
-      setMessage("建议状态已更新。标记执行前仍需确认现场已经完成操作。")
+      setMessage(adminCopy.infrastructure.updated)
       await loadData()
     } catch {
-      setMessage("建议状态没有更新成功，请检查网络后重试。")
+      setMessage(adminCopy.infrastructure.updateFailed)
     }
   }
 
@@ -122,20 +122,17 @@ export default function InfrastructurePage() {
           ],
         }),
       })
-      setMessage("手动读数已录入。")
+      setMessage(adminCopy.infrastructure.saved)
       await loadData()
     } catch {
-      setMessage("手动读数没有保存，请检查传感器编号、数值和网络后重试。")
+      setMessage(adminCopy.infrastructure.saveFailed)
     }
   }
 
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm font-bold text-water">
-          {adminCopy.shell.subtitle}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">
+        <h1 className="text-2xl font-extrabold">
           {adminCopy.infrastructure.title}
         </h1>
       </header>
@@ -203,7 +200,7 @@ export default function InfrastructurePage() {
       </section>
 
       <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
-        <h2 className="text-lg font-extrabold">手动录入读数</h2>
+        <h2 className="text-lg font-extrabold">{adminCopy.infrastructure.input}</h2>
         <fieldset
           className="m-0 mt-4 grid min-w-0 gap-3 border-0 p-0 md:grid-cols-5"
           {...adminWriteControlProps(canWrite)}
@@ -216,7 +213,7 @@ export default function InfrastructurePage() {
                 sensorId: event.target.value,
               })
             }
-            placeholder="传感器 ID"
+            placeholder={adminCopy.infrastructure.sensorId}
             value={manualReading.sensorId}
           />
           <select
@@ -226,18 +223,18 @@ export default function InfrastructurePage() {
             }
             value={manualReading.type}
           >
-            <option value="rainfall">降雨量</option>
-            <option value="soil_moisture">土壤湿度</option>
-            <option value="water_level">水位</option>
-            <option value="temperature">温度</option>
-            <option value="humidity">湿度</option>
+            <option value="rainfall">{adminCopy.infrastructure.rainfall}</option>
+            <option value="soil_moisture">{adminCopy.infrastructure.soil}</option>
+            <option value="water_level">{adminCopy.infrastructure.water}</option>
+            <option value="temperature">{adminCopy.infrastructure.temperature}</option>
+            <option value="humidity">{adminCopy.infrastructure.humidity}</option>
           </select>
           <input
             className="h-10 rounded-md border border-stone bg-rice px-3"
             onChange={(event) =>
               setManualReading({ ...manualReading, value: event.target.value })
             }
-            placeholder="数值"
+            placeholder={adminCopy.infrastructure.value}
             value={manualReading.value}
           />
           <input
@@ -245,7 +242,7 @@ export default function InfrastructurePage() {
             onChange={(event) =>
               setManualReading({ ...manualReading, unit: event.target.value })
             }
-            placeholder="单位"
+            placeholder={adminCopy.infrastructure.unit}
             value={manualReading.unit}
           />
           <button
@@ -254,7 +251,7 @@ export default function InfrastructurePage() {
             {...adminWriteControlProps(canWrite)}
             type="button"
           >
-            录入
+            {adminCopy.infrastructure.record}
           </button>
         </fieldset>
       </section>
@@ -270,7 +267,7 @@ export default function InfrastructurePage() {
             onClick={runDecision}
             type="button"
           >
-            {isDeciding ? "正在生成建议" : "生成调度建议"}
+            {isDeciding ? adminCopy.infrastructure.generating : adminCopy.infrastructure.generate}
           </button>
         </div>
         <div className="mt-4 grid gap-3">
@@ -282,10 +279,10 @@ export default function InfrastructurePage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm font-extrabold">
-                    {command.type} · {command.priority}
+                    {command.type} · {adminLabel(adminCopy.common.priority, command.priority)}
                   </div>
                   <div className="text-xs font-bold text-water">
-                    {command.status} · {command.triggeredBy}
+                    {adminLabel(adminCopy.infrastructure.states, command.status)} · {command.triggeredBy}
                   </div>
                 </div>
                 <p className="mt-2 text-sm leading-6 text-ink/66">
@@ -300,7 +297,7 @@ export default function InfrastructurePage() {
                         {...adminWriteControlProps(canWrite)}
                         type="button"
                       >
-                        确认采用建议
+                        {adminCopy.infrastructure.adopt}
                       </button>
                       <button
                         className="rounded-full border border-stone px-3 py-1 text-xs font-bold"
@@ -308,7 +305,7 @@ export default function InfrastructurePage() {
                         {...adminWriteControlProps(canWrite)}
                         type="button"
                       >
-                        不采用
+                        {adminCopy.infrastructure.dismiss}
                       </button>
                     </>
                   ) : null}
@@ -319,7 +316,7 @@ export default function InfrastructurePage() {
                       {...adminWriteControlProps(canWrite)}
                       type="button"
                     >
-                      标记现场已执行
+                      {adminCopy.infrastructure.executed}
                     </button>
                   ) : null}
                 </div>

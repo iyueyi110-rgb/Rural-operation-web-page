@@ -3,7 +3,7 @@ import { jsonResponse, optionsResponse } from "@web/lib/aigc-api"
 const fallbackWeather = {
   data: {
     temperature: "--℃",
-    summary: "天气服务待配置：请设置 QWEATHER_API_KEY 后通过 /api/v1/weather 代理读取实时天气。",
+    summary: "暂无天气数据",
     source: "configuration-required",
     updatedAt: new Date().toISOString(),
   },
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
     return jsonResponse(request, {
       data: {
         temperature: payload.now?.temp ? `${payload.now.temp}℃` : "--℃",
-        summary: payload.now?.text ? `实时天气：${payload.now.text}。路线建议会结合天气代理结果动态调整。` : fallbackWeather.data.summary,
+        summary: payload.now?.text || fallbackWeather.data.summary,
         source: "qweather",
         updatedAt: payload.now?.obsTime ?? payload.updateTime ?? new Date().toISOString(),
       },

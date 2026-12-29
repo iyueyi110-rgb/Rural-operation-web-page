@@ -1,88 +1,81 @@
 {
   "metadata": {
     "home": {
-      "title": "Adopt a tree and follow its care | Zouma Village",
-      "description": "A rural tree-adoption product demo covering adoption, care tasks, review and benefit collection."
+      "title": "Adopt a lychee tree | Zouma Village",
+      "description": "Choose a lychee tree in Zouma Village and follow its care and harvest schedule."
     },
     "demo": {
-      "title": "LZ-018 adoption fulfillment demo | Zouma Village",
-      "description": "Follow LZ-018 through adoption, care tasks, human review, adoption benefits and exception handling."
+      "title": "LZ-018 adoption demo | Zouma Village",
+      "description": "Follow tree LZ-018 from adoption through care, review and harvest."
     },
     "explore": {
-      "title": "Explore Zouma Village",
-      "description": "Open a second-level journey through Zouma Village history, weather and the Four Realms map."
+      "title": "Village guide | Zouma Village",
+      "description": "Explore Zouma Ridge, its stone guidepost and the Four Realms map."
     },
     "routes": {
-      "title": "Zouma Route Generator",
-      "description": "Generate explainable routes by duration, audience and weather."
+      "title": "Plan a walk | Zouma Village",
+      "description": "Plan a walk for your group, the weather and the time you have."
     },
     "booking": {
-      "title": "Zouma Courtyard Booking",
-      "description": "Review courtyard inventory, dates, guests, booking notices and pending payment confirmation."
+      "title": "Courtyard booking | Zouma Village",
+      "description": "Check courtyard prices, available dates and group sizes."
     },
     "feedback": {
-      "title": "Zouma Feedback",
-      "description": "Submit content, service, facility, payment or other feedback and create a trackable ticket."
+      "title": "Feedback | Zouma Village",
+      "description": "Report a problem with a guide, service, facility or order."
     },
     "trees": {
-      "title": "Zouma Tree Adoption",
-      "description": "View adoptable lychee trees, blurred locations, rights and growth records."
+      "title": "Lychee trees | Zouma Village",
+      "description": "Compare lychee varieties, tree ages, adoption prices and harvest benefits."
     },
     "tickets": {
-      "title": "Zouma Tickets",
-      "description": "Preview ticket and activity preorder products."
+      "title": "Tickets | Zouma Village",
+      "description": "Check ticket prices, dates and places available."
     },
     "me": {
-      "title": "Zouma Member Center",
-      "description": "Preview booking, adoption and ticket order placeholders."
+      "title": "My account | Zouma Village",
+      "description": "See your adopted trees, orders and bookings."
     },
     "privacy": {
-      "title": "Zouma Privacy Center",
-      "description": "Preview consent and privacy management items."
+      "title": "Privacy | Zouma Village",
+      "description": "Review how your data is used and manage consent."
     },
     "products": {
-      "title": "Zouma Village Products | Offline confirmation order",
-      "description": "Browse Zouma Village products, gifts, and village meal offers, then submit an offline confirmation order."
+      "title": "Local produce | Zouma Village",
+      "description": "Order local produce, gifts or village meals. Orders require offline confirmation."
     },
     "calendar": {
-      "title": "Zouma Farming Calendar",
-      "description": "View Zouma Village farming activities by solar term and season."
+      "title": "Farm calendar | Zouma Village",
+      "description": "Check seasonal dates for growing, picking and processing lychees and longans."
     },
     "activities": {
-      "title": "Zouma Village Activities",
-      "description": "Explore the lychee harvest learning festival, courtyard events, study workshops and co-living bookings."
+      "title": "Village events | Zouma Village",
+      "description": "Find dates and locations for fruit picking, food classes and courtyard events."
+    },
+    "renovation": {
+      "title": "Village improvement plans | Zouma Village",
+      "description": "Explore sample plans and estimated costs for the pavilion, courtyards and riverbank."
     }
   },
   "trees": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Tree adoption phase"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Tree Adoption",
-      "title": "Meet the tree before you adopt it",
-      "body": "Review its profile, care records and adoption benefits. This demo only creates a sample adoption order and never charges you."
-    },
-    "guardrail": {
-      "locationTitle": "Blurred locations only",
-      "locationBody": "Precise GPS is not shown publicly.",
-      "paymentTitle": "Payment pending",
-      "paymentBody": "Only pending payment confirmation is shown in this phase."
+      "title": "Adopt a lychee tree",
+      "body": "Only the orchard area is shown. No payment is taken in this demo."
     },
     "list": {
-      "eyebrow": "Adoptable trees",
-      "title": "View the lychee trees available for adoption",
-      "body": "Each tree includes its age, health, general location and latest care records.",
-      "species": "Species",
+      "species": "Variety",
       "age": "Age",
       "ageValue": "{count} years",
       "health": "Health",
-      "select": "View this tree",
-      "selected": "Viewing"
+      "select": "Select tree",
+      "selected": "Selected"
     },
     "availability": {
       "available": "Available",
-      "limited": "Available",
+      "limited": "Limited availability",
       "maintenance": "Under care"
     },
     "health": {
@@ -93,28 +86,21 @@
     },
     "profile": {
       "eyebrow": "Tree profile",
-      "planTitle": "Plan",
-      "selectCta": "Adopt this tree",
+      "planTitle": "Adoption plan",
+      "selectCta": "View adoption plans",
       "fireMemoryTitle": "Fire memory",
-      "fireMemoryEmpty": "No fire memory has been entered by operations yet.",
       "newShootsTitle": "New shoot record",
-      "newShootsEmpty": "No new shoot record has been entered by operations yet.",
       "growthPhotosTitle": "Growth photos",
       "growthPhotoAlt": "{name} growth photo {index}",
-      "growthPhotosEmpty": "No growth photos yet. They will appear after operations uploads them.",
       "fruitDestinationTitle": "Fruit destination",
-      "fruitDestinationFallback": "Operations recorded the destination for this harvest.",
-      "fruitDestinationEmpty": "No fruit destination yet. Operations can add it after harvest.",
-      "careLogsEmpty": "No care records yet. Approved care tasks will appear here."
+      "careLogsEmpty": "No approved care records yet"
     },
     "experience": {
       "environment": {
-        "eyebrow": "Orchard microclimate",
-        "title": "Under-tree conditions",
-        "description": "Live LoRa readings are preferred. Seasonal climate baselines take over while sensors are offline or under maintenance.",
+        "title": "Orchard conditions",
         "status": {
-          "loading": "Reading sensors",
-          "active": "Live LoRa",
+          "loading": "Loading",
+          "active": "Live readings",
           "warning": "Sensor offline",
           "inactive": "Device maintenance"
         },
@@ -124,13 +110,12 @@
           "lightIntensity": "Light intensity"
         },
         "progressAria": "{label} indicator",
-        "baselineNote": "Seasonal climate baselines are shown until the live sensor connection returns.",
-        "inactiveNote": "The device is under maintenance, so baseline indicators are muted."
+        "baselineNote": "Showing seasonal baselines for Zouma Village.",
+        "inactiveNote": "Live readings unavailable",
+        "baseline": "Baseline"
       },
       "rights": {
-        "eyebrow": "Adoption Rights",
-        "title": "Adoption benefit progress",
-        "description": "See whether harvest, visit, nameplate and delivery benefits are ready to collect.",
+        "title": "Adoption benefits",
         "state": {
           "unlocked": "Active",
           "locked": "Pending payment",
@@ -138,50 +123,47 @@
         },
         "cards": {
           "harvestQuota": {
-            "title": "Minimum harvest",
-            "body": "Receive {quota} of harvest or equivalent farm produce this cycle."
+            "title": "Guaranteed harvest",
+            "body": "At least {quota} of lychees or equivalent produce per term."
           },
           "onsiteBooking": {
-            "title": "On-site picking",
-            "body": "Choose a priority picking slot during harvest season."
+            "title": "Priority picking",
+            "body": "Choose a harvest slot before general booking opens."
           },
           "nameplate": {
-            "title": "Custom tree plate",
-            "body": "Add a personal name and message to your adopted tree."
+            "title": "Personalized plaque",
+            "body": "Add a name and a message."
           },
           "coldChain": {
             "title": "Cold-chain delivery",
-            "body": "Have the harvest packed and shipped when you cannot visit."
+            "body": "Have your fruit picked and shipped chilled."
           }
         },
-        "lockedNote": "This demo is still pending payment, so these benefits cannot be collected yet.",
-        "previewNote": "Confirm an adoption plan to see its included benefits."
+        "lockedNote": "Complete demo payment to claim benefits."
       },
       "growth": {
-        "eyebrow": "Growth Timeline",
-        "title": "A lychee's journey",
-        "description": "Swipe through flowering, fruiting, ripening and harvest to explore each stage.",
+        "title": "Lychee growth stages",
         "timelineAria": "Lychee growth stages",
         "stages": {
           "flowering": {
             "label": "Flowering",
             "body": "Blossoms open for pollination.",
-            "detail": "Temperature, humidity and rainfall guide canopy ventilation and blossom protection."
+            "detail": "Track temperature, humidity and rain. Keep air moving through the canopy."
           },
           "fruiting": {
             "label": "Fruiting",
-            "body": "Young fruit enters its stable phase.",
-            "detail": "Fruit density, branch load and soil moisture shape the next care actions."
+            "body": "Small fruits form.",
+            "detail": "Check the fruit load on each branch and the moisture in the soil."
           },
           "ripening": {
             "label": "Ripening",
-            "body": "Color and sweetness develop.",
-            "detail": "Light, fruit color and weather are monitored while picking reservations are prepared."
+            "body": "The skin reddens and the flesh sweetens.",
+            "detail": "Plan picking dates around sunlight, fruit color and weather."
           },
           "harvest": {
             "label": "Harvest",
-            "body": "Ripe fruit fulfills adoption rights.",
-            "detail": "Pick during a reserved visit or choose cold-chain delivery, with every destination recorded."
+            "body": "The lychees are ready to pick.",
+            "detail": "Pick fruit at your booked time or choose chilled delivery."
           }
         }
       }
@@ -189,17 +171,17 @@
     "plans": {
       "seasonal": {
         "label": "Seasonal",
-        "body": "For first-time adoption with staged updates."
+        "body": "Growth updates and one harvest."
       },
       "annual": {
         "label": "Annual",
-        "body": "For long-term care records, activities and certificate."
+        "body": "Seasonal reminders, care updates, events and a certificate."
       }
     },
     "rights": {
-      "title": "Rights",
-      "harvestBox": "Seasonal harvest box",
-      "careUpdates": "Care updates and photos",
+      "title": "Benefits",
+      "harvestBox": "Seasonal harvest box or equivalent produce",
+      "careUpdates": "Seasonal care updates and photos",
       "certificate": "Digital certificate",
       "farmEvent": "Priority farm event access",
       "familyClass": "Family class priority"
@@ -209,84 +191,82 @@
       "spring": {
         "date": "Mar 2026",
         "title": "Spring shoot",
-        "body": "New shoots are stable."
+        "body": "New shoots grew steadily and leaves were uniform in color."
       },
       "pruning": {
         "date": "Apr 2026",
         "title": "Light pruning",
-        "body": "Ventilation branches were adjusted."
+        "body": "Thinned dense branches while keeping the tree’s shape."
       },
       "photo": {
         "date": "Jun 2026",
         "title": "Photo update",
-        "body": "Profile photos were updated."
+        "body": "Added canopy, trunk and orchard photos for the adoption certificate."
       },
       "flower": {
         "date": "Apr 2026",
         "title": "Flowering",
-        "body": "Good flowering condition."
+        "body": "Healthy flower clusters were suitable for family classes."
       },
       "care": {
         "date": "May 2026",
         "title": "Care observation",
-        "body": "Adoption confirmation is paused."
+        "body": "Adoptions paused during observation."
       },
       "note": {
         "date": "Jun 2026",
         "title": "Maintenance note",
-        "body": "Reopen after the next review."
+        "body": "Recheck the tree before reopening adoption."
       }
     },
     "agreement": {
-      "title": "Agreement",
-      "body": "I understand the adoption benefits, care-record schedule, harvest method and that this demo does not take real payment."
+      "title": "Adoption agreement",
+      "body": "I understand the benefits, care update schedule and harvest options. This demo won’t charge me."
     },
     "messages": {
-      "unavailable": "This tree is not available for adoption. Return to the list and choose another tree.",
-      "needAgreement": "Read and accept the agreement before adopting this tree.",
-      "submitFailed": "The adoption order was not created. Check your connection and submit again."
+      "unavailable": "Unavailable. Choose another tree.",
+      "submitFailed": "Order failed. Try again."
     },
     "form": {
-      "confirm": "Adopt this tree",
-      "confirming": "Creating adoption"
+      "confirm": "Place adoption order",
+      "confirming": "Submitting"
     },
     "order": {
-      "title": "Demo adoption order created",
-      "body": "This adoption is in a pending-payment demo state. No charge or real order was created.",
-      "status": "Order status: pending payment",
-      "paymentStatus": "Payment status: not connected",
-      "paymentEntry": "Payment pending",
+      "title": "Demo order created",
+      "paymentStatus": "Awaiting demo payment",
       "idLabel": "Adoption ID",
-      "createdAtLabel": "Created at"
+      "createdAtLabel": "Created at",
+      "amount": "Order amount",
+      "activated": "Adoption active"
     },
     "trees": {
       "lz018": {
         "name": "Yunli 018",
-        "species": "Feizixiao lychee",
-        "summary": "The demo includes a complete tree profile and care records.",
-        "location": "North lychee orchard area, precise coordinates hidden.",
+        "species": "Feizixiao",
+        "summary": "The spring shoots grew steadily in March. Crowded branches were thinned in April.",
+        "location": "North orchard near the village road",
         "imageAlt": "Yunli 018, a twelve-year-old Feizixiao lychee tree",
         "prices": {
-          "seasonal": "¥399",
-          "annual": "¥999"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz026": {
         "name": "Yunli 026",
-        "species": "Guiwei lychee",
-        "summary": "The care record includes notes for a family food-education activity.",
-        "location": "Central orchard area near class route.",
+        "species": "Guiwei",
+        "summary": "Flower clusters grew well in April, making them easy to study in family classes.",
+        "location": "Central orchard near the food education classroom",
         "imageAlt": "Yunli 026, an eight-year-old Guiwei lychee tree",
         "prices": {
-          "seasonal": "¥359",
-          "annual": "¥899"
+          "seasonal": "¥360",
+          "annual": "¥680"
         }
       },
       "lz041": {
         "name": "Yunli 041",
-        "species": "Old lychee tree",
-        "summary": "Older tree under observation.",
-        "location": "Southern old-tree area, coordinates internal only.",
+        "species": "Old lychee",
+        "summary": "This older tree is under observation and unavailable for adoption.",
+        "location": "Old trees in the south orchard",
         "imageAlt": "Yunli 041, a twenty-three-year-old lychee tree under observation",
         "prices": {
           "seasonal": "TBD",
@@ -296,20 +276,20 @@
     },
     "shipment": {
       "title": "Pick and ship",
-      "body": "Submit a picking time and delivery address from the tree profile. Public logistics details are masked.",
-      "enableLabel": "I need picked fruit shipped",
+      "body": "Shipment details hide part of your phone number and address.",
+      "enableLabel": "Have the fruit picked and shipped",
       "dateLabel": "Picking date",
       "timeSlotLabel": "Time slot",
       "guestCountLabel": "Guest count",
       "recipientNameLabel": "Recipient",
       "recipientPhoneLabel": "Phone",
       "recipientAddressLabel": "Delivery address",
-      "submit": "Submit shipment request",
+      "submit": "Send request",
       "submitting": "Submitting",
-      "success": "Shipment request created. The team will confirm picking and logistics.",
-      "failed": "The request was not created. Check the form and your connection, then submit again.",
+      "success": "Request sent. Picking and delivery await confirmation.",
+      "failed": "Check your details and try again.",
       "destination": "Pick and ship",
-      "destinationNote": "Visitor chose pick-and-ship from the tree profile.",
+      "destinationNote": "Ship to the delivery address.",
       "statusTitle": "Shipment status",
       "courier": "Courier",
       "trackingNumber": "Tracking number",
@@ -323,61 +303,49 @@
   },
   "tickets": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Tickets MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Tickets",
-      "title": "Preorder placeholders for tickets and activities",
-      "body": "This phase shows product structure before real payment and verification are connected."
-    },
-    "card": {
-      "price": "Price",
-      "stock": "Stock",
-      "pendingPayment": "Payment pending"
+      "title": "Ticket reservations"
     },
     "notice": {
-      "title": "Preorder note",
-      "body": "No real ticket code is generated yet."
+      "body": "Demo only. No charge or admission code. Use a fictional phone number."
     },
     "products": {
       "ancientRoad": {
         "scene": "Ancient road",
-        "name": "Audio guide pass",
-        "summary": "Guide device and tea break placeholder.",
+        "name": "Ancient road audio tour",
+        "summary": "Includes audio commentary and a reserved tea break.",
         "price": "From ¥39",
-        "stock": "40 daily slots"
+        "stock": "40 places per day"
       },
       "lycheeClass": {
         "scene": "Lychee field",
-        "name": "Family lychee class",
-        "summary": "Tree profile, picking knowledge and processing activity.",
+        "name": "Family lychee workshop",
+        "summary": "Learn how lychees grow and how to pick and prepare them.",
         "price": "From ¥98",
-        "stock": "Limited weekends"
+        "stock": "Few weekend places left"
       },
       "resilienceWorkshop": {
         "scene": "Resilience valley",
-        "name": "Rainwater workshop",
-        "summary": "Water safety and ecological restoration course.",
+        "name": "Rain and flood workshop",
+        "summary": "A group class on water safety and habitat restoration.",
         "price": "From ¥128",
-        "stock": "Team booking"
+        "stock": "Group booking required"
       }
     },
     "list": {
-      "eyebrow": "Preorder products",
-      "title": "Choose a ticket or activity",
-      "body": "These are product placeholders before real inventory and ticket codes are connected.",
-      "select": "Select preorder",
+      "title": "Tickets and classes",
+      "select": "Select",
       "selected": "Selected"
     },
     "form": {
-      "eyebrow": "Preorder info",
-      "title": "Choose date and quantity",
+      "title": "Reservation details",
       "dateLabel": "Date",
       "quantityLabel": "Quantity",
       "quantityValue": "{count} tickets",
-      "confirm": "Confirm preorder",
-      "confirming": "Creating preorder"
+      "confirm": "Submit demo reservation",
+      "confirming": "Submitting…"
     },
     "summary": {
       "title": "Order summary",
@@ -386,14 +354,13 @@
       "quantity": "Quantity"
     },
     "order": {
-      "title": "Preorder created",
-      "body": "The ticket preorder is now pending payment. Payment is not connected yet.",
-      "status": "Order status: pending payment",
-      "paymentEntry": "Payment entry pending",
-      "idLabel": "Order ID"
+      "title": "Reservation submitted",
+      "idLabel": "Order ID",
+      "pending": "Demo payment pending",
+      "paid": "Demo payment complete"
     },
     "messages": {
-      "submitFailed": "Preorder submission failed. Please try again."
+      "submitFailed": "Reservation failed. Try again."
     },
     "dates": {
       "jun21": "June 21, 2026",
@@ -403,51 +370,42 @@
   },
   "me": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Member MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Member Center",
-      "title": "View orders and adoption records",
-      "body": "Sign in to view demo orders, adopted trees, care records and adoption benefit status."
+      "title": "My account"
     },
     "orders": {
       "booking": {
         "type": "Booking",
         "title": "Ridge courtyard · pending",
-        "status": "Payment pending",
+        "status": "Awaiting payment",
         "date": "Jun 20, 2026"
       },
       "tree": {
-        "type": "Tree",
+        "type": "Tree adoption",
         "title": "Yunli 018 · seasonal",
         "status": "Pending",
         "date": "Jun 12, 2026"
       },
       "ticket": {
         "type": "Ticket",
-        "title": "Rainwater workshop · placeholder",
+        "title": "Stormwater workshop · Preorder",
         "status": "Unused",
         "date": "TBD"
       }
     },
-    "reminder": {
-      "title": "Lychee harvest season reminder",
-      "body": "In-app banners stand in for push notifications for now. Adoption users can review care logs, activity bookings and offline redemption notes before harvest season."
-    },
     "lookup": {
-      "title": "My adoptions",
-      "initialMessage": "Enter the phone number left during adoption. The system searches with masked identity data.",
-      "found": "Adoption records found.",
-      "empty": "No adoption record matched. Check the phone number and search again.",
-      "failed": "Adoption records did not load. Check your connection and search again.",
-      "phonePlaceholder": "Enter phone number",
+      "title": "Find an adoption",
+      "empty": "No records found. Check the phone number.",
+      "failed": "Search failed. Try again.",
+      "phonePlaceholder": "Phone number used for adoption",
       "loading": "Searching",
-      "submit": "View adoption records",
+      "submit": "Search",
       "tree": "Tree",
       "plan": "Plan",
       "status": "Status",
-      "noShipment": "No pick-and-ship record yet. Submit a request to track it here.",
+      "noShipment": "No shipments yet",
       "shipmentTitle": "Pick-and-ship logistics",
       "signed": "Delivered",
       "harvestBooking": "Harvest booking: {date} / {status}",
@@ -456,446 +414,361 @@
         "picking": "Picking",
         "shipping": "Shipping",
         "delivered": "Delivered"
+      },
+      "booking": {
+        "pending": "Pending",
+        "completed": "Completed",
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled"
       }
     },
     "dashboard": {
-      "loading": "Loading orders and adoption records.",
-      "loginTitle": "Sign in to view orders and adoption records",
-      "loginBody": "You are not signed in. After phone sign-in, you can view demo orders, adopted trees and adoption benefits.",
-      "loginAction": "Return home to sign in",
-      "emptyTitle": "No orders or adoption records yet",
-      "emptyBody": "After you adopt a tree, its profile, care records and adoption benefits will appear here.",
-      "emptyAction": "View adoptable trees",
+      "loading": "Loading",
+      "loginTitle": "Sign in to see orders for this demo session",
+      "loginAction": "Demo sign-in",
+      "emptyTitle": "No orders or adoptions yet",
+      "emptyAction": "Choose a tree",
       "adoptionType": "Tree adoption",
-      "viewCare": "View care records"
+      "viewCare": "Care tasks",
+      "states": {
+        "pending_payment": "Awaiting demo payment",
+        "cancelled": "Cancelled",
+        "active": "Active",
+        "benefit_pending": "Benefits in progress",
+        "fulfilled": "Benefits fulfilled",
+        "renewal_pending": "Renewal under review",
+        "renewed": "Renewal approved",
+        "expired": "Expired",
+        "refund_requested": "Refund requested",
+        "refund_reviewing": "Refund under review",
+        "refunded": "Demo refund approved",
+        "refund_rejected": "Refund declined",
+        "paid": "Demo payment complete",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "pending_confirmation": "Awaiting confirmation"
+      },
+      "types": {
+        "courtyard_booking": "Courtyard booking",
+        "ticket_order": "Tickets",
+        "tree_adoption": "Tree adoption",
+        "product_order": "Produce order",
+        "activity_booking": "Activity booking"
+      }
+    },
+    "login": {
+      "title": "Demo sign-in",
+      "action": "Sign in",
+      "busy": "Signing in",
+      "failed": "Sign-in failed. Try again.",
+      "notice": "No phone number needed. Each sign-in creates a new demo account."
+    },
+    "sample": {
+      "water": "Monthly watering",
+      "waterNote": "Water in the morning and note soil moisture and leaf condition.",
+      "photo": "Weekly photo",
+      "photoNote": "Photograph the canopy, new shoots or fruit.",
+      "diary": "Care journal",
+      "diaryNote": "Note the weather and changes in the leaves or fruit.",
+      "watered": "Morning watering",
+      "shared": "Shared a growth update",
+      "redeemed": "Redeemed lychee postcards",
+      "postcard": "Zouma lychee postcards",
+      "postcardNote": "Pick up a set on your next visit.",
+      "tea": "Orchard tea voucher",
+      "teaNote": "Use toward one tea break at a village event.",
+      "term": "Minor Heat",
+      "event": "Summer fruit care week",
+      "eventNote": "Water, take a photo and write a journal entry for bonus points."
     }
   },
   "privacy": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Privacy MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "Consent placeholders",
-      "body": "Privacy policy, data collection and AI processing consent are reserved here."
+      "title": "Privacy settings"
     },
     "items": {
       "policy": {
         "title": "Privacy policy",
-        "body": "Shows policy version and confirmation status.",
-        "status": "Confirmed"
+        "body": "Records whether you agree to the privacy policy.",
+        "status": "Consent record"
       },
       "data": {
         "title": "Data collection",
-        "body": "Explains trip, booking and feedback data scope.",
+        "body": "Includes trip preferences, bookings and feedback.",
         "status": "Manageable"
       },
       "ai": {
         "title": "AI processing",
-        "body": "AI inputs must be sanitized first.",
+        "body": "External AI may suggest routes and classify feedback. Detected phone numbers and coordinates in feedback are masked.",
         "status": "Off by default"
       },
       "location": {
         "title": "Location data",
-        "body": "Routes and tree profiles use area-level location; precise coordinates are not sent to external AI services.",
+        "body": "Routes and tree profiles use approximate locations. Exact coordinates are not sent to external AI services.",
         "status": "Revocable"
       }
-    }
+    },
+    "loginRequired": "Sign in to manage consent.",
+    "grant": "Allow",
+    "revoke": "Withdraw",
+    "grantLabel": "Allow {item}",
+    "revokeLabel": "Withdraw consent for {item}",
+    "saving": "Saving…",
+    "grantedAt": "Allowed · {date}",
+    "revokedAt": "Withdrawn · {date}"
   },
   "common": {
     "back": "Back",
-    "loading": "Preparing today's Zouma Village content",
-    "errorTitle": "The page could not load",
-    "errorBody": "Check your connection and reload. If it still fails, return home and choose another page.",
-    "retry": "Retry",
-    "updatedAt": "Updated {date}"
+    "loading": "Loading…",
+    "errorTitle": "Couldn’t load the page",
+    "errorBody": "Check your connection.",
+    "retry": "Reload",
+    "updatedAt": "Updated {date}",
+    "offline": "Offline. Data may be out of date.",
+    "noScript": "Some features require JavaScript.",
+    "notFound": "Page not found",
+    "backHome": "Back to home"
   },
   "demoPayment": {
-    "prepareFailed": "The demo payment did not start. Check your connection and open it again.",
-    "confirmFailed": "The demo payment status did not update. Check your connection and confirm again.",
-    "paid": "Demo payment status updated",
-    "preparing": "Opening demo explanation",
-    "open": "View demo payment explanation",
+    "prepareFailed": "Couldn’t start demo payment. Try again.",
+    "confirmFailed": "Payment unconfirmed. Check the order.",
+    "paid": "Demo payment complete",
+    "preparing": "Preparing",
+    "open": "Demo payment",
     "dialogTitle": "Confirm demo payment",
     "close": "Close",
-    "warningTitle": "Demo mode: confirmation only updates local demo status; it never charges you or creates a real transaction",
-    "warningBody": "After you continue, the order will show “demo payment complete” so you can view the remaining flow.",
-    "amount": "Payment amount",
+    "warningTitle": "Only the demo order changes. You won’t be charged.",
+    "amount": "Demo amount",
     "orderId": "Order ID",
-    "success": "Demo payment complete. The order status was updated.",
-    "confirming": "Updating demo status",
-    "confirm": "Confirm and update demo status"
+    "confirming": "Confirming",
+    "confirm": "Confirm demo payment"
   },
   "home": {
     "nav": {
-      "homeAria": "Back to top",
-      "aria": "Home navigation",
+      "homeAria": "Zouma Village home",
+      "aria": "Main navigation",
       "mark": "Z",
       "brand": "Zouma Village",
       "demo": "3-min demo",
       "demoLogin": "Demo login",
-      "realms": "Realms",
+      "realms": "Village map",
       "weather": "Weather",
       "routes": "Routes",
       "booking": "Courtyards",
       "tickets": "Tickets",
-      "adoption": "Adoption",
-      "me": "Me",
+      "adoption": "Lychee trees",
+      "me": "My account",
       "privacy": "Privacy",
-      "login": "Login",
-      "start": "Start",
-      "products": "Products",
-      "calendar": "Calendar",
+      "villager": "Villagers",
+      "feedback": "Feedback",
+      "start": "Village guide",
+      "calendar": "Farm calendar",
       "more": "More",
-      "menu": "Open navigation menu",
-      "closeMenu": "Close navigation menu",
-      "activities": "Activities",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "activities": "Events",
       "interactions": "Tasks"
     },
     "hero": {
-      "badge": "Rural tree-adoption product demo",
-      "title": "Adopt a tree and see how it grows",
-      "subtitle": "From adoption to care, every task, review and benefit has a record.",
-      "primaryCta": "View adoptable trees",
-      "secondaryCta": "View the demo flow",
-      "imageAlt": "Aerial view of Zouma Village",
-      "startBrowsing": "Start exploring",
-      "videoAlt": "Aerial view of the Longxi River, mountain ridges and Zouma Village",
-      "tagline1": "Rural tree-adoption demo",
-      "tagline2": "Care progress you can follow",
-      "tagline3": "Adopt · Care · Review · Benefits",
-      "systemLogic": "Every care task and review is recorded",
-      "location": "Zouma Village, Fengcheng, Changshou, Chongqing",
-      "narrative": "Adopt -> care task -> upload record -> review -> collect benefits",
-      "metricAbout": "About",
+      "title": "Adopt a lychee tree",
+      "positioning": "Choose a season or a year. Demo orders won’t charge you.",
+      "videoAlt": "Aerial view of the Longxi River and Zouma orchards",
+      "location": "Zouma Village, Changshou, Chongqing",
+      "metricAbout": "≈",
       "metricUnits": {
-        "0": "km?",
+        "0": "km²",
         "1": "mu",
         "2": "mu"
       },
-      "scrollHint": "Scroll to the next screen",
-      "positioning": "Try the adoption, care-record, human-review and benefit flow. This demo has no real orders, payment or settlement.",
-      "spatialSystem": "Adoption process records",
-      "nodes": {
-        "0": "Visitor adoption entry",
-        "1": "Villager care tasks",
-        "2": "Human operations review",
-        "3": "Adoption benefit collection"
-      },
       "activityShowcase": {
         "name": "Lychee Harvest Day",
-        "kicker": "Village activity feature",
-        "summary": "A weekend village program connecting orchard picking, food education, ridge meals and adopted-tree visits.",
-        "date": "Jun 28, Sun 09:30",
-        "location": "Lychee co-living realm",
+        "date": "Sun, Jun 28 · 09:30",
+        "location": "Lychee Field",
         "highlights": {
           "0": "Family picking",
-          "1": "Lychee food class",
-          "2": "Ridge village meal",
-          "3": "Adopted-tree visit"
+          "1": "Food class",
+          "2": "Village feast",
+          "3": "Return gift"
         }
       }
     },
     "history": {
-      "eyebrow": "Layers of history",
-      "title": "Four chapters along one mountain ridge",
-      "description": "A source-reviewed village narrative, from regional gazetteers and a physical road marker to today's Four Realms plan.",
+      "title": "Zouma Ridge and its village",
       "sections": {
         "tang": {
-          "title": "Tang-era Lewen County: a regional horizon",
-          "body": "The Changshou District Gazetteer records the establishment of Lewen County in the Tang era, providing a time marker for the wider region. It is presented here as regional context, without equating an ancient county boundary or seat with present-day Zouma Village.",
-          "source": "Basis: administrative-history entries in the Changshou District Gazetteer; reviewed as regional history."
+          "title": "Lewen County in the Tang dynasty",
+          "body": "Lewen County was established in the Changshou area during the Tang dynasty.",
+          "source": "Changshou District Gazetteer, administrative history"
         },
         "lychee": {
-          "title": "The lychee road: clues from Feiziyuan",
-          "body": "The Fuzhou Gazetteer preserves a Tianbao-era reference to Feiziyuan, offering evidence of the historical relationship between lychee cultivation and mountain travel in the Changshou area. The Zouma ridge story connects orchard, road and seasonal journeys without inventing an exact route.",
-          "source": "Basis: the Tianbao-era Feiziyuan entry in the Fuzhou Gazetteer; documentary clues are not presented as a proven route."
+          "title": "The lychees of Feiziyuan",
+          "body": "The Fuzhou Gazetteer mentions Feiziyuan during the Tianbao era. The exact route used to transport lychees remains unknown.",
+          "source": "Fuzhou Gazetteer, entry on Feiziyuan"
         },
         "milestone": {
-          "title": "1897: a stone guidepost",
-          "body": "A guidepost dated to the twenty-third year of the Guangxu reign and unearthed on Zouma ridge is tangible evidence of historic movement. It brings the broad chronology of gazetteers down to the everyday scale of villagers and travelers finding their way.",
-          "source": "Basis: the Guangxu 23 guidepost unearthed on Zouma ridge; future interpretation follows verified artifact records."
+          "title": "A stone guidepost from 1897",
+          "body": "A stone guidepost found on Zouma Ridge bears directions for travelers crossing the ridge.",
+          "source": "Guidepost from Zouma Ridge, Guangxu year 23"
         },
         "modern": {
-          "title": "Zouma today: Four Realms growing together",
-          "body": "Zouma Village in Fengcheng Subdistrict, Changshou District now organizes its rural experience through the Ancient Road, Lychee Field, Resilience Valley and Ridge Dwelling realms. This village is not Zouma Ancient Town in Jiulongpo District; they are separate places.",
-          "source": "Basis: the contemporary Four Realms plan; location verified as Zouma Village, Fengcheng Subdistrict, Changshou District, Chongqing."
+          "title": "Zouma Village today",
+          "body": "Zouma Village is in Fengcheng, Changshou District, Chongqing. Its village plan groups the old road, lychee orchards, valley and hillside courtyards into four areas known as the Four Realms.",
+          "source": "Zouma Village Four Realms plan"
         }
       },
       "audio": {
-        "tang": "Listen to the Lewen County chapter",
-        "lychee": "Listen to the lychee road chapter",
-        "milestone": "Listen to the guidepost chapter",
-        "modern": "Listen to the Four Realms chapter",
-        "pending": "Audio in production"
+        "tang": "Listen to the history of Lewen County",
+        "lychee": "Listen to the story of Feiziyuan",
+        "milestone": "Listen to the guidepost story",
+        "modern": "Listen to the Four Realms guide"
       }
-    },
-    "quickActions": {
-      "tickets": "Ticket preorder",
-      "me": "Member center",
-      "villager": "Villager",
-      "privacy": "Privacy center"
     },
     "stats": {
       "area": {
         "value": "About 1.8 km²",
-        "label": "Concept area"
+        "label": "Study area"
       },
       "forest": {
-        "value": "3107 mu",
-        "label": "Forest base"
+        "value": "3,107 mu",
+        "label": "Woodlands"
       },
       "fields": {
-        "value": "2383 mu",
-        "label": "Fields and orchards"
+        "value": "2,383 mu",
+        "label": "Farmland"
       }
     },
     "weather": {
-      "eyebrow": "Weather and trip note",
-      "temperature": "19.7℃",
-      "summary": "Weather integration is reserved for a later step.",
-      "realtime": "Zouma Village, Changshou",
-      "pending": "Pending config",
-      "configureHint": "Configure QWEATHER_API_KEY to switch to live weather automatically",
-      "configureLink": "View route advice"
+      "eyebrow": "Local weather",
+      "pending": "Weather unavailable"
     },
     "playCards": {
       "route": {
-        "title": "Half-day route",
-        "body": "A lightweight first-visit route placeholder.",
-        "link": "Generate route"
+        "title": "Half-day walk",
+        "link": "Plan a route"
       },
       "courtyard": {
-        "title": "Courtyard preview",
-        "body": "Inventory will be connected in a later step.",
-        "link": "View courtyards"
+        "title": "Courtyards",
+        "link": "Check dates"
       },
       "tree": {
-        "title": "Tree adoption",
-        "body": "Review the tree profile and adoption benefits before deciding.",
-        "link": "View adoptable trees"
+        "title": "Lychee trees",
+        "link": "Choose a tree"
       }
     },
-    "guardrails": {
-      "title": "This is a product demo",
-      "body": "Pages use demo and simulated data to test flows and permissions. They do not show a live operation."
+    "systemModules": {
+      "title": "Village services",
+      "imageAlt": "Villagers consulting a map by the old lychee road"
+    },
+    "operationFlow": {
+      "title": "Who looks after the tree?",
+      "steps": {
+        "0": {
+          "label": "Tree sponsor",
+          "body": "Choose a tree and a term, follow its care and claim your share of the harvest."
+        },
+        "1": {
+          "label": "Grower",
+          "body": "Water or prune the tree as assigned and upload photos with a care note."
+        },
+        "2": {
+          "label": "Village staff",
+          "body": "Review care reports and return incomplete ones with a list of missing items."
+        }
+      },
+      "imageAlt": "Villagers and designers discussing repairs by an old courtyard"
     },
     "realms": {
-      "eyebrow": "Four Realms",
-      "title": "Four operational rural experiences",
-      "description": "Each realm connects content, route, booking or adoption.",
       "ancientRoad": {
         "title": "Ancient Road",
-        "summary": "A walking story line for road heritage and local memory.",
-        "cta": "Details next",
-        "titleImageAlt": "Mountain road scene"
+        "summary": "The old road, guidepost and way station on Zouma Ridge.",
+        "cta": "Explore the road"
       },
       "lycheeField": {
         "title": "Lychee Field",
-        "summary": "From one tree to one table.",
-        "cta": "Adoption preview",
-        "titleImageAlt": "Field and orchard view"
+        "summary": "Lychee picking, tree adoption and food classes.",
+        "cta": "Explore the orchard"
       },
       "resilienceValley": {
         "title": "Resilience Valley",
-        "summary": "Water ecology and study experience.",
-        "cta": "Weather note",
-        "titleImageAlt": "Waterfront valley scene"
+        "summary": "Follow the Longxi River through the valley wetlands.",
+        "cta": "Explore the valley"
       },
       "ridgeDwelling": {
         "title": "Ridge Dwelling",
-        "summary": "Courtyards for stays, workshops and shared life.",
-        "cta": "Courtyard preview",
-        "titleImageAlt": "Courtyard scene"
+        "summary": "Hillside courtyards, guesthouses and workshops.",
+        "cta": "Explore the courtyards"
       }
     },
     "mapGateway": {
-      "eyebrow": "Four Realms",
-      "title": "Choose a direction to explore",
-      "description": "Enter four rural experiences through the map. Select a realm polygon or its accessible link to continue to scenes, routes, bookings and adoption.",
-      "mapAria": "Interactive map of Zouma Village's Four Realms",
-      "legendAria": "Four Realms scene links",
-      "locationLabel": "Zouma Village, Changshou District, Chongqing",
-      "anchorHint": "Guidepost, ancient tree and herbal courtyard",
+      "title": "Village map",
+      "mapAria": "Map of the Four Realms",
+      "legendAria": "Explore the Four Realms",
+      "locationLabel": "Zouma Village, Changshou, Chongqing",
       "provider": {
-        "loading": "Loading map",
-        "amap": "AMap satellite",
-        "leaflet": "Leaflet map"
-      },
-      "anchors": {
-        "milestone": "Guangxu guidepost",
-        "ancientTree": "Ancient lychee tree",
-        "courtyard": "Herbal courtyard"
+        "loading": "Loading map…",
+        "amap": "Amap satellite",
+        "leaflet": "Satellite"
       }
     },
-    "booking": {
-      "eyebrow": "Courtyard Preview",
-      "title": "Courtyard booking starts with a clear stay entry",
-      "body": "Calendar and inventory will be added later.",
-      "status": "Booking flow opens in a later step",
-      "imageAlt": "Traditional stone courtyard"
-    },
     "adoption": {
-      "eyebrow": "Tree Adoption Preview",
-      "title": "Adopt a tree and follow its care records",
-      "body": "Review the tree profile and benefits first. After adoption, each care task, photo note and review remains visible.",
-      "imageAlt": "Adoptable lychee trees in Zouma Village orchard",
-      "imageBadge": "Tree updates continue after adoption",
-      "cta": "View adoptable trees",
-      "ctaHint": "Open the tree list to review profiles, adoption benefits and care records.",
+      "title": "Adoption options",
+      "imageAlt": "Lychee trees in Zouma Village",
+      "cta": "Choose a tree",
       "steps": {
         "1": {
-          "title": "Tree file",
-          "body": "Species, age, health and blurred location."
+          "title": "Variety and age",
+          "body": "Each tree has a record of its variety, age and health."
         },
         "2": {
-          "title": "Growth logs",
-          "body": "Care events and seasonal photos."
+          "title": "Term",
+          "body": "Choose a season or a year. The price depends on the tree and term."
         },
         "3": {
-          "title": "Rights",
-          "body": "Events, harvest and certificate."
+          "title": "Harvest and delivery",
+          "body": "Your plan lists the harvest share, picking visits and delivery options."
         }
       }
     },
     "deck": {
-      "page1": "Project overview",
-      "page2": "Adoption records",
-      "page3": "History and Realms",
-      "page4": "Adoption Entry"
-    },
-    "systemModules": {
-      "kicker": "After adoption",
-      "title": "Keep following what happens after adoption",
-      "body": "Adopters follow tree updates, villagers take care tasks, and operators review care records and benefit progress.",
-      "items": {
-        "0": {
-          "tag": "Relationship entry",
-          "title": "Lychee tree adoption",
-          "body": "View the tree profile, adoption plan, care records and adoption benefits.",
-          "status": "Viewable"
-        },
-        "1": {
-          "tag": "Visitor service",
-          "title": "Route recommendation",
-          "body": "Weather, audience, duration and node capacity combine into explainable mountain-village routes.",
-          "status": "Demo"
-        },
-        "2": {
-          "tag": "Spatial business",
-          "title": "Courtyard booking",
-          "body": "Ridge courtyards, food classrooms and ancient-road stations become bookable operation units.",
-          "status": "Flow demo"
-        },
-        "3": {
-          "tag": "Care tasks",
-          "title": "This week's tree care",
-          "body": "Villagers can see requirements, deadlines and the care photos they need to upload.",
-          "status": "Available in demo"
-        },
-        "4": {
-          "tag": "Human review",
-          "title": "Review care records",
-          "body": "Operators inspect photos and notes, then explain what is missing before returning a record.",
-          "status": "Human confirmation"
-        },
-        "5": {
-          "tag": "Architectural result",
-          "title": "Spatial renewal",
-          "body": "Dwell time, risk and industry demand guide priorities for stations, courtyards, workshops and waterfront repair.",
-          "status": "Plan preview"
-        }
-      }
-    },
-    "cloudPreview": {
-      "kicker": "Back-office records",
-      "title": "Task, review and benefit progress",
-      "cards": {
-        "0": {
-          "label": "Adopter",
-          "value": "Follow tree updates",
-          "body": "One adoption record links the tree profile, care updates and benefit progress."
-        },
-        "1": {
-          "label": "Field collaboration",
-          "value": "Task dispatch",
-          "body": "Villagers can see task requirements, deadlines and submitted records."
-        },
-        "2": {
-          "label": "Operations review",
-          "value": "Confirm completion",
-          "body": "Operators inspect care photos and notes. A person confirms the final result."
-        }
-      }
-    },
-    "operationFlow": {
-      "kicker": "Adoption flow",
-      "title": "What happens after you adopt a tree",
-      "body": "One adoption ID links the order, care tasks and care records so every role sees the same case.",
-      "steps": {
-        "0": {
-          "label": "Visitor side",
-          "title": "Adopt one tree",
-          "body": "Review the tree profile and benefits, then create a demo adoption order."
-        },
-        "1": {
-          "label": "Villager side",
-          "title": "Create care tasks",
-          "body": "Watering, pruning, photos, guiding, picking and logistics become executable tasks."
-        },
-        "2": {
-          "label": "Operator side",
-          "title": "Review the care record",
-          "body": "Check photos and notes. If something is missing, explain what the villager should add."
-        },
-        "3": {
-          "label": "Operations staff",
-          "title": "Confirm benefit progress",
-          "body": "After review, confirm benefits and settlement status. High-risk actions still require a person."
-        },
-        "4": {
-          "label": "Built space",
-          "title": "Guide renewal nodes",
-          "body": "High-frequency stays, industry needs and risk points guide courtyard, station, workshop and waterfront updates."
-        }
-      },
-      "result": "AI and rules do not decide refunds, fault or settlement. Operations staff must confirm them."
+      "page1": "Zouma Village",
+      "page2": "Village services",
+      "page3": "History and map",
+      "page4": "Adoption options",
+      "position": "Page {current} of {total}",
+      "page": "Page {number}",
+      "previous": "Previous page",
+      "next": "Next page"
     }
   },
   "booking": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Courtyard booking phase"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Courtyard Booking",
-      "title": "Make availability, stay rules and pending payment clear",
-      "body": "This phase uses local structured inventory and does not connect real payment. Visitors can choose courtyard, date, guests and payment mode, then create a pending-payment confirmation."
+      "title": "Courtyard bookings"
     },
     "guardrail": {
-      "title": "Payment entry pending",
-      "body": "The page only shows booking confirmation and pending payment. Real payment must later use a unified payment order, idempotency key and sandbox mode."
+      "body": "Demo only. No charge or room hold. Use a fictional phone number."
     },
     "list": {
-      "eyebrow": "Courtyard list",
-      "title": "Choose a courtyard for this booking",
-      "body": "Courtyards are organized as ridge stay, lychee food class and ancient road station resources before moving to /api/v1/courtyards.",
       "capacity": "Capacity",
-      "price": "Price note",
-      "minNights": "Min nights",
+      "price": "Price",
+      "minNights": "Min. nights",
       "select": "Select",
       "selected": "Selected"
     },
     "form": {
-      "eyebrow": "Booking info",
-      "title": "Confirm date, guests and payment mode",
-      "dateLabel": "Stay or use date",
+      "title": "Booking details",
+      "dateLabel": "Visit date",
       "guestsLabel": "Guests",
       "guestsValue": "{count} guests",
       "paymentModeLabel": "Payment mode",
-      "confirm": "Confirm booking",
-      "confirming": "Creating booking"
+      "confirm": "Submit demo booking",
+      "confirming": "Submitting…"
     },
     "dates": {
       "jun20": "June 20, 2026",
@@ -905,8 +778,8 @@
     },
     "inventory": {
       "available": "Available",
-      "limited": "Limited",
-      "booked": "Booked",
+      "limited": "Limited availability",
+      "booked": "Fully booked",
       "maintenance": "Maintenance"
     },
     "paymentModes": {
@@ -923,44 +796,42 @@
     "notice": {
       "title": "Booking notice",
       "activitiesTitle": "Recent activities",
-      "activitiesEmpty": "No recent activities for this courtyard."
+      "activitiesEmpty": "No upcoming events"
     },
     "messages": {
-      "capacityExceeded": "The guest count exceeds this courtyard capacity. Reduce guests or choose a larger courtyard.",
-      "submitFailed": "Booking submission failed. Please try again later."
+      "capacityExceeded": "Too many guests. Reduce the guest count.",
+      "submitFailed": "Booking failed. Try again."
     },
     "order": {
-      "title": "Booking created",
-      "body": "The order is now pending payment. The payment entry is not connected yet, so no real charge occurs.",
-      "status": "Order status: pending payment",
-      "paymentStatus": "Payment status: payment pending integration",
-      "paymentEntry": "Payment entry pending",
+      "title": "Booking submitted",
       "idLabel": "Order ID",
-      "createdAtLabel": "Created at"
+      "createdAtLabel": "Created at",
+      "pending": "Demo payment pending",
+      "paid": "Demo payment complete"
     },
     "courtyards": {
       "ridgeShared": {
         "name": "Ridge Shared Courtyard",
-        "summary": "A stay and co-creation courtyard for small teams, connected to village meals, morning farm activity and ridge walks.",
+        "summary": "Stay overnight or book a half-day event. Village meals and morning farm activities are nearby.",
         "location": "Ridge Dwelling Realm · Near Chengjiawan and Tujiawan",
         "price": "From ¥680",
-        "notice": "Confirm arrival one day ahead. Overnight stays require valid ID, with parking followed by shuttle or short walk.",
-        "imageAlt": "Ridge shared courtyard space"
+        "notice": "Confirm arrival a day ahead if possible. Bring valid ID for overnight stays. Walk or take the shuttle from the car park.",
+        "imageAlt": "Ridge Shared Courtyard"
       },
       "lycheeFood": {
         "name": "Lychee Shared Courtyard",
-        "summary": "For family food education groups, picking, class prep, village meals and short stays.",
+        "summary": "Family fruit picking, food classes and meal preparation.",
         "location": "Lychee Field Realm · Near lychee and longan orchards",
         "price": "From ¥298",
-        "notice": "Food class materials should be confirmed ahead. Rain keeps indoor class and cancels muddy picking.",
+        "notice": "Confirm materials before class. In rain, indoor classes continue and picking on muddy ground is cancelled.",
         "imageAlt": "Lychee shared courtyard and stone house"
       },
       "ancientStation": {
         "name": "Ancient Road Station Courtyard",
-        "summary": "Supports light ancient road walks, audio guides and tea breaks. It is currently under preparation.",
-        "location": "Ancient Road Realm · Near Zouma Ridge road node",
+        "summary": "A tea stop on the old road with audio guides.",
+        "location": "Ancient Road Realm · Beside the Zouma Ridge trail",
         "price": "TBD",
-        "notice": "This courtyard is under maintenance and cannot be confirmed yet. Please choose another courtyard.",
+        "notice": "Closed for maintenance.",
         "imageAlt": "Ancient road station courtyard"
       }
     },
@@ -972,53 +843,46 @@
       "foodClassroom": "Food classroom",
       "harvestTable": "Harvest table",
       "familyFriendly": "Family friendly",
-      "rainShelter": "Rain fallback",
+      "rainShelter": "Indoor space in rain",
       "audioGuide": "Audio guide",
       "teaBreak": "Tea break",
-      "lightWalk": "Light walk",
+      "lightWalk": "Easy walk",
       "historyWall": "Story wall"
     }
   },
   "feedback": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Feedback and admin phase"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Feedback",
-      "title": "Turn field feedback into trackable operation tickets",
-      "body": "This phase opens the visitor feedback entry with category, severity, rating and written notes. A ticket id is created after submission and appears in the admin feedback list."
+      "title": "Feedback"
     },
     "guardrail": {
-      "title": "Feedback is sanitized first",
-      "body": "Phone numbers and precise coordinates are masked before entering the ticket flow. Future AI summaries must also pass sanitization and the backend model adapter."
+      "body": "An external AI service may classify feedback. Detected phone numbers and coordinates are masked. Leave out personal details."
     },
     "form": {
-      "eyebrow": "Submit feedback",
-      "title": "Tell us what needs follow-up",
-      "body": "Describe the location, time and issue as clearly as possible. The system creates a pending ticket and does not publish your feedback.",
       "categoryLabel": "Category",
       "severityLabel": "Severity",
       "ratingLabel": "Rating",
-      "ratingAria": "{count} star rating",
-      "contentLabel": "Feedback",
-      "contentPlaceholder": "Example: The sign from the visitor center to Taojiawan parking point is not clear enough.",
+      "ratingAria": "{count} out of 5",
+      "contentLabel": "Feedback (at least 8 characters)",
+      "contentPlaceholder": "For example, the sign from the visitor center to Taojiawan parking is hard to read.",
       "remaining": "{count} characters left",
       "submit": "Submit feedback",
       "submitting": "Submitting"
     },
     "categories": {
-      "content": "Content",
-      "service": "Service",
-      "facility": "Facility",
-      "payment": "Payment",
+      "content": "Guides and tours",
+      "service": "Visitor services",
+      "facility": "Facilities and signs",
+      "payment": "Orders and payments",
       "other": "Other"
     },
     "severities": {
-      "low": "Record",
-      "medium": "Follow-up",
-      "high": "Experience impact",
-      "urgent": "On-site urgent"
+      "low": "General comment",
+      "medium": "Needs follow-up",
+      "high": "Disrupts the visit",
+      "urgent": "Urgent"
     },
     "statuses": {
       "submitted": "Submitted",
@@ -1028,79 +892,66 @@
       "closed": "Closed"
     },
     "messages": {
-      "contentRequired": "Please enter at least 8 characters.",
-      "submitFailed": "Feedback could not be submitted. Please try again later."
+      "contentRequired": "Enter at least 8 characters.",
+      "submitFailed": "Could not send. Try again."
     },
     "result": {
-      "title": "Submission result",
-      "body": "After success, the ticket id and current status are shown here. Admin can update handling records.",
-      "empty": "Submit the form to create a trackable ticket.",
       "success": "Feedback submitted",
-      "ticketId": "Ticket id",
+      "ticketId": "Reference number",
       "status": "Current status"
     }
   },
   "routes": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Route generation phase"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Route Generator",
-      "title": "Generate explainable routes by duration, audience and weather",
-      "body": "The first version uses rule-based templates and does not call AI or map APIs.",
-      "summaryTime": "Estimated 3-minute browse",
-      "summaryLocation": "Changshou, Chongqing · Zouma Village"
+      "title": "Route planner"
     },
     "form": {
-      "eyebrow": "Inputs",
-      "title": "Tell the system how to walk",
-      "body": "Use the provided planning scope and satellite map to produce an MVP route card.",
+      "title": "Trip details",
       "durationLabel": "Duration",
       "durationOptions": {
         "halfDay": "Half day",
         "oneDay": "One day",
         "twoDays": "Two days"
       },
-      "audienceLabel": "Audience",
+      "audienceLabel": "Group",
       "audienceOptions": {
-        "senior": "Senior friendly",
-        "family": "Family",
-        "regular": "Regular visitor"
+        "senior": "With older adults",
+        "family": "With children",
+        "regular": "General"
       },
-      "weatherLabel": "Weather",
+      "weatherLabel": "Expected weather",
       "weatherOptions": {
         "sunny": "Sunny",
         "rainy": "Rainy",
         "hot": "Hot"
       },
-      "ruleTitle": "Generated through backend adapter",
-      "ruleBody": "The frontend sends duration, audience and weather tags to /api/v1/routes/generate. The backend calls DeepSeek through ModelProviderAdapter and returns the recommended route.",
-      "generate": "Generate route",
-      "generating": "Generating"
+      "ruleBody": "An external AI service may match your choices to a route. Check the weather and trail conditions before you go.",
+      "generate": "Find a route",
+      "generating": "Finding a route…"
     },
     "map": {
-      "eyebrow": "Map base",
-      "title": "Scope and satellite comparison",
-      "scope": "Scope",
+      "title": "Zouma map",
+      "scope": "Area map",
       "satellite": "Satellite",
       "scopeAlt": "Zouma planning scope map",
       "satelliteAlt": "Zouma satellite map"
     },
     "result": {
-      "eyebrow": "Recommended result",
+      "eyebrow": "Itinerary",
       "totalTime": "Total time",
-      "mobility": "Mobility",
-      "weather": "Weather strategy",
-      "waypoints": "Waypoints",
-      "reservationNodes": "Reserve ahead",
-      "fallback": "Rain fallback",
-      "notice": "Trip notice",
-      "bookingCta": "View reservable nodes",
-      "provider": "Source: {provider}",
-      "providerFallback": "AI call is temporarily unavailable. Showing the local route recommendation.",
-      "providerOnline": "AI route suggestion draft · {provider}",
-      "providerPreview": "AI can draft a route suggestion. Check the weather and on-site conditions before travel."
+      "mobility": "Walking effort",
+      "weather": "Best weather",
+      "waypoints": "Stops",
+      "reservationNodes": "Bookings and preparations",
+      "fallback": "If it rains",
+      "notice": "Before you go",
+      "bookingCta": "Book a courtyard",
+      "providerFallback": "Recommendations unavailable. Showing a preset route.",
+      "providerOnline": "Suggested route",
+      "providerPreview": "Sample route"
     },
     "waypoints": {
       "visitorCenter": "Visitor Center",
@@ -1109,11 +960,11 @@
       "lycheeGarden": "Lychee and longan orchard",
       "waterfrontRest": "Longxi waterfront rest",
       "foodClassroom": "Lychee food classroom",
-      "treeAdoption": "Digital tree adoption node",
+      "treeAdoption": "Tree adoption site",
       "resilienceWorkshop": "Longxi resilience workshop",
       "ridgeCourtyard": "Ridge courtyard",
-      "indoorStory": "Indoor ancient road story",
-      "shadedAncientRoad": "Shaded short ancient road",
+      "indoorStory": "Indoor trail exhibit",
+      "shadedAncientRoad": "Short shaded trail",
       "villageMeal": "Village meal and product display",
       "morningFarm": "Morning farm activity",
       "xikouStation": "Xikou relay station",
@@ -1134,22 +985,22 @@
       "viewingPlatform": "Viewing platform",
       "researchWorkshop": "Study workshop",
       "studyHomestay": "Study homestay",
-      "studyNode": "Study node",
+      "studyNode": "Study stop",
       "homestayCluster": "Homestay cluster"
     },
     "reservationNodes": {
       "audioGuide": "Audio guide device",
       "shuttle": "Shuttle or short transfer",
       "foodClass": "Family food class",
-      "treeAdoption": "Tree adoption quota",
+      "treeAdoption": "Lychee tree adoption",
       "villageMeal": "Village meal seats",
       "courtyardTea": "Courtyard tea break",
       "indoorWorkshop": "Indoor study workshop",
-      "rainGear": "Rain gear and anti-slip notice",
+      "rainGear": "Rain gear and non-slip footwear",
       "coolRest": "Cooling rest point",
       "courtyardStay": "Ridge courtyard stay",
       "xikouParking": "Xikou arrival and parking",
-      "teaRoom": "Lingwang tea room reception",
+      "teaRoom": "Seats at Lingwang Tea Room",
       "lycheeWorkshop": "Lychee processing and adoption briefing",
       "serviceCenterMeal": "Integrated service center dining seats",
       "serviceCenterStay": "Integrated service center stay and parking",
@@ -1157,278 +1008,268 @@
     },
     "plans": {
       "gentleAncientRoad": {
-        "title": "Senior-friendly ancient road light route",
-        "summary": "A gentle route through visitor center, Taojiawan, ancient road story and waterfront rest.",
+        "title": "Easy trail walk",
+        "summary": "Start at Xikou Station, stop for tea at Lingwang and visit Zouma Culture Center.",
         "totalTime": "2.5 hours",
         "mobility": "Low",
-        "weather": "Sunny first",
-        "rainFallback": "Shorten the ancient road section and move to indoor story and courtyard tea.",
-        "notice": "Avoid noon and prefer nearby parking."
+        "weather": "Sunny",
+        "rainFallback": "Shorten the walk and switch to an indoor talk and courtyard tea.",
+        "notice": "Avoid midday and check parking before your visit."
       },
       "familyLycheeClass": {
-        "title": "Family lychee food route",
-        "summary": "Orchard, food classroom and adoption entry with reduced climbing.",
+        "title": "Lychee outing for families",
+        "summary": "Visit the Ancient Lychee Pavilion and try farm activities with the children.",
         "totalTime": "3 hours",
         "mobility": "Low-mid",
-        "weather": "Sunny friendly",
-        "rainFallback": "Keep food class and tree profile, cancel muddy picking.",
-        "notice": "Reserve food class and keep children away from waterfront edges."
+        "weather": "Sunny",
+        "rainFallback": "Food classes and tree talks continue. Picking on muddy ground is cancelled.",
+        "notice": "Book the class and adoption talk ahead. Keep children away from the water."
       },
       "regularFourRealms": {
-        "title": "One-day four-realms route",
-        "summary": "A full first-visit route connecting ancient road, orchard, water and ridge courtyard.",
+        "title": "A day in Zouma",
+        "summary": "From Xikou Station, visit the culture, study and ecology centers.",
         "totalTime": "6 hours",
         "mobility": "Medium",
-        "weather": "Best sunny",
-        "rainFallback": "Switch to short road, food class, workshop and courtyard stay.",
-        "notice": "Reserve lunch and rest time."
+        "weather": "Sunny",
+        "rainFallback": "Take the shorter trail, join a food class and workshop, then rest in a courtyard.",
+        "notice": "Allow time for lunch and a courtyard break."
       },
       "rainStudyRoute": {
-        "title": "Rainy resilience study route",
-        "summary": "A lower-risk indoor and workshop route for rainy days.",
+        "title": "Rainy-day workshops",
+        "summary": "Visit Zouma Culture Center and the workshop to limit walking on slippery paths.",
         "totalTime": "2.5 hours",
         "mobility": "Low",
-        "weather": "Rain fallback",
-        "rainFallback": "If warning is active, keep only visitor center and indoor workshop.",
-        "notice": "Avoid waterfront and unpaved slopes."
+        "weather": "Rain",
+        "rainFallback": "In heavy rain or during an alert, limit visits to the visitor center and indoor workshop.",
+        "notice": "Stay away from the water and unpaved slopes in rain. Take the shuttle from the car park."
       },
       "hotLowRiskRoute": {
-        "title": "Hot-weather low-risk route",
-        "summary": "Shade, courtyard and waterfront rest with reduced exposed walking.",
+        "title": "Short walk for hot days",
+        "summary": "Break up the walk with stops at Lingwang Tea Room and the service center.",
         "totalTime": "2 hours",
         "mobility": "Low",
-        "weather": "Heat shade",
-        "rainFallback": "Move to courtyard tea and indoor narration after showers.",
-        "notice": "Travel in morning or evening and prioritize hydration."
+        "weather": "Hot",
+        "rainFallback": "In showers, switch to courtyard tea and an indoor talk.",
+        "notice": "Go in the morning or evening. Rest often and drink water."
       },
       "twoDayCourtyard": {
-        "title": "Two-day ridge courtyard route",
-        "summary": "Four realms and village meal on day one, morning farm and workshop on day two.",
+        "title": "Two days on the ridge",
+        "summary": "Tour the village, share a meal and stay on the ridge. Try farm work and a workshop the next day.",
         "totalTime": "2 days",
         "mobility": "Medium",
-        "weather": "Best sunny",
-        "rainFallback": "Keep courtyard, meal, workshop and indoor classes.",
-        "notice": "Reserve stay, meal and study quota."
+        "weather": "Sunny",
+        "rainFallback": "Keep the courtyard stay, meal, workshop and indoor class. Skip the long hike.",
+        "notice": "Reserve lodging, the village meal and the next day’s class in advance."
       },
       "narrativeSixStops": {
-        "title": "Six-stop Narrative Route",
-        "summary": "A six-stop route connecting the ancient road, lychee fields, waterside rest, ridge courtyards, and resilience workshop.",
+        "title": "Six stops in Zouma",
+        "summary": "Walk from Xikou Station to the ecology center via the tea room, culture center and workshops.",
         "totalTime": "5.5 hours",
         "mobility": "Moderate",
-        "weather": "Best in clear weather",
-        "rainFallback": "On rainy days, shorten the waterside stop and move more time into indoor workshops and courtyard tea.",
-        "notice": "Reserve lunch and workshop capacity ahead of time."
+        "weather": "Sunny",
+        "rainFallback": "Spend less time by the water and switch to an indoor workshop and courtyard tea.",
+        "notice": "Book lunch, the workshop and courtyard in advance."
       }
     }
   },
   "scenes": {
     "detail": {
-      "backHome": "Back home",
-      "ruleTitle": "Content boundary",
-      "ruleBody": "This page uses prepared project material only. Later AI narration must include source, update time and confidence.",
-      "nextTitle": "Next experience",
-      "nextBody": "The realm pages first provide structured content and action entries. Routes, booking, adoption and feedback will be connected later."
+      "ruleTitle": "Village concept plan"
     },
     "ancientRoad": {
       "eyebrow": "Ancient road, relay station and longevity culture",
-      "title": "Ancient Road Realm",
-      "summary": "A walkable and narratable heritage route based on Zouma Ridge road memory.",
+      "title": "Ancient Road",
+      "summary": "A Qing-era stone signpost was found on Zouma Ridge, near traces of an old path and spring.",
       "imageAlt": "Ancient mountain road scene",
       "tags": {
         "heritage": "Heritage",
-        "walk": "Walking route",
+        "walk": "Walking",
         "audio": "Audio guide"
       },
       "metrics": {
         "length": {
-          "value": "About 670m",
-          "label": "Existing road clue"
+          "value": "About 670 m",
+          "label": "Length of known trail remains"
         },
         "nodes": {
           "value": "3 types",
-          "label": "Road, spring and station"
+          "label": "Trail, spring and relay station"
         },
         "audience": {
-          "value": "Light effort",
-          "label": "First-visit friendly"
+          "value": "Easy walk",
+          "label": "Suitable for first visits"
         }
       },
       "blocks": {
         "story": {
-          "title": "Make history walkable",
-          "body": "Organize road, station, signpost, spring and local memory into a clear visitor sequence."
+          "title": "The stone signpost",
+          "body": "The stone signpost found on Zouma Ridge dates to the 23rd year of the Guangxu reign."
         },
         "experience": {
-          "title": "Beyond static panels",
-          "body": "Future steps connect audio guides, AI summaries, study cards and booking nodes."
+          "title": "Audio tour",
+          "body": "The planned audio tour covers the relay station and spring, with question cards for study groups."
         },
         "operation": {
-          "title": "Low-intervention first",
-          "body": "Protect boundaries, repair lightly and keep village life present."
+          "title": "Trail repairs",
+          "body": "Plans call for repairing damaged sections, marking historic sites and keeping paths open for residents."
         }
       },
       "ctas": {
-        "route": "Generate road route",
-        "booking": "View nearby courtyards"
+        "route": "Plan a route",
+        "booking": "Book a courtyard"
       }
     },
     "lycheeField": {
       "eyebrow": "Lychee, food education and adoption",
-      "title": "Lychee Field Realm",
-      "summary": "Turn lychee from a single crop into adoption, picking, processing, food education and repeat visits.",
+      "title": "Lychee Field",
+      "summary": "The orchard focuses on tree adoption, family fruit picking and food workshops.",
       "imageAlt": "Lychee field and rural landscape",
       "tags": {
-        "adoption": "Tree file",
+        "adoption": "Tree records",
         "food": "Food workshop",
         "festival": "Seasonal event"
       },
       "metrics": {
         "tree": {
-          "value": "One tree",
-          "label": "Relationship start"
+          "value": "Individual trees",
+          "label": "A record for each tree"
         },
         "season": {
-          "value": "Four seasons",
-          "label": "Farm rhythm"
+          "value": "All year",
+          "label": "Farm work and festivals"
         },
         "family": {
           "value": "Family",
-          "label": "Picking and food education"
+          "label": "Picking and food classes"
         }
       },
       "blocks": {
         "tree": {
-          "title": "A long-term tree relationship",
-          "body": "Future adoption pages show tree profile, health, blurred location, care logs and certificate rights."
+          "title": "Tree records",
+          "body": "Records show the species, age, health and care history. Only the approximate location is shown."
         },
         "table": {
-          "title": "From tree to table",
-          "body": "Picking, processing, drinks, gifts, meals and family courses form a complete experience chain."
+          "title": "Family workshops",
+          "body": "The class covers picking and sorting lychees, fruit drinks and gifts made from the harvest."
         },
         "trust": {
-          "title": "Rights must be clear",
-          "body": "Events, harvest pickup, delivery feedback and care update frequency should be explicit."
+          "title": "Before adopting",
+          "body": "Check the agreement for event places, harvest collection options and how often care records are updated."
         }
       },
       "ctas": {
-        "adoption": "Open adoption preview",
-        "route": "Generate family route"
+        "adoption": "Choose a lychee tree",
+        "route": "Plan a route"
       }
     },
     "resilienceValley": {
       "eyebrow": "Longxi water, rain flood and study",
-      "title": "Resilience Valley Realm",
-      "summary": "Turn water management into a resilient corridor, waterfront experience and nature classroom.",
+      "title": "Resilience Valley",
+      "summary": "Follow the rainwater from field edges through ponds and wetlands to Longxi Creek.",
       "imageAlt": "Water valley and ecological workshop",
       "tags": {
-        "water": "Water repair",
+        "water": "Stream restoration",
         "study": "Nature study",
-        "weather": "Weather fallback"
+        "weather": "Rainy-day options"
       },
       "metrics": {
         "system": {
           "value": "6 types",
-          "label": "Roof, yard, terrace, pond, wetland and riverbank"
+          "label": "Roofs, yards, field edges, ponds, wetlands and riverbanks"
         },
         "safety": {
-          "value": "Alert first",
-          "label": "Rain and heat notice"
+          "value": "Weather alerts",
+          "label": "Check for rain and heat"
         },
         "course": {
-          "value": "Study ready",
-          "label": "Water safety course"
+          "value": "Field classes",
+          "label": "Water safety and ecology"
         }
       },
       "blocks": {
         "water": {
-          "title": "Ecology as foundation",
-          "body": "Rain gardens, ecological ditches, pond purification and wetland buffers form a maintainable water system."
+          "title": "Where the rain goes",
+          "body": "The plan uses rain gardens and channels to collect runoff, then ponds and wetlands to filter it."
         },
         "learning": {
-          "title": "Governance becomes courseware",
-          "body": "Water level, quality, flood paths and hydropower memory can become study content."
+          "title": "Stream observations",
+          "body": "Planned field classes cover water levels, water quality and the paths water takes after rain."
         },
         "weather": {
-          "title": "Routes respond to weather",
-          "body": "Later route generation will reduce risk for rain, heat and warnings."
+          "title": "Visiting in rain",
+          "body": "Avoid the water and slippery slopes in rain. Stay indoors in heavy rain or during an alert."
         }
       },
       "ctas": {
-        "route": "Generate rainy route",
-        "feedback": "Submit feedback"
+        "route": "Plan a route",
+        "feedback": "Send feedback"
       }
     },
     "ridgeDwelling": {
-      "eyebrow": "Ridge courtyards, stays and shared life",
-      "title": "Ridge Dwelling Realm",
-      "summary": "Reuse courtyards for village life, visitor stays, youth creation and low-carbon operations.",
+      "eyebrow": "Ridge courtyards and guesthouses",
+      "title": "Ridge Dwelling",
+      "summary": "Plans for unused courtyards on the ridge include guesthouses, shared kitchens and village meeting rooms.",
       "imageAlt": "Ridge courtyard scene",
       "tags": {
-        "stay": "Courtyard stay",
-        "lowCarbon": "Green retrofit",
-        "shared": "Shared village life"
+        "stay": "Courtyard stays",
+        "lowCarbon": "Energy upgrades",
+        "shared": "Shared spaces"
       },
       "metrics": {
         "courtyard": {
-          "value": "Many yards",
-          "label": "Distributed units"
+          "value": "Several courtyards",
+          "label": "Across the ridge"
         },
         "stay": {
-          "value": "Half day to two days",
-          "label": "Stay products"
+          "value": "Half a day to two days",
+          "label": "Suggested stay"
         },
         "community": {
-          "value": "Shared benefit",
-          "label": "Future revenue rules"
+          "value": "Resident participation",
+          "label": "Property contributions and revenue sharing are under consideration"
         }
       },
       "blocks": {
         "renovation": {
-          "title": "Low-intervention retrofit",
-          "body": "Keep roofs, stone bases, courtyards and terraces while improving safety and comfort."
+          "title": "House repairs",
+          "body": "Repairs would preserve pitched roofs, stone bases, gray tiles and courtyards while improving airflow and collecting rainwater."
         },
         "life": {
-          "title": "Courtyards are not backdrops",
-          "body": "Stays, workshops, shared kitchens and product display should support real life."
+          "title": "Courtyard activities",
+          "body": "Plans include workshops and farm stalls for both residents and visitors."
         },
         "operation": {
-          "title": "From bookable to revisitable",
-          "body": "Future booking adds calendar inventory, notices, order confirmation and payment entry."
+          "title": "Overnight stays",
+          "body": "Bring valid ID for overnight stays. Capacity and minimum stays vary by courtyard."
         }
       },
       "ctas": {
-        "booking": "View booking",
-        "route": "Generate two-day route"
+        "booking": "Book a courtyard",
+        "route": "Plan a route"
       }
     }
   },
   "products": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Products MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Products",
-      "title": "Turn village products into browseable and revisitable orders",
-      "body": "Payments are not connected yet. Visitors can choose a product, leave contact details, and create an offline confirmation order."
+      "title": "Farm orders"
     },
     "list": {
-      "eyebrow": "Products",
-      "title": "Choose a product or meal service",
-      "body": "Products come from the admin Product table and can be linked to consumption nodes. Empty prices appear as negotiable.",
+      "title": "Produce and village meals",
       "select": "Select",
       "selected": "Selected",
       "negotiable": "Negotiable"
     },
     "form": {
-      "eyebrow": "Order info",
-      "title": "Fill offline confirmation details",
+      "title": "Order details",
       "nameLabel": "Contact name",
       "phoneLabel": "Phone",
       "quantityLabel": "Quantity",
       "quantityValue": "{count} pcs",
-      "confirm": "Create offline order",
-      "submitting": "Creating"
+      "confirm": "Place order",
+      "submitting": "Submitting…"
     },
     "summary": {
       "title": "Order summary",
@@ -1437,34 +1278,55 @@
       "amount": "Amount"
     },
     "notice": {
-      "title": "Notice",
-      "body": "This order is pending offline confirmation and will not charge payment. Operators can continue processing it in admin orders."
+      "body": "No online charge. Orders need offline confirmation. Use fictional contact details for the demo."
     },
     "order": {
-      "title": "Order created",
-      "body": "The product order is pending offline confirmation.",
-      "status": "Status: pending offline confirmation",
+      "title": "Order submitted",
+      "status": "Awaiting offline confirmation",
       "idLabel": "Order ID"
     },
     "messages": {
-      "loading": "Loading products",
-      "loadFailed": "Products are unavailable",
-      "demoFallback": "Live product data is empty, so demo fallback data is shown.",
-      "contactRequired": "Please fill contact name and phone",
-      "submitFailed": "Order submission failed. Please retry."
+      "loading": "Loading…",
+      "loadFailed": "Products unavailable",
+      "demoFallback": "Sample products",
+      "contactRequired": "Enter a name and phone number.",
+      "submitFailed": "Order failed. Try again.",
+      "empty": "No products available"
+    },
+    "categories": {
+      "fresh": "Fresh fruit",
+      "processed": "Prepared foods",
+      "meal": "Village meal"
+    },
+    "stock": {
+      "seasonal": "Seasonal",
+      "available": "In stock",
+      "reservation": "By reservation"
+    },
+    "demo": {
+      "demo-public-product-lychee": {
+        "name": "Zouma lychee gift box",
+        "description": "Seasonal lychees with a village story card and a return visit to an adopted tree.",
+        "unit": "box"
+      },
+      "demo-public-product-dried-fruit": {
+        "name": "Orchard dried fruit",
+        "description": "Local fruit, dried and packed in small bags.",
+        "unit": "bag"
+      },
+      "demo-public-product-meal": {
+        "name": "Ridge village meal",
+        "description": "A village meal for day visitors and overnight guests.",
+        "unit": "table"
+      }
     }
   },
   "calendar": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Farming Calendar MVP"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Farming Calendar",
-      "title": "Follow Zouma Village through the seasonal farming calendar",
-      "body": "View pruning, fertilizing, harvest, processing and seasonal events on one clear timeline.",
-      "summaryTime": "Estimated 3-minute browse",
-      "summaryLocation": "Changshou, Chongqing · Zouma Village"
+      "title": "Farm calendar"
     },
     "filters": {
       "title": "Filters",
@@ -1474,7 +1336,7 @@
       "treeSpecies": "Tree species"
     },
     "timeline": {
-      "title": "Solar term timeline"
+      "title": "Seasonal work"
     },
     "activityTypes": {
       "planting": "Planting",
@@ -1494,28 +1356,34 @@
       "longan": "Longan"
     },
     "messages": {
-      "loading": "Loading farming calendar",
-      "empty": "No farming calendar items match the filters",
-      "demoFallback": "Live farming data is empty, so demo fallback data is shown."
+      "loading": "Loading…",
+      "empty": "No matching farm activities",
+      "demoFallback": "Sample schedule"
+    },
+    "demo": {
+      "demo-public-calendar-harvest": {
+        "solarTerm": "Summer solstice",
+        "title": "Lychee harvest and class preparation",
+        "description": "Pick, sort and chill ripe lychees. Prepare supplies for the family workshop."
+      },
+      "demo-public-calendar-processing": {
+        "solarTerm": "Start of autumn",
+        "title": "Dried fruit and gifts",
+        "description": "Try making dried fruit, drinks and gifts from the summer harvest."
+      }
     }
   },
   "activities": {
     "nav": {
-      "backHome": "Back home",
-      "phase": "Village activity showcase"
+      "backHome": "Back home"
     },
     "hero": {
-      "eyebrow": "Village activities",
-      "title": "Activities turn adoption into an on-site relationship",
-      "body": "Harvesting, food learning, courtyard meals and co-living experiences make one adopted tree part of a repeatable village operation.",
-      "summaryTime": "3 min preview",
-      "summaryLocation": "Zouma Village, Changshou"
+      "title": "Village events"
     },
     "showcase": {
-      "label": "Featured event",
-      "name": "Lychee Harvest Learning Festival",
+      "name": "Lychee Harvest Festival",
       "date": "Late June · Orchards and ridge courtyards",
-      "body": "Family harvesting, food learning, fruit grading, village meals and adoption revisits form a compact weekend event."
+      "body": "Pick and sort lychees with the family. Book ahead for a meal on the ridge."
     },
     "filters": {
       "title": "Filter activities",
@@ -1541,290 +1409,266 @@
       "closed": "Closed"
     },
     "card": {
-      "capacity": "{booked}/{max} guests",
-      "offlinePrice": "Offline confirmation"
+      "capacity": "{booked} of {max} places booked",
+      "offlinePrice": "Confirm price in person"
     },
     "actions": {
       "book": "Book activity",
       "full": "Full",
       "cancelled": "Cancelled",
       "closed": "Closed",
-      "draft": "Preparing"
+      "draft": "Preparing",
+      "contactRequired": "Enter contact details first"
     },
     "form": {
       "title": "Booking details",
-      "body": "Leave a contact to submit an activity booking. Operations can confirm capacity and on-site arrangements.",
       "name": "Name",
       "phone": "Phone",
       "guestCount": "Guests",
       "guestCountValue": "{count} guests",
-      "noteTitle": "Operations note",
-      "noteBody": "Activity bookings enter the operations console and can become villager tasks, notifications and hosting plans."
+      "contactHint": "For this demo, use a fictional name and phone number."
     },
     "messages": {
-      "bookingFailed": "Booking failed. Check the name, phone and guest count.",
-      "bookingConfirmed": "Activity booking confirmed.",
-      "empty": "No matching activities",
-      "emptyBody": "Adjust the type or date, or return to the featured event for available booking nodes.",
-      "demoFallback": "Live activity data is empty, so demo fallback data is shown."
+      "bookingFailed": "Booking failed. Check your details.",
+      "bookingConfirmed": "Booking confirmed",
+      "empty": "No matching events",
+      "demoFallback": "Sample events",
+      "unavailable": "Events unavailable"
     },
     "order": {
-      "title": "Booking created"
+      "idLabel": "Booking number"
+    },
+    "demo": {
+      "demo-public-activity-food": {
+        "title": "Village meal workshop",
+        "description": "Spend half a day learning about lychees, wild greens and village feasts."
+      },
+      "demo-public-activity-harvest": {
+        "title": "Lychee picking day",
+        "description": "Families and tree adopters pick, sort and pack lychees."
+      }
     }
   },
   "portfolioDemo": {
     "nav": {
-      "home": "Back home",
-      "aria": "Core demo destinations",
+      "home": "Home",
+      "aria": "Demo navigation",
       "tree": "Tree profile",
-      "villager": "Villager",
-      "admin": "Operations",
-      "badCase": "Bad Case"
+      "villager": "Villager login",
+      "admin": "Task review",
+      "badCase": "Simulation"
     },
     "hero": {
-      "badge": "3-minute product flow demo",
-      "title": "LZ-018 adoption and care-record demo",
-      "body": "Follow one adoption ID through adoption, care tasks, record submission, human review, benefits and exception handling.",
-      "start": "Start the 7-step demo",
-      "treeCta": "View the LZ-018 profile",
-      "imageAlt": "Profile photo of LZ-018 Feizixiao lychee tree"
+      "title": "LZ-018 adoption demo",
+      "start": "View steps",
+      "treeCta": "View tree profile",
+      "imageAlt": "LZ-018 Feizixiao lychee tree"
     },
     "readiness": {
       "full": {
-        "label": "Demo case loaded",
-        "title": "LZ-018 process records available",
-        "body": "The LZ-018 demo case and two care-record versions were detected. Submission and review still require the relevant role to sign in."
+        "label": "Interactive demo",
+        "body": "LZ-018 has two care reports. Sign in as a villager to submit or as an administrator to review."
       },
       "readonly": {
-        "label": "Read-only fallback",
-        "title": "Stable read-only path shown",
-        "body": "When the database is unavailable, a feature is off or demo data is missing, only read-only pages and links are shown. The UI never invents submission, review or settlement results."
+        "label": "Read-only demo",
+        "body": "You can browse the steps. Care reports cannot be submitted or reviewed."
       }
     },
-    "disclaimer": "Demo data. Simulated operations data does not represent real business results.",
-    "facts": {
-      "roles": "collaborating roles",
-      "steps": "demo actions",
-      "case": "core case"
-    },
+    "disclaimer": "Simulated data does not reflect actual business results.",
     "filters": {
-      "aria": "Filter demo steps by role",
+      "aria": "Highlight steps by role",
       "all": "All",
       "user": "Adopter",
       "villager": "Villager",
-      "operator": "Operations"
-    },
-    "roles": {
-      "user": "Adopter",
-      "villager": "Villager fulfillment",
-      "operator": "Operations review"
+      "operator": "Operator"
     },
     "journey": {
-      "eyebrow": "Single core workflow",
-      "title": "Follow one adoption from step to step",
-      "body": "Each step opens an implemented demo page. Role filters only highlight the actions for that role."
+      "title": "Demo steps"
     },
     "steps": {
       "profile": {
-        "title": "Inspect the LZ-018 tree profile",
-        "body": "Confirm species, age, blurred location, health, growth records and benefits before treating adoption as more than a one-off purchase.",
-        "cta": "Open tree profile",
-        "status": {
-          "full": "Available to browse",
-          "readonly": "Fallback data available"
-        }
+        "title": "Check the LZ-018 care history",
+        "body": "Check the cultivar, tree age and recent care records.",
+        "cta": "View tree profile"
       },
       "adopt": {
-        "title": "Select the annual plan and enter pending payment",
-        "body": "Choose LZ-018 and the annual plan from the adoption list. The system creates a pending-payment demo state; WeChat and Alipay charging are not connected.",
-        "cta": "Choose a plan",
+        "title": "Choose an adoption plan",
+        "body": "Choose an available tree for a season or a year. Demo payments do not charge you.",
+        "cta": "Choose a tree",
         "status": {
-          "full": "User login required to create",
-          "readonly": "Plans are read-only"
+          "full": "Sign in to order",
+          "readonly": "Plans only"
         }
       },
       "accept": {
-        "title": "Villager accepts the care task",
-        "body": "After OTP login, the villager reviews the deadline, demo task amount, and care photo requirements. Rejection or timeout enters operations exception handling.",
-        "cta": "Open villager login",
+        "title": "Accept the care task",
+        "body": "Find the LZ018 care task in the list of open tasks and check its due date.",
+        "cta": "Villager login",
         "status": {
-          "full": "Villager OTP required",
-          "readonly": "Login entry available"
+          "full": "Phone code required"
         }
       },
       "evidence": {
-        "title": "Upload care photos and notes",
-        "body": "This task needs at least two photos that clearly show the tree and the care result. Missing photos or upload failures explain how to submit again.",
-        "cta": "View villager tasks",
+        "title": "Submit a care record",
+        "body": "Find the task under In progress. Add 2–8 photos showing the tree and the result, and describe the work.",
+        "cta": "View tasks",
         "status": {
-          "full": "Villager OTP required",
-          "readonly": "No fabricated writes"
+          "readonly": "Submission unavailable"
         }
       },
       "review": {
-        "title": "Operations rejects once, then approves",
-        "body": "The demo keeps two care-record versions: an unclear photo is returned, the villager adds material, and a reviewer confirms the result. The reviewer must explain what is missing.",
-        "cta": "Open operations tasks",
+        "title": "Request changes and review again",
+        "body": "If a photo is unclear, specify what to retake. Review the new photos and notes after resubmission.",
+        "cta": "Review tasks",
         "status": {
-          "full": "Admin password required to write",
-          "readonly": "Guest read-only"
+          "full": "Admin login required",
+          "readonly": "Guests can view only"
         }
       },
       "benefit": {
-        "title": "Check adoption benefits, settlement and renewal",
-        "body": "After care-record approval, review harvest delivery benefits, task settlement and renewal. Refund requests only create a human-review ticket.",
-        "cta": "Use demo user login",
-        "status": {
-          "full": "Demo user login required",
-          "readonly": "Boundaries are visible"
-        }
+        "title": "Check benefits and renewal dates",
+        "body": "Check your adoption status and pickup or delivery plans in your account.",
+        "cta": "Demo login"
       },
       "badCase": {
-        "title": "Explain rule limits with one Bad Case",
-        "body": "Finish with an event chain for prolonged rain, task delay or delayed benefits, and explain why simulation cannot prove business value or automatically promote rules.",
-        "cta": "Open Bad Case",
-        "status": {
-          "full": "Guest-readable",
-          "readonly": "Simulation fallback available"
-        }
+        "title": "Review a delay",
+        "body": "See how persistent rain can delay care and benefits. Simulations do not change the rules automatically.",
+        "cta": "Open simulation"
       }
     },
     "boundaries": {
-      "eyebrow": "State the limits",
-      "title": "What this demo will not decide for you",
-      "body": "The project only tests flows, permissions and rules. The actions below are not live and are never decided directly by AI.",
-      "payment": "Real WeChat and Alipay charging is not connected; pending payment is a demo workflow state.",
-      "refund": "A refund request only creates a human-review ticket. Operations staff must confirm how the adoption and unclaimed benefits are handled.",
-      "agent": "AI only organizes notes, checks material completeness and drafts review comments. It cannot modify orders or settlements.",
-      "review": "Operations staff confirm care-record reviews, exception responsibility and settlement release."
+      "title": "Payments and reviews",
+      "payment": "Demo payments update the order status without charging you.",
+      "refund": "Refund requests go to staff for review. No money is refunded automatically. Staff handle the adoption and unused benefits.",
+      "agent": "The assistant can organize records, flag missing items and draft feedback. It cannot change orders or settlements.",
+      "review": "Staff review care records, determine responsibility for incidents and approve settlements."
     }
   },
   "villagerSystem": {
     "common": {
-      "loading": "Loading",
-      "error": "This page is temporarily unavailable. Refresh and try again.",
-      "retry": "Try again",
+      "loading": "Loading…",
+      "error": "Couldn’t load this page",
+      "retry": "Retry",
       "refresh": "Refresh",
-      "saving": "Saving"
+      "saving": "Saving…"
     },
     "nav": {
       "back": "Back",
-      "dashboard": "Dashboard",
+      "dashboard": "Home",
       "tasks": "Tasks",
-      "earnings": "Demo task amounts",
-      "notifications": "Alerts",
-      "logout": "Log out"
+      "earnings": "Pay",
+      "notifications": "Inbox",
+      "logout": "Sign out"
     },
     "login": {
-      "eyebrow": "Villager portal",
-      "title": "Villager sign in",
-      "body": "Use your registered phone number to view care tasks and demo task amounts.",
-      "phone": "Phone",
-      "phonePlaceholder": "Registered phone number",
+      "title": "Villager login",
+      "phone": "Registered mobile number",
+      "phonePlaceholder": "11-digit number",
       "otp": "Verification code",
-      "otpPlaceholder": "6-digit code",
+      "otpPlaceholder": "6 digits",
       "request": "Get code",
-      "requesting": "Generating",
+      "requesting": "Requesting…",
       "verify": "Sign in",
-      "verifying": "Verifying",
-      "developmentOtp": "Demo mode: SMS is unavailable. Use code {otp}.",
-      "requestError": "No account matches this number. Check the registered phone number or contact an operator.",
-      "verifyError": "The code is invalid or expired. Request a new code and sign in again."
+      "verifying": "Verifying…",
+      "developmentOtp": "Demo code {otp} · No text message needed",
+      "requestError": "Couldn’t get a code. Check your number.",
+      "verifyError": "Verification failed. Get a new code."
     },
     "dashboard": {
-      "eyebrow": "Today's work",
-      "greeting": "Hello, {name}",
-      "monthlyCompleted": "Done this month",
-      "monthlyEarnings": "Demo amount this month",
-      "pendingTasks": "To do",
+      "monthlyCompleted": "Completed this month",
+      "monthlyEarnings": "This month’s work (demo)",
+      "pendingTasks": "Open tasks",
       "latestTasks": "Recent tasks",
-      "latestNotifications": "Latest alerts"
+      "latestNotifications": "Latest notices"
     },
     "tasks": {
-      "eyebrow": "Task collaboration",
-      "title": "This week's tree care",
-      "empty": "There are no new care tasks this week.",
-      "noNode": "No location",
-      "noDescription": "No task description",
-      "noDeadline": "No due date",
+      "title": "My tasks",
+      "empty": "No tasks",
+      "noNode": "Location pending",
+      "noDescription": "Check the requirements with staff first.",
+      "noDeadline": "No deadline",
       "filters": {
         "pending": "Available",
-        "active": "In care",
-        "completed": "Completed"
+        "active": "In progress",
+        "completed": "Done"
       },
       "actions": {
-        "pending": "Accept care task",
-        "accepted": "Start care",
-        "in_progress": "Upload care record"
+        "pending": "Accept task",
+        "accepted": "Start task",
+        "in_progress": "Mark complete"
       },
       "statuses": {
         "pending": "Available",
-        "accepted": "In care",
-        "in_progress": "Waiting for submission",
-        "submitted": "Waiting for review",
-        "rejected": "More material needed",
-        "resubmitted": "Waiting for review",
-        "approved": "Completed",
-        "settled": "Completed",
-        "exception_reported": "Waiting for operations",
-        "overdue": "Past the deadline",
-        "completed": "Completed"
+        "accepted": "Ready to start",
+        "in_progress": "In progress",
+        "submitted": "Awaiting review",
+        "rejected": "Changes needed",
+        "resubmitted": "Awaiting recheck",
+        "approved": "Approved",
+        "settled": "Settled",
+        "exception_reported": "Awaiting staff",
+        "overdue": "Overdue",
+        "completed": "Done",
+        "cancelled": "Cancelled"
       },
       "knowledge": {
-        "open": "Ask about care rules",
-        "placeholder": "Enter a rule question related to this task",
-        "ask": "Send question",
-        "asking": "Searching",
-        "failed": "Care rules did not load. Check your connection and try again."
+        "open": "Check care rules",
+        "placeholder": "What should the photos show?",
+        "ask": "Ask",
+        "asking": "Searching…",
+        "failed": "Couldn’t find the rules. Try again."
       },
       "evidence": {
-        "title": "Upload this care record",
-        "help": "Upload at least two images showing the care target and the result.",
-        "placeholder": "Describe what you did and the condition after care",
-        "submit": "Submit care record",
-        "requirements": "Upload at least two photos that clearly show the care result and add a note.",
-        "failed": "The care record did not upload. Check your connection and photo format, then submit again."
-      }
+        "title": "Care photos",
+        "help": "Show the tree and the result. 2–8 JPEG, PNG or WebP photos, up to 10 MB each.",
+        "placeholder": "Describe the work and result (required)",
+        "submit": "Submit record",
+        "requirements": "Add 2–8 photos and a note.",
+        "failed": "Couldn’t submit. Try again.",
+        "description": "Care notes",
+        "resubmit": "Resubmit"
+      },
+      "loadFailed": "Couldn’t load tasks. Refresh.",
+      "updateFailed": "Couldn’t update. Refresh.",
+      "adoptionId": "Adoption order",
+      "rejectionNote": "Reason for return",
+      "amountNote": "Demo amounts only",
+      "deadline": "Due {date}",
+      "scheduled": "Scheduled for {date}"
     },
     "earnings": {
-      "eyebrow": "Demo task amounts",
-      "title": "Task amount records",
-      "total": "Total demo amount",
-      "monthly": "Demo amount this month",
-      "trend": "Recent demo amounts",
+      "title": "Task pay (demo)",
+      "total": "Total for completed work",
+      "monthly": "Work completed this month",
+      "trend": "Recent task amounts",
       "completedTasks": "Completed tasks",
-      "empty": "Demo task amounts will appear after a demo task is completed."
+      "empty": "No completed tasks"
     },
     "notifications": {
-      "eyebrow": "Message center",
-      "title": "My alerts",
+      "title": "Notifications",
       "markAll": "Mark all as read",
       "empty": "No notifications"
     },
     "touristNotifications": {
       "open": "Open notifications",
-      "eyebrow": "Orchard updates",
-      "title": "Notification center",
-      "body": "See the latest tree and activity updates.",
-      "noIdentity": "Leave your phone number during adoption, booking, or ticket purchase to receive updates.",
+      "title": "Notifications",
+      "noIdentity": "To see notifications, add your mobile number when adopting a tree, booking or buying tickets.",
       "categories": {
         "all": "All",
         "tree": "Trees",
-        "activity": "Activities"
+        "activity": "Events"
       }
     },
     "touristIdentity": {
-      "phone": "Contact phone",
-      "phonePlaceholder": "11-digit mobile number"
+      "phone": "Mobile number",
+      "phonePlaceholder": "11-digit number"
     },
     "interactions": {
-      "eyebrow": "Adoption activities",
-      "title": "My interactions",
-      "body": "Complete orchard activities and keep your care record.",
-      "empty": "No pending interaction tasks",
-      "notePlaceholder": "Optional care note",
-      "upload": "Upload photo and complete",
-      "shareText": "I adopted tree {treeCode} in Zouma Village. Follow its growth with me.",
+      "title": "My tree activities",
+      "empty": "No tasks due",
+      "notePlaceholder": "Note (optional)",
+      "upload": "Upload photo",
+      "shareText": "I adopted tree {treeCode} in Zouma Village.",
       "points": {
         "watering": "10 pts",
         "fertilizing": "10 pts",
@@ -1833,99 +1677,234 @@
         "share": "15 pts"
       },
       "descriptions": {
-        "watering": "Water your adopted tree",
-        "fertilizing": "Record a fertilizing session",
-        "photo_upload": "Upload a recent growth photo",
-        "diary": "Write a care observation",
-        "share": "Share the tree's progress"
+        "watering": "Water the tree",
+        "fertilizing": "Log fertilizing",
+        "photo_upload": "Add a recent photo",
+        "diary": "Note changes in the tree",
+        "share": "Share an update"
       },
       "actions": {
-        "watering": "Finish watering",
-        "fertilizing": "Finish fertilizing",
+        "watering": "Log watering",
+        "fertilizing": "Log fertilizing",
         "photo_upload": "Upload photo",
-        "diary": "Submit diary",
-        "share": "Copy and complete"
+        "diary": "Save entry",
+        "share": "Share update"
       },
       "dashboard": {
-        "metaTitle": "Interaction tasks | Zouma Village",
-        "metaDescription": "View adopted-tree tasks, points, and redemption records.",
-        "phase": "Adoption interactions",
-        "title": "Interaction task system",
-        "body": "Manage care tasks, points, and return visits around your adopted tree.",
-        "entryTitle": "This month's tasks",
-        "entryBody": "Check progress and quickly complete watering or photo tasks.",
-        "currentAdoption": "Current adoption",
+        "metaTitle": "Tree activities – Zouma Village",
+        "metaDescription": "View care tasks, points and redemptions.",
+        "title": "Tree activities",
+        "entryTitle": "This month’s tasks",
+        "currentAdoption": "Adopted tree",
         "totalPoints": "Available points",
         "availablePoints": "Available points",
         "totalEarned": "Total earned",
-        "monthlyProgress": "Monthly progress",
-        "pending": "Pending",
-        "pointsTitle": "Points center",
+        "monthlyProgress": "Done this month",
+        "pending": "To do",
+        "pointsTitle": "My points",
         "tasksTitle": "Care tasks",
-        "viewAll": "Open interactions",
-        "quickWater": "Quick watering",
-        "quickPhoto": "Quick photo"
+        "viewAll": "All tasks",
+        "quickWater": "Log watering",
+        "quickPhoto": "Upload photo"
       },
       "identity": {
-        "title": "Find your adoption",
-        "body": "Enter the phone number used for adoption to load active trees and interaction tasks.",
-        "phone": "Adoption phone",
-        "lookup": "Find adoption",
-        "adoptCta": "Adopt a tree"
+        "title": "Find your tree",
+        "phone": "Mobile number used for adoption",
+        "lookup": "Search",
+        "adoptCta": "Choose a tree"
       },
       "timeline": {
-        "title": "Care timeline",
-        "empty": "No care records yet"
+        "title": "Care history",
+        "empty": "No care records"
       },
       "redemption": {
-        "title": "Point redemption",
-        "empty": "No redemption options yet",
+        "title": "Redeem points",
+        "empty": "No rewards available",
         "redeem": "Redeem",
-        "success": "Redemption submitted",
+        "success": "Redemption requested",
         "insufficient": "Not enough points"
       },
       "season": {
-        "eventTag": "Seasonal task",
-        "bonusPoints": "Bonus +{points} pts",
+        "eventTag": "Seasonal",
+        "bonusPoints": "+{points} pts",
         "endsIn": "{days} days left"
       },
       "states": {
-        "loadFailed": "Interaction data could not load. Please try again later.",
-        "noActiveAdoption": "No active adoption was found for this phone number.",
-        "lookupFailed": "Adoption lookup failed. Check the phone number and try again.",
-        "completed": "Task completed and points added.",
-        "uploadFailed": "Photo upload or submission failed. Please choose the photo again.",
-        "completeFailed": "Task submission failed. Please try again later.",
-        "demoFallback": "Live interaction data is empty, so demo fallback data is shown.",
-        "demoNotice": "Demo mode: tasks, points, and redemption are shown only to demonstrate the full interaction flow and are not written to the database.",
-        "demoCompleted": "Demo task completed and points were added locally.",
+        "loadFailed": "Couldn’t load tasks. Try again.",
+        "noActiveAdoption": "No active adoptions for this number",
+        "lookupFailed": "Search failed. Check your number.",
+        "completed": "Done. Points added.",
+        "uploadFailed": "Upload failed. Reselect the photo.",
+        "completeFailed": "Couldn’t submit. Try again.",
+        "demoNotice": "Demo tasks, points and redemptions apply to this page only.",
+        "demoCompleted": "Done. Demo points updated.",
         "done": "Done"
       }
     },
     "metadata": {
       "login": {
-        "title": "Villager sign in | Zouma Village",
-        "description": "Sign in to the villager portal"
+        "title": "Villager login – Zouma Village",
+        "description": "Sign in with your registered mobile number and verification code."
       },
       "dashboard": {
-        "title": "Villager dashboard | Zouma Village",
-        "description": "View tasks, demo task amounts, and alerts"
+        "title": "Villager overview – Zouma Village",
+        "description": "Check recent tasks, demo pay and notifications."
       },
       "tasks": {
-        "title": "Villager tasks | Zouma Village",
-        "description": "Manage villager task progress"
+        "title": "My tasks – Zouma Village",
+        "description": "Accept tasks, submit care records and check reviews."
       },
       "earnings": {
-        "title": "Demo task amounts | Zouma Village",
-        "description": "View demo task amounts; these are not real income"
+        "title": "Task pay (demo) – Zouma Village",
+        "description": "Amounts and payment records are for demonstration only and do not represent actual income."
       },
       "notifications": {
-        "title": "Villager alerts | Zouma Village",
-        "description": "View villager task alerts"
+        "title": "Task notifications – Zouma Village",
+        "description": "Check task notifications."
       },
       "touristNotifications": {
-        "title": "Notifications | Zouma Village",
-        "description": "View tree and activity updates"
+        "title": "Notifications – Zouma Village",
+        "description": "Check tree and event notifications."
+      }
+    },
+    "skills": {
+      "farming": "Farm work",
+      "guiding": "Guiding",
+      "logistics": "Logistics",
+      "maintenance": "Maintenance",
+      "service": "Guest services",
+      "handicraft": "Crafts",
+      "tree_care": "Tree care",
+      "safety": "Safety checks",
+      "cooking": "Cooking",
+      "device": "Equipment"
+    }
+  },
+  "renovation": {
+    "title": "Village improvement plans",
+    "demo": "Sample plans",
+    "map": "Site overview",
+    "nodes": "Locations",
+    "strategies": "Plans",
+    "sites": "Potential sites",
+    "energy": "Energy score",
+    "avgEnergy": "Mean energy score",
+    "priority": {
+      "critical": "Urgent",
+      "high": "High priority",
+      "medium": "Medium priority",
+      "low": "Low priority"
+    },
+    "urgency": {
+      "critical": "Immediate action",
+      "high": "Prioritize",
+      "medium": "Plan soon",
+      "low": "Monitor"
+    },
+    "types": {
+      "renovation": "Retrofit",
+      "partial_demolish_rebuild": "Partial rebuild",
+      "new_construction": "New build",
+      "preserve": "Preservation",
+      "ecological_restoration": "Habitat restoration"
+    },
+    "realm": {
+      "ancient_road": "Old road entrance",
+      "lychee_field": "Lychee orchard",
+      "resilience_valley": "River valley",
+      "ridge_dwelling": "Ridge courtyards"
+    },
+    "condition": {
+      "label": "Structure",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "age": "{years} years old",
+    "missing": "Not assessed",
+    "noArea": "Area pending",
+    "weeks": "weeks",
+    "cost": "Cost pending",
+    "duration": "Duration pending",
+    "overview": "Current condition",
+    "suitability": "Suitability {score}",
+    "ecology": "Ecological impact {score}",
+    "locations": {
+      "demo-ancient-road": {
+        "name": "Trail pavilion",
+        "material": "Brick and timber",
+        "alt": "Proposed renovation of the trail pavilion",
+        "summary": "The pavilion is poorly insulated. At busy times, queues spill into the seating area by the entrance."
+      },
+      "demo-lychee-workshop": {
+        "name": "Lychee workshop",
+        "material": "Brick and concrete",
+        "alt": "Proposed workshop activity area",
+        "summary": "The covered outdoor area gets hot and humid. Activities compete for space at peak times."
+      },
+      "demo-riverbank": {
+        "name": "Longxi riverbank",
+        "material": "Landscape structure",
+        "alt": "Proposed riverbank planting and waterside deck",
+        "summary": "The bank is prone to erosion. The waterside deck needs guardrails and a nonslip surface."
+      },
+      "demo-ridge-yard": {
+        "name": "Ridge courtyard",
+        "material": "Rammed earth",
+        "alt": "Proposed insulation for the ridge courtyard",
+        "summary": "The old earthen walls and roof leave the rooms cold in winter and hot in summer."
+      },
+      "demo-granary": {
+        "name": "Disused granary",
+        "material": "Brick and timber",
+        "alt": "Partial rebuild of the granary",
+        "summary": "Parts of the granary are unsafe. Some brick walls and timber beams can be retained."
+      },
+      "demo-lychee-clearance": {
+        "name": "Orchard clearing",
+        "material": "Open land",
+        "alt": "Proposed rest stop among lychee trees",
+        "summary": "Visitors could stop here to rest. A low building would leave the existing trees in place."
+      }
+    },
+    "plans": {
+      "demo-strategy-ancient-road": {
+        "title": "Insulate the pavilion",
+        "body": "Insulate the walls and roof and seal gaps around doors and windows to keep the pavilion cooler in summer."
+      },
+      "demo-strategy-ancient-road-space": {
+        "title": "Separate queues from seating",
+        "body": "Separate the queue, seating and displays to keep the entrance clear."
+      },
+      "demo-strategy-lychee-garden": {
+        "title": "Shade and ventilate the courtyard",
+        "body": "Add shade, open a path for cross ventilation and plant a rain garden to cool the workshop."
+      },
+      "demo-strategy-waterfront-rest": {
+        "title": "Restore the bank and deck",
+        "body": "Replace hard edging with a planted bank. Add rails and nonslip paving to the deck."
+      },
+      "demo-strategy-ridge-courtyard": {
+        "title": "Insulate the courtyard house",
+        "body": "Insulate the roof and inner walls while keeping the earthen facade and courtyard layout."
+      },
+      "demo-strategy-village-meal": {
+        "title": "Granary shop and tea area",
+        "body": "Remove damaged parts and reuse sound walls and beams for a small shop and tea area."
+      },
+      "demo-strategy-tree-adoption": {
+        "title": "Orchard rest stop",
+        "body": "Build a low, lightweight rest stop with seating, toilets and displays to ease crowding."
+      }
+    },
+    "parcels": {
+      "demo-site-1": {
+        "name": "North edge of the grove",
+        "use": "Visitor rest stop"
+      },
+      "demo-site-2": {
+        "name": "South side under the trees",
+        "use": "Outdoor classroom"
       }
     }
   }

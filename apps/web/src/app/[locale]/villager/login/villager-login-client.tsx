@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { saveVillagerToken } from "@web/lib/villager-auth-client"
-import { FieldLabel, InlineNotice, PanelTitle, SurfacePanel } from "@web/components/subpage-ui"
+import { FieldLabel, InlineNotice, SurfacePanel } from "@web/components/subpage-ui"
 import { OtpDemoBanner } from "@web/components/otp-demo-banner"
 
 export function VillagerLoginClient() {
@@ -74,11 +74,7 @@ export function VillagerLoginClient() {
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss">
           <KeyRound aria-hidden="true" className="h-6 w-6" />
         </div>
-        <div className="mt-5">
-          <PanelTitle tone="moss">{t("login.eyebrow")}</PanelTitle>
-        </div>
-        <h1 className="mt-2 text-3xl font-extrabold">{t("login.title")}</h1>
-        <p className="mt-3 text-sm leading-7 text-ink/62">{t("login.body")}</p>
+        <h1 className="mt-5 text-3xl font-extrabold">{t("login.title")}</h1>
 
         <FieldLabel className="mt-6" label={t("login.phone")}>
           <div className="flex rounded-md border border-stone bg-rice focus-within:border-water">

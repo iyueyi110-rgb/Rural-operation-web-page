@@ -74,7 +74,6 @@ export function HarvestShipmentForm({ treeCode }: { treeCode: string }) {
   return (
     <SurfacePanel>
       <PanelTitle icon={<PackageCheck aria-hidden="true" className="h-4 w-4" />} tone="lychee">{t("title")}</PanelTitle>
-      <p className="mt-3 text-sm leading-7 text-ink/68">{t("body")}</p>
 
       <label className="mt-5 flex items-center gap-3 text-sm font-bold text-ink/78">
         <input
@@ -127,7 +126,7 @@ export function HarvestShipmentForm({ treeCode }: { treeCode: string }) {
             </FieldLabel>
           </div>
 
-          <FieldLabel label={t("recipientAddressLabel")}>
+          <FieldLabel label={t("recipientAddressLabel")} helper={t("body")}>
             <textarea
               className="textarea-control min-h-24"
               onChange={(event) => setRecipientAddress(event.target.value)}

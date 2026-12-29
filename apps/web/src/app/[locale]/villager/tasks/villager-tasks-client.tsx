@@ -8,7 +8,6 @@ import { fetchWithVillagerAuth } from "@web/lib/villager-auth-client"
 import type { VillagerTask } from "@web/lib/villager-portal"
 import {
   EmptyState,
-  PanelTitle,
   SegmentedControl,
   SurfacePanel,
 } from "@web/components/subpage-ui"
@@ -17,6 +16,16 @@ const filters = ["pending", "active", "completed"] as const
 
 export function VillagerTasksClient() {
   const t = useTranslations("villagerSystem")
+  const place = useTranslations()
+
+  function taskLocation(node: VillagerTask["node"]) {
+    if (!node) return t("tasks.noNode")
+    const key = node.nameKey
+      .replace(/^waypoints\./, "routes.waypoints.")
+      .replace(/^scenes\.detail\./, "scenes.")
+    return place.has(key) ? place(key) : node.slug
+  }
+
   const [tasks, setTasks] = useState<VillagerTask[]>([])
   const [filter, setFilter] = useState<(typeof filters)[number]>("pending")
   const [expanded, setExpanded] = useState<string | null>(null)
@@ -162,8 +171,10 @@ export function VillagerTasksClient() {
 
   return (
     <main className="mx-auto max-w-2xl p-5 sm:p-8">
-      <PanelTitle tone="moss">{t("tasks.eyebrow")}</PanelTitle>
-      <h1 className="mt-2 text-3xl font-extrabold">{t("tasks.title")}</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-3xl font-extrabold">{t("tasks.title")}</h1>
+        <span className="text-xs font-semibold text-ink/60">{t("tasks.amountNote")}</span>
+      </div>
       <SegmentedControl
         className="mt-6 grid-cols-3"
         labelFor={(item) => t(`tasks.filters.${item}`)}
@@ -179,6 +190,7 @@ export function VillagerTasksClient() {
         {visible.map((task) => (
           <SurfacePanel key={task.id}>
             <button
+              aria-expanded={expanded === task.id}
               className="flex w-full items-start justify-between gap-4 text-left"
               onClick={() => {
                 setExpanded(expanded === task.id ? null : task.id)
@@ -194,7 +206,7 @@ export function VillagerTasksClient() {
                   <span>{t(`tasks.statuses.${task.status}`)}</span>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {task.taskType} / {task.node?.slug ?? t("tasks.noNode")}
+                    {t(`skills.${task.taskType}`)} · {taskLocation(task.node)}
                   </span>
                 </div>
               </div>
@@ -212,8 +224,10 @@ export function VillagerTasksClient() {
                 </p>
                 <p className="mt-2 text-xs text-ink/45">
                   {task.deadlineAt
-                    ? new Date(task.deadlineAt).toLocaleString()
-                    : task.scheduledDate || t("tasks.noDeadline")}
+                    ? t("tasks.deadline", { date: new Date(task.deadlineAt).toLocaleString() })
+                    : task.scheduledDate
+                      ? t("tasks.scheduled", { date: task.scheduledDate })
+                      : t("tasks.noDeadline")}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {(!task.adoptionId && task.status !== "completed") ||
@@ -228,6 +242,7 @@ export function VillagerTasksClient() {
                     </button>
                   ) : null}
                   <button
+                    aria-expanded={knowledgeOpen}
                     className="btn-secondary btn-sm flex h-10 items-center gap-2 px-4"
                     onClick={() => setKnowledgeOpen((value) => !value)}
                     type="button"
@@ -256,6 +271,7 @@ export function VillagerTasksClient() {
                       type="file"
                     />
                     <textarea
+                      aria-label={t("tasks.evidence.description")}
                       className="mt-3 min-h-20 w-full rounded-md border border-stone bg-white px-3 py-2 text-sm"
                       onChange={(event) =>
                         setEvidenceDescription(event.target.value)
@@ -264,7 +280,7 @@ export function VillagerTasksClient() {
                       value={evidenceDescription}
                     />
                     {evidenceError ? (
-                      <p className="mt-2 text-xs font-bold text-lychee">
+                      <p role="alert" className="mt-2 text-xs font-bold text-lychee">
                         {evidenceError}
                       </p>
                     ) : null}
@@ -276,7 +292,9 @@ export function VillagerTasksClient() {
                     >
                       {evidenceLoading
                         ? t("common.saving")
-                        : t("tasks.evidence.submit")}
+                          : task.status === "rejected"
+                            ? t("tasks.evidence.resubmit")
+                            : t("tasks.evidence.submit")}
                     </button>
                   </div>
                 ) : null}
@@ -284,6 +302,7 @@ export function VillagerTasksClient() {
                   <div className="mt-4 rounded-lg border border-stone bg-rice p-4">
                     <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
                       <textarea
+                        aria-label={t("tasks.knowledge.open")}
                         className="min-h-20 rounded-md border border-stone bg-white px-3 py-2 text-sm"
                         onChange={(event) =>
                           setKnowledgeQuestion(event.target.value)
@@ -304,7 +323,7 @@ export function VillagerTasksClient() {
                       </button>
                     </div>
                     {knowledgeError ? (
-                      <p className="mt-3 text-xs font-bold text-lychee">
+                      <p role="alert" className="mt-3 text-xs font-bold text-lychee">
                         {knowledgeError}
                       </p>
                     ) : null}

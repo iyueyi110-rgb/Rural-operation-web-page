@@ -19,7 +19,7 @@ import {
   fetchWithTimeout,
   nodeDisplayName,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface ProductRow extends Record<string, unknown> {
   id: string
@@ -50,7 +50,7 @@ export default function ProductsPage() {
   const [form, setForm] = useState({
     name: "走马荔枝礼盒",
     category: "fresh",
-    description: "季节礼盒占位产品，可关联消费节点和线下确认。",
+    description: "应季荔枝礼盒，线下确认订单。",
     price: "168",
     unit: "盒",
     stockStatus: "available",
@@ -112,14 +112,14 @@ export default function ProductsPage() {
             ? adminCopy.products.negotiable
             : `¥${value}/${row.unit ?? ""}`,
       },
-      { key: "stockStatus", label: adminCopy.products.stockStatus },
+      { key: "stockStatus", label: adminCopy.products.stockStatus, render: (value) => adminLabel(adminCopy.products.stock, value) },
       {
         key: "node",
         label: adminCopy.products.node,
         render: (_value, row) =>
           nodeDisplayName(row.node?.slug, row.node?.nameKey),
       },
-      { key: "status", label: adminCopy.products.status },
+      { key: "status", label: adminCopy.products.status, render: (value) => adminLabel(adminCopy.products.states, value) },
     ],
     [],
   )
@@ -127,14 +127,7 @@ export default function ProductsPage() {
   return (
     <div className="grid gap-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-water">
-            {adminCopy.products.subtitle}
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold">
-            {adminCopy.products.title}
-          </h1>
-        </div>
+        <h1 className="text-2xl font-extrabold">{adminCopy.products.title}</h1>
         <button
           className="flex h-10 items-center gap-2 rounded-full border border-stone bg-white px-4 text-sm font-bold"
           onClick={loadData}
@@ -151,23 +144,23 @@ export default function ProductsPage() {
         </div>
       ) : null}
       {isDemo ? (
-        <AdminNotice>正式产品数据暂不可用，当前展示降级演示数据。</AdminNotice>
+        <AdminNotice>{adminCopy.products.demo}</AdminNotice>
       ) : null}
 
       <div className="grid gap-3 md:grid-cols-3">
         <AdminStatCard
           icon={<Store className="h-4 w-4" />}
-          label={adminCopy.products.title}
+          label={adminCopy.dashboard.productCount}
           value={isLoading ? "..." : products.length}
         />
         <AdminStatCard
-          label={adminCopy.products.status}
+          label={adminCopy.products.states.active}
           value={
             products.filter((product) => product.status === "active").length
           }
         />
         <AdminStatCard
-          label={adminCopy.products.stockStatus}
+          label={adminCopy.products.stock.available}
           value={
             products.filter((product) => product.stockStatus === "available")
               .length
@@ -241,8 +234,8 @@ export default function ProductsPage() {
             }
             value={form.status}
           >
-            <option value="active">active</option>
-            <option value="hidden">hidden</option>
+            <option value="active">{adminCopy.products.states.active}</option>
+            <option value="hidden">{adminCopy.products.states.hidden}</option>
           </select>
           <textarea
             className="min-h-24 rounded-md border border-stone bg-rice px-3 py-2 md:col-span-2"

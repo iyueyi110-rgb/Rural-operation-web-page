@@ -1,3 +1,4 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import { RefreshCw } from "lucide-react"
 
 import { displayDate, type EventFilters } from "@admin/lib/simulation-admin"
@@ -36,20 +37,18 @@ export function EventsPanel({
     <section className="overflow-hidden rounded-xl border border-stone bg-white shadow-soft">
       <div className="border-b border-stone p-5">
         <SectionHeading
-          eyebrow="不可变日志"
-          title="模拟事件日志"
-          description="按运行、认养、任务、参与者、事件、版本与时间追溯状态变化。"
+          title={adminCopy.simulation.events}
         />
         <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           <select
-            aria-label="模拟运行筛选"
+            aria-label={adminCopy.simulation.filter}
             className={controlClass}
             value={filters.runId}
             onChange={(event) =>
               onChange({ ...filters, runId: event.target.value })
             }
           >
-            <option value="">全部模拟运行</option>
+            <option value="">{adminCopy.simulation.allRuns}</option>
             {runs.map((run) => (
               <option key={run.id} value={run.id}>
                 {runLabel(run)}
@@ -57,69 +56,69 @@ export function EventsPanel({
             ))}
           </select>
           <input
-            aria-label="模拟认养 ID 筛选"
+            aria-label={adminCopy.simulation.adoptionFilter}
             className={controlClass}
-            placeholder="模拟认养 ID"
+            placeholder={adminCopy.simulation.adoption}
             value={filters.adoptionId}
             onChange={(event) =>
               onChange({ ...filters, adoptionId: event.target.value })
             }
           />
           <input
-            aria-label="模拟任务 ID 筛选"
+            aria-label={adminCopy.simulation.taskFilter}
             className={controlClass}
-            placeholder="模拟任务 ID"
+            placeholder={adminCopy.simulation.task}
             value={filters.taskId}
             onChange={(event) =>
               onChange({ ...filters, taskId: event.target.value })
             }
           />
           <input
-            aria-label="模拟参与者 ID 筛选"
+            aria-label={adminCopy.simulation.actorFilter}
             className={controlClass}
-            placeholder="模拟参与者 ID"
+            placeholder={adminCopy.simulation.actor}
             value={filters.actorId}
             onChange={(event) =>
               onChange({ ...filters, actorId: event.target.value })
             }
           />
           <select
-            aria-label="模拟参与者类型筛选"
+            aria-label={adminCopy.simulation.roleFilter}
             className={controlClass}
             value={filters.actorType}
             onChange={(event) =>
               onChange({ ...filters, actorType: event.target.value })
             }
           >
-            <option value="">全部模拟参与者类型</option>
-            <option value="villager">村民</option>
-            <option value="reviewer">审核员</option>
-            <option value="operator">运营人员</option>
-            <option value="system">规则系统</option>
+            <option value="">{adminCopy.simulation.allRoles}</option>
+            <option value="villager">{adminCopy.simulation.villager}</option>
+            <option value="reviewer">{adminCopy.simulation.reviewer}</option>
+            <option value="operator">{adminCopy.simulation.operator}</option>
+            <option value="system">{adminCopy.simulation.system}</option>
           </select>
           <input
-            aria-label="模拟事件类型筛选"
+            aria-label={adminCopy.simulation.eventFilter}
             className={controlClass}
-            placeholder="模拟事件类型"
+            placeholder={adminCopy.simulation.eventType}
             value={filters.eventType}
             onChange={(event) =>
               onChange({ ...filters, eventType: event.target.value })
             }
           />
           <select
-            aria-label="模拟策略版本筛选"
+            aria-label={adminCopy.simulation.versionFilter}
             className={controlClass}
             value={filters.policyVersion}
             onChange={(event) =>
               onChange({ ...filters, policyVersion: event.target.value })
             }
           >
-            <option value="">全部模拟策略</option>
+            <option value="">{adminCopy.simulation.allVersions}</option>
             <option>V0</option>
             <option>V1</option>
           </select>
           <input
-            aria-label="模拟事件开始时间"
+            aria-label={adminCopy.simulation.from}
             className={controlClass}
             type="datetime-local"
             value={filters.startTime}
@@ -128,7 +127,7 @@ export function EventsPanel({
             }
           />
           <input
-            aria-label="模拟事件结束时间"
+            aria-label={adminCopy.simulation.to}
             className={controlClass}
             type="datetime-local"
             value={filters.endTime}
@@ -144,7 +143,7 @@ export function EventsPanel({
                   className={`h-4 w-4 ${busy ? "animate-spin" : ""}`}
                 />
               }
-              label="查询模拟事件"
+              label={adminCopy.simulation.find}
               onClick={onLoad}
               compact
             />
@@ -155,13 +154,13 @@ export function EventsPanel({
         <table className="w-full min-w-[1050px] text-left text-sm">
           <thead className="bg-rice/80 text-xs font-extrabold text-ink/48">
             <tr>
-              <th className={thClass}>模拟时间</th>
-              <th className={thClass}>模拟事件</th>
-              <th className={thClass}>策略</th>
-              <th className={thClass}>认养 / 任务</th>
-              <th className={thClass}>参与者</th>
-              <th className={thClass}>状态变化</th>
-              <th className={thClass}>事件数据</th>
+              <th className={thClass}>{adminCopy.simulation.time}</th>
+              <th className={thClass}>{adminCopy.simulation.event}</th>
+              <th className={thClass}>{adminCopy.renovation.strategy}</th>
+              <th className={thClass}>{adminCopy.simulation.orderTask}</th>
+              <th className={thClass}>{adminCopy.simulation.person}</th>
+              <th className={thClass}>{adminCopy.simulation.statusChange}</th>
+              <th className={thClass}>{adminCopy.simulation.eventData}</th>
             </tr>
           </thead>
           <tbody>
@@ -173,7 +172,7 @@ export function EventsPanel({
                 <td className={`${tdClass} font-extrabold`}>
                   {eventTypeLabels[event.eventType ?? ""] ??
                     event.eventType ??
-                    "未知模拟事件"}
+                    adminCopy.simulation.unknownEvent}
                   <div className="mt-1 font-mono text-[10px] font-normal text-ink/35">
                     {event.id}
                   </div>
@@ -221,7 +220,7 @@ export function EventsPanel({
                   className="px-5 py-16 text-center font-bold text-ink/42"
                   colSpan={7}
                 >
-                  没有符合条件的模拟事件。调整筛选条件后重新查询。
+                  {adminCopy.simulation.noEvents}
                 </td>
               </tr>
             ) : null}

@@ -1,3 +1,4 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import { RefreshCw, Save } from "lucide-react"
 
 import {
@@ -41,25 +42,23 @@ export function BadCasesPanel({
   setRunId: (id: string) => void
 }) {
   const { canWrite } = useAdminAccess()
-  const summary = countBy(badCases, (item) => item.category ?? "未分类")
+  const summary = countBy(badCases, (item) => item.category ?? adminCopy.simulation.uncategorized)
   const policyComparison = buildBadCasePolicyComparison(badCases)
   return (
     <div className="grid gap-5">
       <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="问题原因"
-            title="模拟 Bad Case 复盘"
-            description="固定分类、事件链与严重度由引擎生成；产品经理补充根因和改进动作。"
+            title={adminCopy.simulation.review}
           />
           <div className="flex gap-2">
             <select
-              aria-label="模拟 Bad Case 运行筛选"
+              aria-label={adminCopy.simulation.runFilter}
               className={controlClass}
               value={runId}
               onChange={(event) => setRunId(event.target.value)}
             >
-              <option value="">全部模拟运行</option>
+              <option value="">{adminCopy.simulation.allRuns}</option>
               {runs.map((run) => (
                 <option key={run.id} value={run.id}>
                   {runLabel(run)}
@@ -69,7 +68,7 @@ export function BadCasesPanel({
             <ActionButton
               disabled={busyAction === "bad-cases"}
               icon={<RefreshCw className="h-4 w-4" />}
-              label="加载复盘"
+              label={adminCopy.simulation.loadReview}
               onClick={onLoad}
               compact
             />
@@ -88,9 +87,7 @@ export function BadCasesPanel({
       </section>
       <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
         <SectionHeading
-          eyebrow="策略差异"
-          title="模拟 V0/V1 分类数量对比"
-          description="按固定 Bad Case 分类统计当前已载入的模拟记录。"
+          title={adminCopy.simulation.categories}
         />
         <div className="mt-4 grid gap-2">
           {policyComparison.map((row) => (
@@ -107,7 +104,7 @@ export function BadCasesPanel({
           ))}
           {!policyComparison.length ? (
             <p className="text-sm font-semibold text-ink/42">
-              加载全部模拟运行后显示分类数量对比。
+              {adminCopy.simulation.loadAll}
             </p>
           ) : null}
         </div>
@@ -130,31 +127,32 @@ export function BadCasesPanel({
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-extrabold">
-                  {item.title ?? `模拟异常案例 ${index + 1}`}
+                  {item.title ?? `${adminCopy.simulation.anomaly} ${index + 1}`}
                 </h3>
               </div>
               <span className="font-mono text-[10px] text-ink/35">
                 {item.taskId ?? item.id}
               </span>
             </div>
-            <p className="mt-2 text-sm font-medium leading-6 text-ink/58">
-              {item.description ?? "通过关联事件链查看该模拟异常的触发过程。"}
-            </p>
-            <div className="mt-3 rounded-lg bg-rice p-3 text-xs font-semibold text-ink/52">
-              模拟事件链：
-              {item.eventIds?.length
-                ? item.eventIds.join(" → ")
-                : "由运行详情追溯"}
-            </div>
+            {item.description ? (
+              <p className="mt-2 text-sm font-medium leading-6 text-ink/58">
+                {item.description}
+              </p>
+            ) : null}
+            {item.eventIds?.length ? (
+              <div className="mt-3 rounded-lg bg-rice p-3 text-xs font-semibold text-ink/52">
+                {adminCopy.simulation.related} {item.eventIds.join(" → ")}
+              </div>
+            ) : null}
             <fieldset
               className="m-0 min-w-0 border-0 p-0"
               {...adminWriteControlProps(canWrite)}
             >
               <label className="mt-4 block">
-                <span className={labelClass}>模拟根因</span>
+                <span className={labelClass}>{adminCopy.simulation.cause}</span>
                 <textarea
                   className={`${controlClass} mt-1.5 min-h-20 w-full py-2`}
-                  placeholder="记录规则、容量或流程根因"
+                  placeholder={adminCopy.simulation.causeHint}
                   value={item.rootCause ?? ""}
                   onChange={(event) =>
                     onChange(
@@ -168,10 +166,10 @@ export function BadCasesPanel({
                 />
               </label>
               <label className="mt-3 block">
-                <span className={labelClass}>模拟改进动作</span>
+                <span className={labelClass}>{adminCopy.simulation.change}</span>
                 <textarea
                   className={`${controlClass} mt-1.5 min-h-20 w-full py-2`}
-                  placeholder="记录下一轮可验证的规则调整"
+                  placeholder={adminCopy.simulation.changeHint}
                   value={item.improvementAction ?? ""}
                   onChange={(event) =>
                     onChange(
@@ -197,14 +195,14 @@ export function BadCasesPanel({
                 type="button"
               >
                 <Save className="h-4 w-4" />
-                保存模拟复盘
+                {adminCopy.simulation.save}
               </button>
             </fieldset>
           </article>
         ))}
         {!badCases.length ? (
           <div className="rounded-xl border border-dashed border-stone bg-white p-12 text-center font-bold text-ink/42 xl:col-span-2">
-            还没有模拟异常案例。请先选择一次运行，再加载复盘记录。
+            {adminCopy.simulation.noCases}
           </div>
         ) : null}
       </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 import { Check, Lightbulb, X } from "lucide-react"
 import { useState } from "react"
 import type { ReactNode } from "react"
@@ -34,7 +35,7 @@ interface RecommendationReviewPanelProps {
 export function RecommendationReviewPanel({
   items,
   onReviewed,
-  emptyLabel = "还没有待审核的运营建议，可稍后刷新。",
+  emptyLabel = adminCopy.recommendations.noData,
 }: RecommendationReviewPanelProps) {
   const { canWrite } = useAdminAccess()
   const [busyId, setBusyId] = useState("")
@@ -51,12 +52,12 @@ export function RecommendationReviewPanel({
       })
       setMessage(
         action === "approve"
-          ? "运营建议已通过审核，后续动作仍受权限和人工确认限制。"
-          : "运营建议已驳回，不会进入后续执行。",
+          ? adminCopy.recommendations.accepted
+          : adminCopy.recommendations.rejected,
       )
       onReviewed?.()
     } catch {
-      setMessage("审核结果没有保存成功，请检查网络后重新提交。")
+      setMessage(adminCopy.tasks.reviewFailed)
     } finally {
       setBusyId("")
     }
@@ -67,7 +68,7 @@ export function RecommendationReviewPanel({
       <div className="grid gap-2">
         <p
           aria-live="polite"
-          className="text-xs font-semibold text-emerald-300"
+          className="empty:hidden text-xs font-semibold text-emerald-300"
         >
           {message}
         </p>
@@ -80,7 +81,7 @@ export function RecommendationReviewPanel({
     <div className="grid gap-4">
       <p
         aria-live="polite"
-        className="min-h-5 text-xs font-semibold text-emerald-300"
+        className="empty:hidden text-xs font-semibold text-emerald-300"
       >
         {message}
       </p>
@@ -102,12 +103,12 @@ export function RecommendationReviewPanel({
                 </h3>
               </div>
               <div className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-white/55">
-                {Math.round(item.confidence * 100)}% 置信度
+                {Math.round(item.confidence * 100)}% {adminCopy.recommendations.confidence}
               </div>
             </div>
 
             <div className="mt-4 grid gap-3 lg:grid-cols-3">
-              <Triad title="Evidence / 依据">
+              <Triad title={adminCopy.recommendations.evidence}>
                 {evidence.length ? (
                   <dl className="grid gap-1.5">
                     {evidence.slice(0, 5).map((entry) => (
@@ -126,12 +127,12 @@ export function RecommendationReviewPanel({
                   </dl>
                 ) : (
                   <span className="text-white/40">
-                    这条建议没有结构化指标，请先核对原始记录。
+                    {adminCopy.recommendations.checkSource}
                   </span>
                 )}
               </Triad>
 
-              <Triad title="Action / 行动">
+              <Triad title={adminCopy.recommendations.action}>
                 <ol className="grid gap-1.5">
                   {actions.length ? (
                     actions.slice(0, 4).map((action, index) => (
@@ -141,14 +142,14 @@ export function RecommendationReviewPanel({
                       </li>
                     ))
                   ) : (
-                    <li className="text-white/40">等待补充行动步骤</li>
+                    <li className="text-white/40">{adminCopy.recommendations.noAction}</li>
                   )}
                 </ol>
               </Triad>
 
-              <Triad title="Impact / 影响">
-                <p>{item.expectedImpact || "等待执行后评估影响。"}</p>
-                <p className="mt-3 text-white/45">责任角色：{item.ownerRole}</p>
+              <Triad title={adminCopy.recommendations.impact}>
+                <p>{item.expectedImpact || adminCopy.recommendations.noImpact}</p>
+                <p className="mt-3 text-white/45">{adminCopy.recommendations.owner} {adminLabel(adminCopy.common.roles, item.ownerRole)}</p>
               </Triad>
             </div>
 
@@ -161,7 +162,7 @@ export function RecommendationReviewPanel({
                   type="button"
                 >
                   <Check aria-hidden="true" className="h-4 w-4" />
-                  审核通过
+                  {adminCopy.tasks.approveReview}
                 </button>
                 <button
                   className="inline-flex h-9 items-center gap-2 rounded-full bg-white/5 px-4 text-sm font-bold text-white/70 transition hover:bg-red-400/15 hover:text-red-200 disabled:opacity-45"
@@ -170,7 +171,7 @@ export function RecommendationReviewPanel({
                   type="button"
                 >
                   <X aria-hidden="true" className="h-4 w-4" />
-                  驳回
+                  {adminCopy.recommendations.reject}
                 </button>
               </div>
             ) : null}
@@ -198,22 +199,22 @@ function readActionSteps(value: unknown) {
     if (typeof entry !== "object" || entry === null) return String(entry)
     const record = entry as Record<string, unknown>
     return String(
-      record.action ?? record.title ?? record.description ?? "执行建议动作",
+      record.action ?? record.title ?? record.description ?? adminCopy.recommendations.fallback,
     )
   })
 }
 
 function recommendationTypeLabel(type: string) {
   const labels: Record<string, string> = {
-    weather_plan: "气象计划",
-    crowd_diversion: "客流疏导",
-    inventory_alert: "库存提醒",
-    maintenance: "设施维护",
-    adoption_deadline_risk: "认养截止风险",
-    adoption_unclaimed_task: "认养任务待接取",
-    adoption_evidence_incomplete: "养护照片或说明不完整",
-    adoption_weather_delay: "天气延误风险",
-    adoption_repeated_exception: "养护任务重复异常",
+    weather_plan: adminCopy.recommendations.weather,
+    crowd_diversion: adminCopy.recommendations.crowd,
+    inventory_alert: adminCopy.recommendations.inventory,
+    maintenance: adminCopy.recommendations.maintenance,
+    adoption_deadline_risk: adminCopy.recommendations.deadline,
+    adoption_unclaimed_task: adminCopy.recommendations.unclaimed,
+    adoption_evidence_incomplete: adminCopy.recommendations.incomplete,
+    adoption_weather_delay: adminCopy.recommendations.delay,
+    adoption_repeated_exception: adminCopy.recommendations.repeat,
   }
   return labels[type] ?? type
 }

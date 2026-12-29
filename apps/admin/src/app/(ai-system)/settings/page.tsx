@@ -11,11 +11,7 @@ const envItems = [
 
 export default function SettingsPage() {
   return (
-    <AdminPageShell
-      description="集中查看后台 API、数据库和运行环境配置状态。"
-      eyebrow={adminCopy.shell.subtitle}
-      title={adminCopy.settings.title}
-    >
+    <AdminPageShell title={adminCopy.settings.title}>
       <AdminPanel>
         <h2 className="text-lg font-extrabold">{adminCopy.settings.apiBase}</h2>
         <p className="mt-3 rounded-md bg-rice p-3 text-sm font-bold text-ink/70">{adminApiBase}</p>
@@ -32,10 +28,6 @@ export default function SettingsPage() {
               </span>
             </div>
           ))}
-          <div className="flex items-center justify-between rounded-md bg-rice p-3 text-sm font-bold">
-            <span>{adminCopy.settings.dbStatus}</span>
-            <span className="text-moss">{adminCopy.settings.dbConnected}</span>
-          </div>
         </div>
       </AdminPanel>
     </AdminPageShell>

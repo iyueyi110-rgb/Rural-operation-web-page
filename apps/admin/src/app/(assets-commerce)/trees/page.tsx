@@ -15,7 +15,7 @@ import {
   fetchAdminApi,
   fetchWithTimeout,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface CareLog {
   id: string
@@ -48,16 +48,22 @@ export default function TreesAdminPage() {
   const [logContent, setLogContent] = useState("")
   const [logType, setLogType] = useState("watering")
   const [isLoading, setIsLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [message, setMessage] = useState("")
 
   const loadTrees = useCallback(async () => {
     setIsLoading(true)
-    const response = await fetchWithTimeout(`${adminApiBase}/trees`)
-    const payload = (await response.json()) as { data: TreeRow[] }
-    setTrees(payload.data)
-    setSelected((current) => current ?? payload.data[0] ?? null)
-    setIsLoading(false)
+    setLoadFailed(false)
+    try {
+      const { data } = await fetchAdminApi<{ data: TreeRow[] }>("/trees")
+      setTrees(data)
+      setSelected((current) => current ?? data[0] ?? null)
+    } catch {
+      setLoadFailed(true)
+    } finally {
+      setIsLoading(false)
+    }
   }, [])
 
   useEffect(() => {
@@ -87,17 +93,17 @@ export default function TreesAdminPage() {
           adoptStatus: selected.adoptStatus,
         }),
       })
-      setMessage("树档案已保存，认养人重新打开页面后可看到更新。")
+      setMessage(adminCopy.trees.saved)
       await loadTrees()
     } catch {
-      setMessage("树档案没有保存成功，请检查网络后重新保存。")
+      setMessage(adminCopy.trees.failed)
     }
   }
 
   async function addCareLog() {
     if (!selected) return
     if (!logContent.trim()) {
-      setMessage("请先填写本次养护内容，再添加养护记录。")
+      setMessage(adminCopy.trees.required)
       return
     }
     try {
@@ -109,10 +115,10 @@ export default function TreesAdminPage() {
           operator: "运营后台",
         }),
       })
-      setMessage("养护记录已添加，认养人可以在树档案中查看。")
+      setMessage(adminCopy.trees.added)
       await loadTrees()
     } catch {
-      setMessage("养护记录没有添加成功，请检查内容和网络后重试。")
+      setMessage(adminCopy.trees.addFailed)
     }
   }
 
@@ -130,7 +136,7 @@ export default function TreesAdminPage() {
     })
 
     if (!uploadResponse.ok) {
-      setMessage("成长照片上传失败，请检查网络和图片格式后重新选择。")
+      setMessage(adminCopy.trees.photoFailed)
       setIsUploading(false)
       return
     }
@@ -140,7 +146,7 @@ export default function TreesAdminPage() {
     }
     const imageUrl = uploadPayload.data?.url
     if (!imageUrl) {
-      setMessage("上传结果中没有图片地址，请重新选择照片上传。")
+      setMessage(adminCopy.trees.missingUrl)
       setIsUploading(false)
       return
     }
@@ -156,10 +162,10 @@ export default function TreesAdminPage() {
           adoptStatus: selected.adoptStatus,
         }),
       })
-      setMessage("成长照片已添加到树档案。")
+      setMessage(adminCopy.trees.photoSaved)
       await loadTrees()
     } catch {
-      setMessage("照片已上传，但树档案没有更新成功，请重新保存档案。")
+      setMessage(adminCopy.trees.photoPartial)
     } finally {
       setIsUploading(false)
     }
@@ -167,11 +173,19 @@ export default function TreesAdminPage() {
 
   const columns = useMemo<Array<TableColumn<TreeRow>>>(
     () => [
-      { key: "treeCode", label: "编号" },
-      { key: "species", label: "树种" },
-      { key: "age", label: "树龄" },
-      { key: "healthStatus", label: "健康" },
-      { key: "adoptStatus", label: "认养" },
+      { key: "treeCode", label: adminCopy.trees.code },
+      { key: "species", label: adminCopy.trees.species },
+      { key: "age", label: adminCopy.trees.age },
+      {
+        key: "healthStatus",
+        label: adminCopy.trees.health,
+        render: (value) => adminLabel(adminCopy.trees.conditions, value),
+      },
+      {
+        key: "adoptStatus",
+        label: adminCopy.trees.adoption,
+        render: (value) => adminLabel(adminCopy.trees.availability, value),
+      },
     ],
     [],
   )
@@ -179,12 +193,7 @@ export default function TreesAdminPage() {
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm font-bold text-water">
-          {adminCopy.shell.subtitle}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">
-          {adminCopy.trees.title}
-        </h1>
+        <h1 className="text-2xl font-extrabold">{adminCopy.trees.title}</h1>
       </header>
 
       {message ? (
@@ -193,137 +202,154 @@ export default function TreesAdminPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
-        <AdminDataTable
-          columns={columns}
-          emptyLabel={adminCopy.trees.noData}
-          isLoading={isLoading}
-          onRowClick={(row) => setSelected(row)}
-          rows={trees}
-          selectedId={selected?.id}
-        />
+      {loadFailed ? (
+        <div role="alert" className="font-semibold text-lychee">
+          {adminCopy.common.error}
+        </div>
+      ) : null}
+      {!loadFailed || trees.length > 0 ? (
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
+          <AdminDataTable
+            columns={columns}
+            emptyLabel={adminCopy.trees.noData}
+            isLoading={isLoading}
+            onRowClick={(row) => setSelected(row)}
+            rows={trees}
+            selectedId={selected?.id}
+          />
 
-        <aside className="rounded-lg border border-stone bg-white p-5 shadow-soft">
-          {selected ? (
-            <div className="grid gap-4">
-              <div>
-                <p className="text-sm font-bold text-water">
-                  {adminCopy.trees.detail}
-                </p>
-                <h2 className="mt-1 text-xl font-extrabold">
-                  {selected.treeCode}
-                </h2>
-              </div>
-              <fieldset
-                className="m-0 grid min-w-0 gap-4 border-0 p-0"
-                {...adminWriteControlProps(canWrite)}
-              >
-                <label className="grid gap-2 text-sm font-bold">
-                  山火记忆
-                  <textarea
-                    className="min-h-28 rounded-md border border-stone bg-rice p-3 font-semibold"
-                    onChange={(event) => setFireMemory(event.target.value)}
-                    value={fireMemory}
-                  />
-                </label>
-                <label className="grid gap-2 text-sm font-bold">
-                  新梢记录
-                  <textarea
-                    className="min-h-28 rounded-md border border-stone bg-rice p-3 font-semibold"
-                    onChange={(event) => setNewShootsRecord(event.target.value)}
-                    value={newShootsRecord}
-                  />
-                </label>
-                <label className="grid gap-2 text-sm font-bold">
-                  图片 URL 列表
-                  <textarea
-                    className="min-h-20 rounded-md border border-stone bg-rice p-3 font-mono text-xs"
-                    onChange={(event) =>
-                      setGrowthPhotosText(event.target.value)
-                    }
-                    value={growthPhotosText}
-                  />
-                </label>
-                <label className="grid gap-2 text-sm font-bold">
-                  上传成长照片
-                  <input
-                    accept="image/jpeg,image/png,image/webp"
-                    className="rounded-md border border-stone bg-rice p-3 text-sm"
-                    {...adminWriteControlProps(canWrite, isUploading)}
-                    onChange={(event) => {
-                      void uploadGrowthPhoto(event.target.files?.[0] ?? null)
-                      event.currentTarget.value = ""
-                    }}
-                    type="file"
-                  />
-                </label>
-                <button
-                  className="h-11 rounded-full bg-ink px-5 text-sm font-bold text-white"
-                  {...adminWriteControlProps(canWrite, isUploading)}
-                  onClick={saveTree}
-                  type="button"
-                >
-                  {isUploading ? "上传中..." : adminCopy.trees.save}
-                </button>
-              </fieldset>
-
-              <div className="border-t border-stone pt-4">
-                <p className="text-sm font-bold text-water">
-                  {adminCopy.trees.careLogs}
-                </p>
+          <aside className="rounded-lg border border-stone bg-white p-5 shadow-soft">
+            {selected ? (
+              <div className="grid gap-4">
+                <div>
+                  <p className="text-sm font-bold text-water">
+                    {adminCopy.trees.detail}
+                  </p>
+                  <h2 className="mt-1 text-xl font-extrabold">
+                    {selected.treeCode}
+                  </h2>
+                </div>
                 <fieldset
-                  className="m-0 min-w-0 border-0 p-0"
+                  className="m-0 grid min-w-0 gap-4 border-0 p-0"
                   {...adminWriteControlProps(canWrite)}
                 >
-                  <select
-                    className="mt-3 h-10 w-full rounded-md border border-stone bg-rice px-3"
-                    onChange={(event) => setLogType(event.target.value)}
-                    value={logType}
-                  >
-                    <option value="watering">浇灌</option>
-                    <option value="pruning">修剪</option>
-                    <option value="fertilizing">施肥</option>
-                    <option value="pest_control">病虫害</option>
-                    <option value="photo">照片</option>
-                    <option value="harvest">采摘</option>
-                  </select>
-                  <textarea
-                    className="mt-3 min-h-20 w-full rounded-md border border-stone bg-rice p-3 text-sm font-semibold"
-                    onChange={(event) => setLogContent(event.target.value)}
-                    value={logContent}
-                  />
+                  <label className="grid gap-2 text-sm font-bold">
+                    {adminCopy.trees.fire}
+                    <textarea
+                      className="min-h-28 rounded-md border border-stone bg-rice p-3 font-semibold"
+                      onChange={(event) => setFireMemory(event.target.value)}
+                      value={fireMemory}
+                    />
+                  </label>
+                  <label className="grid gap-2 text-sm font-bold">
+                    {adminCopy.trees.shoots}
+                    <textarea
+                      className="min-h-28 rounded-md border border-stone bg-rice p-3 font-semibold"
+                      onChange={(event) =>
+                        setNewShootsRecord(event.target.value)
+                      }
+                      value={newShootsRecord}
+                    />
+                  </label>
+                  <label className="grid gap-2 text-sm font-bold">
+                    {adminCopy.trees.links}
+                    <textarea
+                      className="min-h-20 rounded-md border border-stone bg-rice p-3 font-mono text-xs"
+                      onChange={(event) =>
+                        setGrowthPhotosText(event.target.value)
+                      }
+                      value={growthPhotosText}
+                    />
+                  </label>
+                  <label className="grid gap-2 text-sm font-bold">
+                    {adminCopy.trees.upload}
+                    <input
+                      accept="image/jpeg,image/png,image/webp"
+                      className="rounded-md border border-stone bg-rice p-3 text-sm"
+                      {...adminWriteControlProps(canWrite, isUploading)}
+                      onChange={(event) => {
+                        void uploadGrowthPhoto(event.target.files?.[0] ?? null)
+                        event.currentTarget.value = ""
+                      }}
+                      type="file"
+                    />
+                  </label>
                   <button
-                    className="mt-3 h-10 w-full rounded-full bg-moss px-5 text-sm font-bold text-white"
-                    {...adminWriteControlProps(canWrite)}
-                    onClick={addCareLog}
+                    className="h-11 rounded-full bg-ink px-5 text-sm font-bold text-white"
+                    {...adminWriteControlProps(canWrite, isUploading)}
+                    onClick={saveTree}
                     type="button"
                   >
-                    {adminCopy.trees.addLog}
+                    {isUploading
+                      ? adminCopy.trees.uploading
+                      : adminCopy.trees.save}
                   </button>
                 </fieldset>
-                <div className="mt-4 grid gap-3">
-                  {selected.careLogs.map((log) => (
-                    <article
-                      className="rounded-md bg-rice p-3 text-sm"
-                      key={log.id}
+
+                <div className="border-t border-stone pt-4">
+                  <p className="text-sm font-bold text-water">
+                    {adminCopy.trees.careLogs}
+                  </p>
+                  <fieldset
+                    className="m-0 min-w-0 border-0 p-0"
+                    {...adminWriteControlProps(canWrite)}
+                  >
+                    <select
+                      className="mt-3 h-10 w-full rounded-md border border-stone bg-rice px-3"
+                      onChange={(event) => setLogType(event.target.value)}
+                      value={logType}
                     >
-                      <div className="font-bold">{log.logType}</div>
-                      <p className="mt-1 text-ink/62">{log.content}</p>
-                      <div className="mt-1 text-xs text-ink/46">
-                        {new Date(log.createdAt).toLocaleString()}
-                      </div>
-                    </article>
-                  ))}
+                      <option value="watering">
+                        {adminCopy.trees.watering}
+                      </option>
+                      <option value="pruning">{adminCopy.trees.pruning}</option>
+                      <option value="fertilizing">
+                        {adminCopy.trees.fertilizing}
+                      </option>
+                      <option value="pest_control">
+                        {adminCopy.trees.pest}
+                      </option>
+                      <option value="photo">{adminCopy.trees.photo}</option>
+                      <option value="harvest">{adminCopy.trees.picking}</option>
+                    </select>
+                    <textarea
+                      className="mt-3 min-h-20 w-full rounded-md border border-stone bg-rice p-3 text-sm font-semibold"
+                      onChange={(event) => setLogContent(event.target.value)}
+                      value={logContent}
+                    />
+                    <button
+                      className="mt-3 h-10 w-full rounded-full bg-moss px-5 text-sm font-bold text-white"
+                      {...adminWriteControlProps(canWrite)}
+                      onClick={addCareLog}
+                      type="button"
+                    >
+                      {adminCopy.trees.addLog}
+                    </button>
+                  </fieldset>
+                  <div className="mt-4 grid gap-3">
+                    {selected.careLogs.map((log) => (
+                      <article
+                        className="rounded-md bg-rice p-3 text-sm"
+                        key={log.id}
+                      >
+                        <div className="font-bold">{log.logType}</div>
+                        <p className="mt-1 text-ink/62">{log.content}</p>
+                        <div className="mt-1 text-xs text-ink/46">
+                          {new Date(log.createdAt).toLocaleString()}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <p className="text-sm font-semibold text-ink/54">
-              {adminCopy.common.noSelection}
-            </p>
-          )}
-        </aside>
-      </div>
+            ) : (
+              <p className="text-sm font-semibold text-ink/54">
+                {adminCopy.common.noSelection}
+              </p>
+            )}
+          </aside>
+        </div>
+      ) : null}
     </div>
   )
 }

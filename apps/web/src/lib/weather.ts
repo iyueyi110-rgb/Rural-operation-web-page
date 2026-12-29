@@ -14,7 +14,7 @@ const weatherConditionCache = new Map<string, WeatherCondition>()
 export async function getWeatherSummary(): Promise<WeatherSummary> {
   const fallback: WeatherSummary = {
     temperature: "--℃",
-    summary: "天气服务待配置：请设置 QWEATHER_API_KEY 后通过 /api/v1/weather 代理读取实时天气。",
+    summary: "暂无天气数据",
     source: "configuration-required",
     updatedAt: new Date().toISOString(),
   }

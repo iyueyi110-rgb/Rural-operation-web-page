@@ -1,10 +1,10 @@
 "use client"
 
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 import type { ReactNode } from "react"
 import { AlertTriangle, Building2, Hammer, Leaf, MapPin, Route, Sparkles } from "lucide-react"
 
 import {
-  getDimensionLabel,
   getInterventionLabel,
   getRealmLabel,
   type RenovationDiagramNode,
@@ -29,13 +29,12 @@ export function RenovationSpatialDiagram({
     <div className="grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-extrabold text-ink">空间改造示意图</h2>
-          <p className="mt-1 text-xs font-semibold leading-5 text-ink/54">节点 / 诊断 / 干预类型 / 预期效果</p>
+          <h2 className="text-base font-extrabold text-ink">{adminCopy.renovation.diagram}</h2>
         </div>
         <div className="flex flex-wrap gap-2">
-          <LegendItem className="bg-moss" label="保留改造" />
-          <LegendItem className="bg-clay" label="拆除重建" />
-          <LegendItem className="bg-water" label="新建/生态" />
+          <LegendItem className="bg-moss" label={adminCopy.renovation.retain} />
+          <LegendItem className="bg-clay" label={adminCopy.renovation.rebuild} />
+          <LegendItem className="bg-water" label={adminCopy.renovation.newOrGreen} />
         </div>
       </div>
 
@@ -49,13 +48,13 @@ export function RenovationSpatialDiagram({
               <section className="rounded-lg border border-line bg-rice/70 p-3" key={realm}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="text-xs font-extrabold text-ink/70">{getRealmLabel(realm)}</div>
-                  <div className="text-[11px] font-bold text-ink/42">{realmNodes.length} 个节点</div>
+                  <div className="text-[11px] font-bold text-ink/42">{realmNodes.length} {adminCopy.renovation.nodeCount}</div>
                 </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {realmNodes.map((node) => {
                     const photo = getRenovationDemoPhoto(node.slug)
                     const photoUrl = node.photoUrl ?? photo?.url
-                    const photoAlt = node.photoAlt ?? photo?.alt ?? "空间改造节点示意照片"
+                    const photoAlt = node.photoAlt ?? photo?.alt ?? adminCopy.renovation.nodePhoto
 
                     return (
                       <button
@@ -83,14 +82,14 @@ export function RenovationSpatialDiagram({
                           <div className="truncate text-sm font-extrabold text-ink">{node.label}</div>
                           <div className="mt-1 flex flex-wrap gap-1.5">
                             <Tag>{getInterventionLabel(node.interventionType)}</Tag>
-                            <Tag>{node.priority}</Tag>
-                            <Tag>{node.status}</Tag>
+                            <Tag>{adminLabel(adminCopy.common.priority, node.priority)}</Tag>
+                            <Tag>{adminLabel(adminCopy.renovation.states, node.status)}</Tag>
                           </div>
                         </div>
                         <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-2 px-1 text-[11px] font-bold text-ink/44">
-                          <span>诊断</span>
+                          <span>{adminCopy.renovation.diagnosis}</span>
                           <span className="h-px bg-line" />
-                          <span>{node.strategyCount} 条策略</span>
+                          <span>{node.strategyCount} {adminCopy.renovation.strategyCount}</span>
                         </div>
                       </button>
                     )
@@ -102,26 +101,24 @@ export function RenovationSpatialDiagram({
         </div>
       ) : (
         <div className="rounded-lg border border-dashed border-line bg-rice/70 p-6 text-sm font-semibold text-ink/54">
-          暂无可绘制的空间改造节点。生成策略后将自动形成示意图。
+          {adminCopy.renovation.noNodes}
         </div>
       )}
 
-      <div className="rounded-lg border border-line bg-canopy p-4 text-white">
-        <div className="flex items-center gap-2 text-sm font-extrabold">
-          <Route className="h-4 w-4" />
-          当前节点链路
-        </div>
-        {selectedNode ? (
-          <div className="mt-3 grid gap-2 text-xs font-semibold text-white/74">
-            <FlowStep icon={<MapPin className="h-3.5 w-3.5" />} label="空间节点" value={selectedNode.label} />
-            <FlowStep icon={<AlertTriangle className="h-3.5 w-3.5" />} label="优先级" value={selectedNode.priority} />
-            <FlowStep icon={<Hammer className="h-3.5 w-3.5" />} label="干预类型" value={getInterventionLabel(selectedNode.interventionType)} />
-            <FlowStep icon={<Sparkles className="h-3.5 w-3.5" />} label="策略数量" value={`${selectedNode.strategyCount} 条`} />
+      {selectedNode ? (
+        <div className="rounded-lg border border-line bg-canopy p-4 text-white">
+          <div className="flex items-center gap-2 text-sm font-extrabold">
+            <Route className="h-4 w-4" />
+            {adminCopy.renovation.selected}
           </div>
-        ) : (
-          <p className="mt-3 text-xs font-semibold text-white/64">选择节点后查看诊断链路。</p>
-        )}
-      </div>
+          <div className="mt-3 grid gap-2 text-xs font-semibold text-white/74">
+            <FlowStep icon={<MapPin className="h-3.5 w-3.5" />} label={adminCopy.nodes.title} value={selectedNode.label} />
+            <FlowStep icon={<AlertTriangle className="h-3.5 w-3.5" />} label={adminCopy.renovation.priority} value={adminLabel(adminCopy.common.priority, selectedNode.priority)} />
+            <FlowStep icon={<Hammer className="h-3.5 w-3.5" />} label={adminCopy.renovation.intervention} value={getInterventionLabel(selectedNode.interventionType)} />
+            <FlowStep icon={<Sparkles className="h-3.5 w-3.5" />} label={adminCopy.renovation.count} value={`${selectedNode.strategyCount} 条`} />
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -131,22 +128,23 @@ export function RenovationStrategyMiniDiagram({ strategy }: { strategy: Renovati
     <div className="rounded-xl border border-line bg-surface p-5 shadow-soft">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-extrabold text-ink">单节点改造示意</h2>
-          <p className="mt-1 text-sm leading-6 text-ink/58">现状、干预方式、新旧关系和预期效果的快速对照。</p>
+          <h2 className="text-base font-extrabold text-ink">{adminCopy.renovation.mini}</h2>
         </div>
         <NodeMarker interventionType={strategy.interventionType ?? "renovation"} priority={strategy.priority} />
       </div>
       <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
-        <MiniStep icon={<Building2 className="h-4 w-4" />} label="现状节点" value={strategy.node?.nameKey ?? strategy.node?.slug ?? strategy.nodeId} />
+        <MiniStep icon={<Building2 className="h-4 w-4" />} label={adminCopy.renovation.existing} value={strategy.node?.nameKey ?? strategy.node?.slug ?? strategy.nodeId} />
         <Arrow />
-        <MiniStep icon={<Hammer className="h-4 w-4" />} label="干预类型" value={getInterventionLabel(strategy.interventionType)} />
+        <MiniStep icon={<Hammer className="h-4 w-4" />} label={adminCopy.renovation.intervention} value={getInterventionLabel(strategy.interventionType)} />
         <Arrow />
-        <MiniStep icon={<Sparkles className="h-4 w-4" />} label="预期效果" value={strategy.expectedImpact ?? "待评估"} />
+        <MiniStep icon={<Sparkles className="h-4 w-4" />} label={adminCopy.renovation.impact} value={strategy.expectedImpact ?? adminCopy.renovation.pending} />
       </div>
-      <div className="mt-4 rounded-lg bg-rice p-3 text-sm leading-6 text-ink/62">
-        <span className="font-extrabold text-ink">新旧关系：</span>
-        {strategy.oldNewRelationship ?? "暂无新旧关系描述。"}
-      </div>
+      {strategy.oldNewRelationship ? (
+        <div className="mt-4 rounded-lg bg-rice p-3 text-sm leading-6 text-ink/62">
+          <span className="mr-2 font-extrabold text-ink">{adminCopy.renovation.relationship}</span>
+          {strategy.oldNewRelationship}
+        </div>
+      ) : null}
     </div>
   )
 }

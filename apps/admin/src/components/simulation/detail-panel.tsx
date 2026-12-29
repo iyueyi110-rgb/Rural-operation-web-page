@@ -1,3 +1,4 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import { asRecord, displayDate } from "@admin/lib/simulation-admin"
 import {
   CompactStat,
@@ -41,8 +42,8 @@ export function DetailPanel({
   if (!run)
     return (
       <EmptyPanel
-        title="未选择模拟运行"
-        detail="从模拟运行列表选择一个版本，查看状态、漏斗、事件和 Bad Case。"
+        title={adminCopy.simulation.noRun}
+        detail={adminCopy.simulation.selectHint}
       />
     )
   const evidence = buildEvidenceCheckSummary(run)
@@ -55,40 +56,37 @@ export function DetailPanel({
             <StatusBadge status={run.status} />
           </div>
           <h2 className="mt-3 text-xl font-extrabold">
-            模拟运行 {run.simulationRunId ?? run.id}
+            {adminCopy.simulation.record} {run.simulationRunId ?? run.id}
           </h2>
-          <p className="mt-1 font-mono text-xs text-ink/42">
-            worldHash {run.worldHash ?? "—"}
+          <p className="mt-1 break-all font-mono text-xs text-ink/42">
+            {adminCopy.simulation.worldHash} {run.worldHash ?? "—"}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <CompactStat
-            label="模拟场景"
+            label={adminCopy.simulation.scenes}
             value={scenarioLabel(scenarioOf(run))}
           />
           <CompactStat
-            label="模拟种子"
+            label={adminCopy.simulation.seed}
             value={String(run.seed ?? run.config?.seed ?? "—")}
           />
           <CompactStat
-            label="模拟规则修订"
-            value={run.policyRevision ?? "初版"}
+            label={adminCopy.simulation.revision}
+            value={run.policyRevision ?? adminCopy.simulation.initial}
           />
-          <CompactStat label="模拟 Bad Case" value={String(badCases.length)} />
+          <CompactStat label={adminCopy.simulation.badCases} value={String(badCases.length)} />
         </div>
       </section>
       <div className="grid gap-5 xl:grid-cols-[0.85fr_1.15fr]">
         <ChartPanel
-          title="模拟任务状态分布"
-          description="任务在离散事件状态机中的最终分布"
+          title={adminCopy.simulation.distribution}
         >
           <BarList values={statusDistribution(run)} />
         </ChartPanel>
         <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
           <SectionHeading
-            eyebrow="过程转化"
-            title="四个模拟漏斗"
-            description="任务领取、记录提交、审核和权益处理使用同一事件口径。"
+            title={adminCopy.simulation.funnel}
           />
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {runFunnels(run).map((funnel) => (
@@ -102,8 +100,8 @@ export function DetailPanel({
         <EvidenceCheckPanel summary={evidence} />
       </div>
       <ChartPanel
-        title="模拟统一指标"
-        description="分母为 0 时显示 —；指标保留分子、分母与定义。"
+        title={adminCopy.simulation.metric}
+        description={adminCopy.simulation.noDenominator}
       >
         <MetricGrid metrics={metrics} />
       </ChartPanel>
@@ -119,40 +117,38 @@ function SimulationConfigPanel({ run }: { run: SimulationRun }) {
   const config = asRecord(run.config)
   const taskRange = asRecord(config.tasksPerAdoption)
   const values: Array<[string, unknown]> = [
-    ["模拟种子", run.seed ?? config.seed],
+    [adminCopy.simulation.seed, run.seed ?? config.seed],
     [
-      "模拟统计窗口",
+      adminCopy.simulation.days,
       config.durationDays ? `${config.durationDays} 天` : undefined,
     ],
-    ["模拟认养订单", config.adoptionCount],
-    ["模拟果树", config.treeCount],
-    ["模拟村民", config.villagerCount],
-    ["模拟审核员", config.reviewerCount],
+    [adminCopy.simulation.orders, config.adoptionCount],
+    [adminCopy.simulation.trees, config.treeCount],
+    [adminCopy.simulation.villagers, config.villagerCount],
+    [adminCopy.simulation.reviewers, config.reviewerCount],
     [
-      "模拟每单任务",
+      adminCopy.simulation.tasksPerOrder,
       `${taskRange.min ?? config.minTasksPerAdoption ?? "—"}–${taskRange.max ?? config.maxTasksPerAdoption ?? "—"}`,
     ],
     [
-      "模拟场景",
+      adminCopy.simulation.scenes,
       scenarioLabel(
         String(config.scenario ?? config.scenarioId ?? scenarioOf(run) ?? ""),
       ),
     ],
     [
-      "模拟起始时间",
+      adminCopy.simulation.start,
       config.startAt ? displayDate(String(config.startAt)) : "—",
     ],
     [
-      "模拟天气 / 异常",
-      `${config.weatherEnabled === false ? "关闭" : "开启"} / ${(config.anomalyEnabled ?? config.anomaliesEnabled) === false ? "关闭" : "开启"}`,
+      adminCopy.simulation.weatherAndEvents,
+      `${config.weatherEnabled === false ? adminCopy.simulation.off : adminCopy.simulation.on} / ${(config.anomalyEnabled ?? config.anomaliesEnabled) === false ? adminCopy.simulation.off : adminCopy.simulation.on}`,
     ],
   ]
   return (
     <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
       <SectionHeading
-        eyebrow="运行快照"
-        title="模拟完整配置"
-        description="运行创建后不可变，用于重放和成对归因。"
+        title={adminCopy.simulation.configAll}
       />
       <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-stone bg-stone">
         {values.map(([label, value]) => (
@@ -176,14 +172,13 @@ function EvidenceCheckPanel({
   return (
     <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
       <SectionHeading
-        eyebrow="规则预检"
-        title="基于规则的模拟材料检查"
-        description="不接入真实图像审核；按照片、字段、树号、时间和描述规则确定性检查。"
+        title={adminCopy.simulation.checks}
+        description={adminCopy.simulation.evidenceRules}
       />
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <CompactStat label="模拟通过" value={String(summary.passed)} />
-        <CompactStat label="模拟失败" value={String(summary.failed)} />
-        <CompactStat label="模拟待检查" value={String(summary.pending)} />
+        <CompactStat label={adminCopy.simulation.passed} value={String(summary.passed)} />
+        <CompactStat label={adminCopy.simulation.failed} value={String(summary.failed)} />
+        <CompactStat label={adminCopy.simulation.pendingCheck} value={String(summary.pending)} />
       </div>
       <div className="mt-4 max-h-48 overflow-auto rounded-lg border border-stone">
         {summary.items.map((item, index) => (
@@ -198,16 +193,16 @@ function EvidenceCheckPanel({
               className={`rounded-full px-2 py-1 font-extrabold ${item.precheckPassed === true ? "bg-moss/10 text-moss" : item.precheckPassed === false ? "bg-lychee/10 text-lychee" : "bg-ink/5 text-ink/45"}`}
             >
               {item.precheckPassed === true
-                ? "模拟通过"
+                ? adminCopy.simulation.passed
                 : item.precheckPassed === false
-                  ? "模拟失败"
-                  : "模拟待检查"}
+                  ? adminCopy.simulation.failed
+                  : adminCopy.simulation.pendingCheck}
             </span>
           </div>
         ))}
         {!summary.items.length ? (
           <p className="p-5 text-center text-xs font-bold text-ink/42">
-            还没有模拟提交记录。请先选择一次包含提交事件的模拟运行。
+            {adminCopy.simulation.noEvidence}
           </p>
         ) : null}
       </div>
@@ -219,7 +214,7 @@ function MetricGrid({ metrics }: { metrics: SimulationMetric[] }) {
   if (!metrics.length)
     return (
       <div className="mt-4 rounded-lg bg-rice p-8 text-center text-sm font-bold text-ink/42">
-        当前接口未返回模拟指标。
+        {adminCopy.simulation.noMetrics}
       </div>
     )
   return (
@@ -244,7 +239,7 @@ function MetricGrid({ metrics }: { metrics: SimulationMetric[] }) {
             </div>
             <div className="mt-2 text-[11px] font-semibold text-ink/42">
               {metric.numerator ?? "—"} / {metric.denominator ?? "—"} ·{" "}
-              {metric.definition ?? "统一模拟事件口径"}
+              {metric.definition ?? adminCopy.simulation.defaultDefinition}
             </div>
           </div>
         )
@@ -262,13 +257,13 @@ function TimelinePanel({
   return (
     <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
       <div className="flex items-center justify-between">
-        <SectionHeading eyebrow="时间序列" title="模拟事件时间线" compact />
+        <SectionHeading title={adminCopy.simulation.timeline} compact />
         <button
           className="text-xs font-extrabold text-water"
           onClick={onMore}
           type="button"
         >
-          查看全部
+          {adminCopy.simulation.more}
         </button>
       </div>
       <div className="mt-4 grid gap-0">
@@ -282,18 +277,18 @@ function TimelinePanel({
               <div className="text-sm font-extrabold">
                 {eventTypeLabels[event.eventType ?? ""] ??
                   event.eventType ??
-                  "模拟事件"}
+                  adminCopy.simulation.event}
               </div>
               <div className="mt-1 text-xs font-semibold text-ink/42">
                 {displayDate(event.occurredAt ?? event.timestamp)} ·{" "}
-                {event.taskId ?? event.adoptionId ?? event.actorId ?? "运行级"}
+                {event.taskId ?? event.adoptionId ?? event.actorId ?? adminCopy.simulation.runLevel}
               </div>
             </div>
           </div>
         ))}
         {!events.length ? (
           <p className="rounded-lg bg-rice p-5 text-center text-sm font-bold text-ink/42">
-            打开详情时将加载模拟事件。
+            {adminCopy.simulation.noTimeline}
           </p>
         ) : null}
       </div>
@@ -310,13 +305,13 @@ function BadCaseSummary({
   return (
     <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
       <div className="flex items-center justify-between">
-        <SectionHeading eyebrow="异常证据" title="模拟 Bad Case" compact />
+        <SectionHeading title={adminCopy.simulation.badCases} compact />
         <button
           className="text-xs font-extrabold text-water"
           onClick={onMore}
           type="button"
         >
-          进入复盘
+          {adminCopy.simulation.openReview}
         </button>
       </div>
       <div className="mt-4 grid gap-2">
@@ -338,7 +333,7 @@ function BadCaseSummary({
         ))}
         {!badCases.length ? (
           <p className="rounded-lg bg-rice p-5 text-center text-sm font-bold text-ink/42">
-            当前模拟运行未加载 Bad Case。
+            {adminCopy.simulation.noBadCases}
           </p>
         ) : null}
       </div>
@@ -367,7 +362,7 @@ function BarList({ values }: { values: Record<string, number> }) {
     </div>
   ) : (
     <p className="mt-4 rounded-lg bg-rice p-8 text-center text-sm font-bold text-ink/42">
-      当前接口未返回模拟状态分布
+      {adminCopy.simulation.noDistribution}
     </p>
   )
 }
@@ -408,13 +403,12 @@ function ChartPanel({
   title,
 }: {
   children: React.ReactNode
-  description: string
+  description?: string
   title: string
 }) {
   return (
     <section className="rounded-xl border border-stone bg-white p-5 shadow-soft">
       <SectionHeading
-        eyebrow="事件口径"
         title={title}
         description={description}
       />

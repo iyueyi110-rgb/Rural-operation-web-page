@@ -1,3 +1,4 @@
+import { adminCopy } from "@admin/lib/admin-copy"
 import { CircleAlert, ClipboardCheck, GitCompareArrows } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -13,23 +14,16 @@ export const tdClass = "px-5 py-4"
 export function SectionHeading({
   compact = false,
   description,
-  eyebrow,
   title,
 }: {
   compact?: boolean
   description?: string
-  eyebrow?: string
   title: string
 }) {
   return (
     <div>
-      {eyebrow ? (
-        <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-water">
-          {eyebrow}
-        </div>
-      ) : null}
       <h2
-        className={`${eyebrow ? "mt-1" : ""} ${compact ? "text-base" : "text-lg"} font-extrabold tracking-tight`}
+        className={`${compact ? "text-base" : "text-lg"} font-extrabold tracking-tight`}
       >
         {title}
       </h2>
@@ -126,19 +120,19 @@ export function PolicyBadge({ version }: { version: PolicyVersion }) {
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold ${version === "V1" ? "bg-water/12 text-water" : "bg-ink/8 text-ink/60"}`}
     >
-      模拟 {version}
+      {version}
     </span>
   )
 }
 export function StatusBadge({ status }: { status?: string }) {
   const normalized = status?.toLowerCase() ?? "unknown"
   const label: Record<string, string> = {
-    pending: "排队中",
-    queued: "排队中",
-    running: "运行中",
-    completed: "已完成",
-    failed: "失败",
-    archived: "已归档",
+    pending: adminCopy.simulation.queued,
+    queued: adminCopy.simulation.queued,
+    running: adminCopy.simulation.running,
+    completed: adminCopy.common.completed,
+    failed: adminCopy.simulation.failedStatus,
+    archived: adminCopy.simulation.archivedStatus,
   }
   const tone =
     normalized === "completed"
@@ -152,7 +146,7 @@ export function StatusBadge({ status }: { status?: string }) {
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold ${tone}`}
     >
-      模拟{label[normalized] ?? status ?? "未知"}
+      {label[normalized] ?? status ?? adminCopy.simulation.unknown}
     </span>
   )
 }
@@ -168,7 +162,7 @@ export function SeverityBadge({ severity }: { severity?: string }) {
     <span
       className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${classes}`}
     >
-      模拟{severityLabel(value)}
+      {severityLabel(value)}
     </span>
   )
 }

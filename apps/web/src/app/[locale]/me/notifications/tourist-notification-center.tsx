@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 
 import { fetchWithAuth } from "@web/lib/auth-client"
-import { EmptyState, PanelTitle, SegmentedControl, SurfacePanel } from "@web/components/subpage-ui"
+import { EmptyState, SegmentedControl, SurfacePanel } from "@web/components/subpage-ui"
 import type { AppNotification } from "@web/lib/villager-portal"
 
 const categories = ["all", "tree", "activity"] as const
@@ -53,9 +53,7 @@ export function TouristNotificationCenter() {
       <div className="mx-auto max-w-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <PanelTitle>{t("touristNotifications.eyebrow")}</PanelTitle>
-            <h1 className="mt-2 text-3xl font-extrabold">{t("touristNotifications.title")}</h1>
-            <p className="mt-2 text-sm text-ink/58">{t("touristNotifications.body")}</p>
+            <h1 className="text-3xl font-extrabold">{t("touristNotifications.title")}</h1>
           </div>
           <div className="flex gap-2">
             <button aria-label={t("common.refresh")} className="rounded-full border border-line bg-surface p-3 transition hover:bg-rice" onClick={() => void load()} type="button"><RefreshCw className="h-4 w-4" /></button>

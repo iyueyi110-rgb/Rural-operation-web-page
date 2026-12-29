@@ -71,7 +71,7 @@ export default function AnalyticsPage() {
   )
   const columns = useMemo<Array<TableColumn<CrossRow>>>(
     () => [
-      { key: "nodeName", label: "节点" },
+      { key: "nodeName", label: adminCopy.common.node },
       { key: "peopleCount", label: adminCopy.analytics.peopleCount },
       {
         key: "revenue",
@@ -83,24 +83,24 @@ export default function AnalyticsPage() {
         key: "conversionRate",
         label: adminCopy.analytics.conversionRate,
         render: (value) =>
-          value == null ? "无客流" : `${(Number(value) * 100).toFixed(1)}%`,
+          value == null ? adminCopy.analytics.noTraffic : `${(Number(value) * 100).toFixed(1)}%`,
       },
       {
         key: "roi",
         label: adminCopy.analytics.roi,
         render: (value) =>
-          value == null ? "无客流" : `¥${Number(value).toFixed(2)}`,
+          value == null ? adminCopy.analytics.noTraffic : `¥${Number(value).toFixed(2)}`,
       },
     ],
     [],
   )
   const routeColumns = useMemo<Array<TableColumn<RouteRankingRow>>>(
     () => [
-      { key: "routeId", label: "路线" },
-      { key: "generationCount", label: "生成次数" },
+      { key: "routeId", label: adminCopy.analytics.route },
+      { key: "generationCount", label: adminCopy.analytics.times },
       {
         key: "providers",
-        label: "来源",
+        label: adminCopy.common.source,
         render: (value) =>
           Object.entries(value as Record<string, number>)
             .map(([provider, count]) => `${provider}:${count}`)
@@ -111,11 +111,7 @@ export default function AnalyticsPage() {
   )
 
   return (
-    <AdminPageShell
-      description="对照演示客流、消费金额和路线生成记录，查看页面中的指标变化。"
-      eyebrow={adminCopy.shell.subtitle}
-      title={adminCopy.analytics.title}
-    >
+    <AdminPageShell title={adminCopy.analytics.title}>
       <AdminPanel className="grid gap-3 p-4 md:grid-cols-2">
         <input
           className="h-10 rounded-md border border-line bg-rice px-3 outline-none transition focus:border-water focus:bg-white"
@@ -128,13 +124,13 @@ export default function AnalyticsPage() {
           onChange={(event) => setSortKey(event.target.value as SortKey)}
           value={sortKey}
         >
-          <option value="conversionRate">按演示转化率</option>
-          <option value="revenue">按演示金额</option>
-          <option value="peopleCount">按客流</option>
+          <option value="conversionRate">{adminCopy.analytics.conversion}</option>
+          <option value="revenue">{adminCopy.analytics.amount}</option>
+          <option value="peopleCount">{adminCopy.analytics.traffic}</option>
         </select>
       </AdminPanel>
       {isDemo ? (
-        <AdminNotice>客流或消费样本不足，当前指标仅用于降级演示。</AdminNotice>
+        <AdminNotice>{adminCopy.analytics.demo}</AdminNotice>
       ) : null}
       <AdminDataTable
         columns={columns}
@@ -143,11 +139,11 @@ export default function AnalyticsPage() {
         rows={sortedRows}
       />
       <AdminPanel>
-        <h2 className="text-lg font-extrabold">路线生成热度排行</h2>
+        <h2 className="text-lg font-extrabold">{adminCopy.analytics.routes}</h2>
         <div className="mt-4">
           <AdminDataTable
             columns={routeColumns}
-            emptyLabel="还没有路线生成记录。用户生成路线后再刷新页面。"
+            emptyLabel={adminCopy.analytics.noRoutes}
             isLoading={isLoading}
             rows={routeRows}
           />

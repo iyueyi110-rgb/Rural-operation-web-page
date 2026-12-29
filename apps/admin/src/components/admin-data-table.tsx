@@ -23,7 +23,7 @@ export function AdminDataTable<T extends Record<string, unknown>>({
   onRowClick?: (row: T) => void
   selectedId?: string
   isLoading?: boolean
-  emptyLabel?: string
+  emptyLabel?: string | null
 }) {
   const gridTemplateColumns = columns.map(() => "minmax(0,1fr)").join(" ")
 
@@ -32,9 +32,10 @@ export function AdminDataTable<T extends Record<string, unknown>>({
   }
 
   if (rows.length === 0) {
+    if (emptyLabel === null) return null
     return (
       <div className="rounded-xl border border-line bg-surface p-5 text-sm font-semibold text-ink/54 shadow-soft">
-        {emptyLabel ?? adminCopy.common.noSelection}
+        {emptyLabel ?? adminCopy.common.noData}
       </div>
     )
   }

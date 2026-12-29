@@ -8,7 +8,9 @@ import {
   type ReactNode,
 } from "react"
 
-export const ADMIN_WRITE_LOGIN_MESSAGE = "登录管理员后可操作"
+import { adminCopy } from "@admin/lib/admin-copy"
+
+export const ADMIN_WRITE_LOGIN_MESSAGE = adminCopy.shell.writeLoginRequired
 export const ADMIN_SESSION_EXPIRED_EVENT = "zouma:admin-session-expired"
 
 export interface AdminAccessState {

@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { ArrowLeft, Clock, MapPin } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { RouteGenerator } from "./route-generator"
 import { BackButton } from "@web/components/back-button"
 import { VisitorHeaderActions } from "@web/components/visitor-header-actions"
-import { HeroMeta, SubpageHero } from "@web/components/subpage-ui"
+import { SubpageHero } from "@web/components/subpage-ui"
 import { getSiteUrl } from "@web/lib/site-url"
 import type { Locale } from "@web/i18n/routing"
 import { PageHeader, Section } from "@ui/index"
@@ -53,29 +53,10 @@ export default async function RoutesPage({
           />
         }
         icon={<ArrowLeft aria-hidden="true" className="h-4 w-4" />}
-        rightElement={
-          <VisitorHeaderActions
-            locale={params.locale}
-            rightLabel={t("nav.phase")}
-          />
-        }
+        rightElement={<VisitorHeaderActions locale={params.locale} />}
       />
 
-      <SubpageHero
-        body={t("hero.body")}
-        eyebrow={t("hero.eyebrow")}
-        meta={
-          <>
-            <HeroMeta icon={<Clock aria-hidden="true" className="h-3 w-3" />}>
-              {t("hero.summaryTime")}
-            </HeroMeta>
-            <HeroMeta icon={<MapPin aria-hidden="true" className="h-3 w-3" />}>
-              {t("hero.summaryLocation")}
-            </HeroMeta>
-          </>
-        }
-        title={t("hero.title")}
-      />
+      <SubpageHero title={t("hero.title")} />
 
       <Section className="pt-9">
         <RouteGenerator locale={params.locale} />

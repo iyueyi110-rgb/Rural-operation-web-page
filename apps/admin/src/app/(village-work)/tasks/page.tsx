@@ -121,6 +121,7 @@ export default function TasksPage() {
   const [nodes, setNodes] = useState<NodeRow[]>([])
   const [selected, setSelected] = useState<TaskRow | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
   const [message, setMessage] = useState("")
   const [evidence, setEvidence] = useState<EvidenceRow[]>([])
   const [reviewReason, setReviewReason] = useState("")
@@ -141,27 +142,39 @@ export default function TasksPage() {
 
   async function loadData() {
     setIsLoading(true)
-    const query = new URLSearchParams()
-    if (filters.taskType) query.set("taskType", filters.taskType)
-    if (filters.status) query.set("status", filters.status)
-    if (filters.villagerId) query.set("villagerId", filters.villagerId)
+    setLoadFailed(false)
+    try {
+      const query = new URLSearchParams()
+      if (filters.taskType) query.set("taskType", filters.taskType)
+      if (filters.status) query.set("status", filters.status)
+      if (filters.villagerId) query.set("villagerId", filters.villagerId)
 
-    const [taskResponse, villagerResponse, nodeResponse] = await Promise.all([
-      fetchWithTimeout(
-        `${adminApiBase}/tasks${query.toString() ? `?${query}` : ""}`,
-      ),
-      fetchWithTimeout(`${adminApiBase}/villagers`),
-      fetchWithTimeout(`${adminApiBase}/nodes`),
-    ])
-    const taskPayload = (await taskResponse.json()) as { data?: TaskRow[] }
-    const villagerPayload = (await villagerResponse.json()) as {
-      data?: VillagerRow[]
+      const [taskResponse, villagerResponse, nodeResponse] = await Promise.all([
+        fetchWithTimeout(
+          `${adminApiBase}/tasks${query.toString() ? `?${query}` : ""}`,
+        ),
+        fetchWithTimeout(`${adminApiBase}/villagers`),
+        fetchWithTimeout(`${adminApiBase}/nodes`),
+      ])
+      if (!taskResponse.ok || !villagerResponse.ok || !nodeResponse.ok)
+        throw new Error("LOAD_FAILED")
+      const taskPayload = (await taskResponse.json()) as {
+        data?: TaskRow[]
+        meta?: { degraded?: boolean }
+      }
+      if (taskPayload.meta?.degraded) throw new Error("TASKS_UNAVAILABLE")
+      const villagerPayload = (await villagerResponse.json()) as {
+        data?: VillagerRow[]
+      }
+      const nodePayload = (await nodeResponse.json()) as { data?: NodeRow[] }
+      setTasks(taskPayload.data ?? [])
+      setVillagers(villagerPayload.data ?? [])
+      setNodes(nodePayload.data ?? [])
+    } catch {
+      setLoadFailed(true)
+    } finally {
+      setIsLoading(false)
     }
-    const nodePayload = (await nodeResponse.json()) as { data?: NodeRow[] }
-    setTasks(taskPayload.data ?? [])
-    setVillagers(villagerPayload.data ?? [])
-    setNodes(nodePayload.data ?? [])
-    setIsLoading(false)
   }
 
   useEffect(() => {
@@ -250,8 +263,12 @@ export default function TasksPage() {
       await loadData()
       resetForm()
     } catch (error) {
+      const errors: Readonly<Record<string, string>> =
+        adminCopy.tasks.saveErrors
       setMessage(
-        `${adminCopy.tasks.saveFailed}: ${error instanceof Error ? error.message : ""}`,
+        error instanceof Error && Object.hasOwn(errors, error.message)
+          ? (errors[error.message] ?? adminCopy.tasks.saveFailed)
+          : adminCopy.tasks.saveFailed,
       )
     }
   }
@@ -310,14 +327,7 @@ export default function TasksPage() {
   return (
     <div className="grid gap-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-water">
-            {adminCopy.tasks.subtitle}
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold">
-            {adminCopy.tasks.title}
-          </h1>
-        </div>
+        <h1 className="text-2xl font-extrabold">{adminCopy.tasks.title}</h1>
         <button
           className="flex h-10 items-center gap-2 rounded-full border border-stone bg-white px-4 text-sm font-bold"
           onClick={loadData}
@@ -334,21 +344,30 @@ export default function TasksPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <AdminStatCard
-          icon={<ClipboardCheck className="h-4 w-4" />}
-          label={adminCopy.tasks.title}
-          value={isLoading ? "..." : tasks.length}
-        />
-        <AdminStatCard
-          label={adminCopy.tasks.statusOptions.completed}
-          value={completedCount}
-        />
-        <AdminStatCard
-          label={adminCopy.tasks.earnings}
-          value={`¥${totalEarnings.toFixed(0)}`}
-        />
-      </div>
+      {loadFailed ? (
+        <div
+          role="alert"
+          className="rounded-md bg-lychee/10 p-3 text-sm font-bold text-lychee"
+        >
+          {adminCopy.tasks.loadFailed}
+        </div>
+      ) : (
+        <div className="grid gap-3 md:grid-cols-3">
+          <AdminStatCard
+            icon={<ClipboardCheck className="h-4 w-4" />}
+            label={adminCopy.tasks.count}
+            value={isLoading ? "..." : tasks.length}
+          />
+          <AdminStatCard
+            label={adminCopy.tasks.statusOptions.completed}
+            value={completedCount}
+          />
+          <AdminStatCard
+            label={adminCopy.tasks.earnings}
+            value={`¥${totalEarnings.toFixed(0)}`}
+          />
+        </div>
+      )}
 
       <section className="grid gap-3 rounded-lg border border-stone bg-white p-4 shadow-soft md:grid-cols-3">
         <select
@@ -386,7 +405,7 @@ export default function TasksPage() {
           }
           value={filters.villagerId}
         >
-          <option value="">{adminCopy.tasks.villager}</option>
+          <option value="">{adminCopy.tasks.allVillagers}</option>
           {villagers.map((villager) => (
             <option key={villager.id} value={villager.id}>
               {villager.name}
@@ -398,7 +417,7 @@ export default function TasksPage() {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
         <AdminDataTable
           columns={columns}
-          emptyLabel={adminCopy.tasks.noData}
+          emptyLabel={loadFailed ? null : adminCopy.tasks.noData}
           isLoading={isLoading}
           onRowClick={selectTask}
           rows={tasks}
@@ -410,13 +429,15 @@ export default function TasksPage() {
             <div className="text-lg font-extrabold">
               {selected ? adminCopy.tasks.detail : adminCopy.tasks.create}
             </div>
-            <button
-              className="text-sm font-bold text-water"
-              onClick={resetForm}
-              type="button"
-            >
-              {adminCopy.tasks.create}
-            </button>
+            {selected || canWrite ? (
+              <button
+                className="text-sm font-bold text-water"
+                onClick={resetForm}
+                type="button"
+              >
+                {selected ? adminCopy.tasks.create : adminCopy.tasks.clear}
+              </button>
+            ) : null}
           </div>
           <fieldset
             className="m-0 mt-4 grid min-w-0 gap-3 border-0 p-0"

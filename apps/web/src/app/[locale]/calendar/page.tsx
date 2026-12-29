@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { ArrowLeft, CalendarDays, Clock, MapPin } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import type { Locale } from "@web/i18n/routing"
 import { BackButton } from "@web/components/back-button"
 import { VisitorHeaderActions } from "@web/components/visitor-header-actions"
-import { HeroMeta, SubpageHero } from "@web/components/subpage-ui"
+import { SubpageHero } from "@web/components/subpage-ui"
 import { getSiteUrl } from "@web/lib/site-url"
 import { PageHeader, Section } from "@ui/index"
 import { ProductFlow } from "../products/product-flow"
@@ -49,29 +49,9 @@ export default async function CalendarPage({
           />
         }
         icon={<ArrowLeft aria-hidden="true" className="h-4 w-4" />}
-        rightElement={
-          <VisitorHeaderActions
-            locale={params.locale}
-            rightLabel={t("nav.phase")}
-          />
-        }
+        rightElement={<VisitorHeaderActions locale={params.locale} />}
       />
-      <SubpageHero
-        body={t("hero.body")}
-        eyebrow={t("hero.eyebrow")}
-        icon={<CalendarDays aria-hidden="true" className="h-4 w-4" />}
-        meta={
-          <>
-            <HeroMeta icon={<Clock aria-hidden="true" className="h-3 w-3" />}>
-              {t("hero.summaryTime")}
-            </HeroMeta>
-            <HeroMeta icon={<MapPin aria-hidden="true" className="h-3 w-3" />}>
-              {t("hero.summaryLocation")}
-            </HeroMeta>
-          </>
-        }
-        title={t("hero.title")}
-      />
+      <SubpageHero title={t("hero.title")} />
       <Section>
         <div className="mt-8">
           <FarmingCalendar />

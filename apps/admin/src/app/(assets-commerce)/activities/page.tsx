@@ -16,7 +16,7 @@ import {
   fetchAdminApi,
   fetchWithTimeout,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface ActivityRow extends Record<string, unknown> {
   id: string
@@ -97,11 +97,11 @@ export default function ActivitiesAdminPage() {
           price: form.price ? Number(form.price) : null,
         }),
       })
-      setMessage("活动已创建。")
+      setMessage(adminCopy.activities.created)
       setForm((current) => ({ ...current, title: "", description: "" }))
       await loadActivities()
     } catch {
-      setMessage("活动没有创建成功，请检查时间、地点和网络后重试。")
+      setMessage(adminCopy.activities.failed)
     }
   }
 
@@ -111,28 +111,28 @@ export default function ActivitiesAdminPage() {
         method: "PATCH",
         body: JSON.stringify({ id, status }),
       })
-      setMessage("活动状态已更新。")
+      setMessage(adminCopy.activities.updated)
       await loadActivities()
     } catch {
-      setMessage("活动状态没有更新成功，请检查网络后重试。")
+      setMessage(adminCopy.activities.updateFailed)
     }
   }
 
   const activityColumns: Array<TableColumn<ActivityRow>> = [
-    { key: "title", label: "活动" },
-    { key: "courtyardId", label: "院落" },
-    { key: "activityType", label: "类型" },
-    { key: "scheduledDate", label: "日期" },
-    { key: "scheduledTime", label: "时间" },
+    { key: "title", label: adminCopy.activities.activity },
+    { key: "courtyardId", label: adminCopy.activities.courtyard },
+    { key: "activityType", label: adminCopy.common.type },
+    { key: "scheduledDate", label: adminCopy.common.date },
+    { key: "scheduledTime", label: adminCopy.common.time },
     {
       key: "bookedCount",
-      label: "已订",
+      label: adminCopy.activities.booked,
       render: (_value, row) => `${row.bookedCount}/${row.maxCapacity}`,
     },
-    { key: "status", label: "状态" },
+    { key: "status", label: adminCopy.common.status, render: (value) => adminLabel(adminCopy.activities.states, value) },
     {
       key: "id",
-      label: "操作",
+      label: adminCopy.common.operation,
       render: (_value, row) => (
         <span className="flex gap-2">
           <button
@@ -140,7 +140,7 @@ export default function ActivitiesAdminPage() {
             onClick={() => setSelectedActivityId(row.id)}
             type="button"
           >
-            预约
+            {adminCopy.activities.book}
           </button>
           <button
             className="text-lychee"
@@ -148,7 +148,7 @@ export default function ActivitiesAdminPage() {
             onClick={() => updateStatus(row.id, "cancelled")}
             type="button"
           >
-            取消
+            {adminCopy.activities.cancel}
           </button>
         </span>
       ),
@@ -156,12 +156,12 @@ export default function ActivitiesAdminPage() {
   ]
 
   const bookingColumns: Array<TableColumn<BookingRow>> = [
-    { key: "guestName", label: "姓名" },
-    { key: "guestCount", label: "人数" },
-    { key: "status", label: "状态" },
+    { key: "guestName", label: adminCopy.activities.name },
+    { key: "guestCount", label: adminCopy.activities.count },
+    { key: "status", label: adminCopy.common.status, render: (value) => adminLabel(adminCopy.activities.states, value) },
     {
       key: "createdAt",
-      label: "时间",
+      label: adminCopy.common.time,
       render: (value) => new Date(String(value)).toLocaleString("zh-CN"),
     },
   ]
@@ -169,10 +169,7 @@ export default function ActivitiesAdminPage() {
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm font-bold text-water">
-          {adminCopy.shell.subtitle}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">
+        <h1 className="text-2xl font-extrabold">
           {adminCopy.activities.title}
         </h1>
       </header>
@@ -183,7 +180,7 @@ export default function ActivitiesAdminPage() {
         </div>
       ) : null}
       {isDemo ? (
-        <AdminNotice>正式活动数据暂不可用，当前展示降级演示数据。</AdminNotice>
+        <AdminNotice>{adminCopy.activities.demo}</AdminNotice>
       ) : null}
 
       <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
@@ -199,7 +196,7 @@ export default function ActivitiesAdminPage() {
             onChange={(event) =>
               setForm({ ...form, title: event.target.value })
             }
-            placeholder="标题"
+            placeholder={adminCopy.activities.heading}
             value={form.title}
           />
           <input
@@ -207,7 +204,7 @@ export default function ActivitiesAdminPage() {
             onChange={(event) =>
               setForm({ ...form, activityType: event.target.value })
             }
-            placeholder="类型"
+            placeholder={adminCopy.common.type}
             value={form.activityType}
           />
           <input
@@ -215,7 +212,7 @@ export default function ActivitiesAdminPage() {
             onChange={(event) =>
               setForm({ ...form, courtyardId: event.target.value })
             }
-            placeholder="院落 ID"
+            placeholder={adminCopy.activities.courtyardId}
             value={form.courtyardId}
           />
           <input
@@ -223,7 +220,7 @@ export default function ActivitiesAdminPage() {
             onChange={(event) =>
               setForm({ ...form, maxCapacity: event.target.value })
             }
-            placeholder="容量"
+            placeholder={adminCopy.nodes.capacity}
             value={form.maxCapacity}
           />
           <input
@@ -247,7 +244,7 @@ export default function ActivitiesAdminPage() {
             onChange={(event) =>
               setForm({ ...form, price: event.target.value })
             }
-            placeholder="价格"
+            placeholder={adminCopy.products.price}
             value={form.price}
           />
           <button
@@ -265,7 +262,7 @@ export default function ActivitiesAdminPage() {
           onChange={(event) =>
             setForm({ ...form, description: event.target.value })
           }
-          placeholder="活动说明"
+          placeholder={adminCopy.activities.description}
           value={form.description}
         />
       </section>
@@ -283,7 +280,7 @@ export default function ActivitiesAdminPage() {
         <div className="mt-4">
           <AdminDataTable
             columns={bookingColumns}
-            emptyLabel="还没有活动预约。用户提交预约后会显示在这里。"
+            emptyLabel={adminCopy.activities.noBookings}
             rows={bookings}
           />
         </div>

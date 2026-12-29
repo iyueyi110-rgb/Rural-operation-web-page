@@ -1,6 +1,6 @@
 "use client"
 
-import { BedDouble, CalendarDays, CheckCircle2, CircleAlert, UsersRound } from "lucide-react"
+import { CheckCircle2, CircleAlert, UsersRound } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
@@ -12,7 +12,7 @@ import {
   type PaymentMode,
   type CourtyardOption,
 } from "@web/lib/courtyards-data"
-import { FieldLabel, InlineNotice, MetricTile, PanelTitle, SegmentedControl } from "@web/components/subpage-ui"
+import { FieldLabel, InlineNotice, MetricTile, SegmentedControl } from "@web/components/subpage-ui"
 import { MasterDetailLayout, SafeImage } from "@ui/index"
 import { fetchWithAuth, rememberTouristIdentity } from "@web/lib/auth-client"
 import { DemoPaymentDialog } from "@web/components/demo-payment-dialog"
@@ -63,6 +63,7 @@ function resolveInventoryStatus(courtyard: CourtyardOption, dateStatus: Inventor
 
 export function BookingFlow() {
   const t = useTranslations("booking")
+  const activityT = useTranslations("activities")
   const systemT = useTranslations("villagerSystem")
   const [selectedCourtyardId, setSelectedCourtyardId] = useState(courtyardOptions[0].id)
   const [selectedDate, setSelectedDate] = useState<string>(bookingDateOptions[0].value)
@@ -147,12 +148,7 @@ export function BookingFlow() {
   return (
     <MasterDetailLayout
       master={
-        <>
-        <PanelTitle icon={<BedDouble aria-hidden="true" className="h-4 w-4" />}>{t("list.eyebrow")}</PanelTitle>
-        <h2 className="mt-3 break-words text-3xl font-extrabold">{t("list.title")}</h2>
-        <p className="mt-3 break-words text-sm leading-7 text-ink/68">{t("list.body")}</p>
-
-        <div className="mt-6 grid gap-4">
+        <div className="grid gap-4">
           {courtyardOptions.map((courtyard) => {
             const active = courtyard.id === selectedCourtyard.id
             const status = resolveInventoryStatus(courtyard, selectedDateOption.status)
@@ -174,8 +170,8 @@ export function BookingFlow() {
                 <div className="min-w-0 p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="break-words text-xl font-extrabold">{t(courtyard.nameKey)}</h3>
-                      <p className="mt-1 text-sm text-ink/58">{t(courtyard.locationKey)}</p>
+                      <h2 className="break-words text-xl font-extrabold">{t(courtyard.nameKey)}</h2>
+                      <span className="mt-1 block text-sm text-ink/70">{t(courtyard.locationKey)}</span>
                     </div>
                     <span className={`rounded-full border px-3 py-1 text-xs font-bold ${statusTone[status]}`}>
                       {t(`inventory.${status}`)}
@@ -192,10 +188,10 @@ export function BookingFlow() {
                     ))}
                   </div>
 
-                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                    <MetricTile label={t("list.capacity")} tone="muted" value={courtyard.capacity} />
-                    <MetricTile label={t("list.price")} tone="muted" value={t(courtyard.priceLabel)} />
-                    <MetricTile label={t("list.minNights")} tone="muted" value={courtyard.minNights} />
+                  <div className="mt-5 grid grid-cols-3 gap-2">
+                    <MetricTile compact label={t("list.capacity")} tone="muted" value={courtyard.capacity} />
+                    <MetricTile compact label={t("list.price")} tone="muted" value={t(courtyard.priceLabel)} />
+                    <MetricTile compact label={t("list.minNights")} tone="muted" value={courtyard.minNights} />
                   </div>
 
                   <button
@@ -210,12 +206,10 @@ export function BookingFlow() {
             )
           })}
         </div>
-        </>
       }
       detail={
         <>
-        <PanelTitle icon={<CalendarDays aria-hidden="true" className="h-4 w-4" />} tone="lychee">{t("form.eyebrow")}</PanelTitle>
-        <h2 className="mt-3 break-words text-2xl font-extrabold">{t("form.title")}</h2>
+        <h2 className="break-words text-2xl font-extrabold">{t("form.title")}</h2>
 
         <div className="mt-5 grid gap-4">
           <FieldLabel label={t("form.dateLabel")}>
@@ -318,7 +312,13 @@ export function BookingFlow() {
                 <div className="rounded-md bg-rice p-3 text-sm" key={activity.id}>
                   <div className="font-extrabold">{activity.title}</div>
                   <div className="mt-1 text-ink/58">{activity.scheduledDate} {activity.scheduledTime}</div>
-                  <div className="mt-1 text-ink/58">{activity.bookedCount}/{activity.maxCapacity} / {activity.status}</div>
+                  <div className="mt-1 text-ink/58">
+                    {activityT("card.capacity", { booked: activity.bookedCount, max: activity.maxCapacity })}
+                    {" · "}
+                    {activityT.has(`statuses.${activity.status}`)
+                      ? activityT(`statuses.${activity.status}`)
+                      : activity.status}
+                  </div>
                 </div>
               ))
             ) : (
@@ -327,6 +327,7 @@ export function BookingFlow() {
           </div>
         </div>
 
+        <InlineNotice className="mt-5">{t("guardrail.body")}</InlineNotice>
         {capacityExceeded ? (
           <InlineNotice className="mt-4" tone="danger">{t("messages.capacityExceeded")}</InlineNotice>
         ) : null}
@@ -354,10 +355,8 @@ export function BookingFlow() {
               <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
               {t("order.title")}
             </div>
-            <p className="mt-2 text-sm leading-6 text-ink/70">{t("order.body")}</p>
             <div className="mt-4 rounded-md bg-white p-3 text-sm">
-              <div className="font-bold">{t("order.status")}</div>
-              <div className="mt-1 text-ink/62">{order.status === "paid" ? "已完成演示支付" : t("order.paymentStatus")}</div>
+              <div className="font-bold">{order.status === "paid" ? t("order.paid") : t("order.pending")}</div>
               <div className="mt-2 font-semibold">{t("order.idLabel")}: {order.id}</div>
               <div className="mt-1 text-ink/62">{t("order.createdAtLabel")}: {new Date(order.createdAt).toLocaleString()}</div>
             </div>

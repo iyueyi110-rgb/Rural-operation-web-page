@@ -1,15 +1,11 @@
 import type { Metadata } from "next"
-import { ArrowLeft, UserRound } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import type { Locale } from "@web/i18n/routing"
 import { BackButton } from "@web/components/back-button"
 import { VisitorHeaderActions } from "@web/components/visitor-header-actions"
-import {
-  PanelTitle,
-  SubpageHero,
-  SurfacePanel,
-} from "@web/components/subpage-ui"
+import { SubpageHero } from "@web/components/subpage-ui"
 import { getSiteUrl } from "@web/lib/site-url"
 import { PageHeader, Section } from "@ui/index"
 import { AdoptionLookup } from "./adoption-lookup"
@@ -54,27 +50,12 @@ export default async function MePage({
         }
         icon={<ArrowLeft aria-hidden="true" className="h-4 w-4" />}
         rightElement={
-          <VisitorHeaderActions
-            locale={params.locale}
-            rightLabel={t("nav.phase")}
-          />
+          <VisitorHeaderActions locale={params.locale} />
         }
       />
-      <SubpageHero
-        body={t("hero.body")}
-        eyebrow={t("hero.eyebrow")}
-        icon={<UserRound aria-hidden="true" className="h-4 w-4" />}
-        title={t("hero.title")}
-      />
+      <SubpageHero title={t("hero.title")} />
 
       <Section>
-        <SurfacePanel className="mt-8" tone="success">
-          <PanelTitle tone="moss">{t("reminder.title")}</PanelTitle>
-          <p className="mt-2 text-sm leading-7 text-ink/68">
-            {t("reminder.body")}
-          </p>
-        </SurfacePanel>
-
         <MeDashboardClient />
         <AdoptionLookup />
       </Section>

@@ -12,7 +12,7 @@ import {
   fetchWithTimeout,
   nodeDisplayName,
 } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 interface SpaceNode {
   id: string
@@ -89,12 +89,8 @@ export default function OrdersPage() {
           orderCount: item.orderCount,
         })),
       )
-    } catch (caughtError) {
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : adminCopy.common.error,
-      )
+    } catch {
+      setError(adminCopy.orders.unavailable)
     } finally {
       setIsLoading(false)
     }
@@ -112,30 +108,46 @@ export default function OrdersPage() {
     () => [
       {
         key: "id",
-        label: "ID",
+        label: adminCopy.orders.id,
         render: (value) => (
-          <span title={String(value)}>{String(value).slice(0, 8)}</span>
+          <span className="block max-w-40 whitespace-normal break-all text-xs">
+            {String(value)}
+          </span>
         ),
       },
       {
         key: "orderType",
-        label: "类型",
+        label: adminCopy.common.type,
         render: (value) =>
           adminCopy.orders.types[value as keyof typeof adminCopy.orders.types],
       },
-      { key: "productName", label: "商品" },
-      { key: "quantity", label: "数量" },
-      { key: "totalAmount", label: "金额", render: (value) => `¥${value}` },
+      { key: "productName", label: adminCopy.orders.product },
+      { key: "quantity", label: adminCopy.orders.quantity },
+      {
+        key: "totalAmount",
+        label: adminCopy.orders.amount,
+        render: (value) => `¥${value}`,
+      },
       {
         key: "node",
-        label: "点位",
+        label: adminCopy.orders.node,
         render: (_value, row) =>
           nodeDisplayName(row.node?.slug, row.node?.nameKey),
       },
-      { key: "status", label: "状态" },
+      {
+        key: "status",
+        label: adminCopy.common.status,
+        render: (status, row) =>
+          adminLabel(
+            row.orderType === "tree_adoption"
+              ? adminCopy.orders.adoptionStatuses
+              : adminCopy.orders.states,
+            status,
+          ),
+      },
       {
         key: "createdAt",
-        label: "时间",
+        label: adminCopy.common.time,
         render: (value) => new Date(String(value)).toLocaleString("zh-CN"),
       },
     ],
@@ -144,13 +156,15 @@ export default function OrdersPage() {
 
   return (
     <div className="grid gap-5">
-      <header>
-        <p className="text-sm font-bold text-water">
-          {adminCopy.shell.subtitle}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">
-          {adminCopy.orders.title}
-        </h1>
+      <header className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-extrabold">{adminCopy.orders.title}</h1>
+        <button
+          type="button"
+          className="rounded-full border border-stone px-4 py-2 text-sm font-bold"
+          onClick={() => void loadData()}
+        >
+          {adminCopy.common.refresh}
+        </button>
       </header>
 
       <div className="grid gap-3 rounded-lg border border-stone bg-white p-4 shadow-soft md:grid-cols-3">
@@ -176,7 +190,7 @@ export default function OrdersPage() {
             onChange={(event) => setNodeId(event.target.value)}
             value={nodeId}
           >
-            <option value="">{adminCopy.orders.allTypes}</option>
+            <option value="">{adminCopy.orders.allNodes}</option>
             {nodes.map((node) => (
               <option key={node.id} value={node.id}>
                 {nodeDisplayName(node.slug, node.nameKey)}
@@ -185,7 +199,7 @@ export default function OrdersPage() {
           </select>
         </label>
         <label className="grid gap-1 text-sm font-bold">
-          日期
+          {adminCopy.common.date}
           <input
             className="h-10 rounded-md border border-stone bg-rice px-3"
             onChange={(event) => setDate(event.target.value)}
@@ -199,48 +213,53 @@ export default function OrdersPage() {
         <div className="rounded-md bg-lychee/10 p-3 text-sm font-bold text-lychee">
           {error}
         </div>
-      ) : null}
+      ) : (
+        <>
+          <div className="grid gap-3 md:grid-cols-3">
+            <AdminStatCard
+              label={adminCopy.orders.totalRevenue}
+              value={`¥${totalRevenue}`}
+            />
+            <AdminStatCard
+              label={adminCopy.orders.totalOrders}
+              value={orders.length}
+            />
+            <AdminStatCard
+              label={adminCopy.orders.avgOrder}
+              value={`¥${avgOrder}`}
+            />
+          </div>
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <AdminStatCard
-          label={adminCopy.orders.totalRevenue}
-          value={`¥${totalRevenue}`}
-        />
-        <AdminStatCard
-          label={adminCopy.orders.totalOrders}
-          value={orders.length}
-        />
-        <AdminStatCard
-          label={adminCopy.orders.avgOrder}
-          value={`¥${avgOrder}`}
-        />
-      </div>
-
-      <AdminDataTable
-        columns={columns}
-        emptyLabel={adminCopy.orders.noData}
-        isLoading={isLoading}
-        rows={orders}
-      />
-
-      <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
-        <h2 className="text-lg font-extrabold">按点位消费汇总</h2>
-        <div className="mt-4">
           <AdminDataTable
-            columns={[
-              { key: "nodeName", label: "点位" },
-              {
-                key: "totalAmount",
-                label: "演示订单金额",
-                render: (value) => `¥${value}`,
-              },
-              { key: "orderCount", label: "订单数" },
-            ]}
-            emptyLabel="还没有点位消费记录。创建演示订单后可在这里查看。"
-            rows={consumption}
+            columns={columns}
+            emptyLabel={adminCopy.orders.noData}
+            isLoading={isLoading}
+            rows={orders}
           />
-        </div>
-      </section>
+
+          {consumption.length ? (
+            <section className="rounded-lg border border-stone bg-white p-5 shadow-soft">
+              <h2 className="text-lg font-extrabold">
+                {adminCopy.orders.byNode}
+              </h2>
+              <div className="mt-4">
+                <AdminDataTable
+                  columns={[
+                    { key: "nodeName", label: adminCopy.orders.node },
+                    {
+                      key: "totalAmount",
+                      label: adminCopy.orders.total,
+                      render: (value) => `¥${value}`,
+                    },
+                    { key: "orderCount", label: adminCopy.orders.count },
+                  ]}
+                  rows={consumption}
+                />
+              </div>
+            </section>
+          ) : null}
+        </>
+      )}
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import test from "node:test"
+import { adminCopy } from "./admin-copy.ts"
 
 const pageSource = readFileSync(
   new URL("../app/(renovation)/renovation/[id]/page.tsx", import.meta.url),
@@ -12,7 +13,8 @@ const adminPublicDir = new URL("../../public/", import.meta.url)
 test("renovation strategy detail renders a schematic photo panel", () => {
   assert.match(pageSource, /function getStrategyPhoto/)
   assert.match(pageSource, /getRenovationDemoPhoto/)
-  assert.match(pageSource, /空间改造示意照片/)
+  assert.equal(adminCopy.renovation.photo, "空间改造示意照片")
+  assert.match(pageSource, /adminCopy\.renovation\.photo/)
   assert.match(pageSource, /role="img"/)
   assert.match(demoSource, /\/images\/renovation\/ai\/village-meal-granary\.jpg/)
 

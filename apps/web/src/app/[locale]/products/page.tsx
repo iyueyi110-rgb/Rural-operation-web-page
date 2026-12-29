@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ArrowLeft, Store } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import type { Locale } from "@web/i18n/routing"
@@ -48,19 +48,9 @@ export default async function ProductsPage({
           />
         }
         icon={<ArrowLeft aria-hidden="true" className="h-4 w-4" />}
-        rightElement={
-          <VisitorHeaderActions
-            locale={params.locale}
-            rightLabel={t("nav.phase")}
-          />
-        }
+        rightElement={<VisitorHeaderActions locale={params.locale} />}
       />
-      <SubpageHero
-        body={t("hero.body")}
-        eyebrow={t("hero.eyebrow")}
-        icon={<Store aria-hidden="true" className="h-4 w-4" />}
-        title={t("hero.title")}
-      />
+      <SubpageHero title={t("hero.title")} />
       <Section>
         <div className="mt-8">
           <ProductFlow />

@@ -1,6 +1,7 @@
 "use client"
 
-import { ChevronRight, Download, ShieldCheck } from "lucide-react"
+import { adminCopy } from "@admin/lib/admin-copy"
+import { Download, ShieldCheck } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { BadCasesPanel } from "@admin/components/simulation/bad-cases-panel"
@@ -38,14 +39,14 @@ import {
 type TabId = "runs" | "detail" | "comparison" | "events" | "badCases"
 
 const tabs: Array<{ id: TabId; label: string; short: string }> = [
-  { id: "runs", label: "模拟配置与运行", short: "配置" },
-  { id: "detail", label: "模拟运行详情", short: "详情" },
-  { id: "comparison", label: "模拟 V0/V1 对比", short: "对比" },
-  { id: "events", label: "模拟事件日志", short: "事件" },
-  { id: "badCases", label: "模拟 Bad Case", short: "复盘" },
+  { id: "runs", label: adminCopy.simulation.runs, short: adminCopy.simulation.shortRuns },
+  { id: "detail", label: adminCopy.simulation.detail, short: adminCopy.simulation.shortDetail },
+  { id: "comparison", label: adminCopy.simulation.comparison, short: adminCopy.simulation.shortComparison },
+  { id: "events", label: adminCopy.simulation.events, short: adminCopy.simulation.shortEvents },
+  { id: "badCases", label: adminCopy.simulation.badCases, short: adminCopy.simulation.shortReview },
 ]
 
-const simulationDisclaimer = "模拟运营数据，不代表真实业务结果"
+const simulationDisclaimer = adminCopy.common.simulationDisclaimer
 const emptyEventFilters: EventFilters = {
   runId: "",
   adoptionId: "",
@@ -59,6 +60,7 @@ const emptyEventFilters: EventFilters = {
 }
 interface SimulationApiMeta {
   degraded: boolean
+  disconnected?: boolean
   backend: string
   reason: string
 }
@@ -89,7 +91,7 @@ export default function SimulationsPage() {
   const [error, setError] = useState("")
   const [meta, setMeta] = useState<SimulationApiMeta>({
     degraded: false,
-    backend: "未报告",
+    backend: adminCopy.simulation.unknownBackend,
     reason: "",
   })
 
@@ -130,10 +132,10 @@ export default function SimulationsPage() {
       setRuns([])
       setMeta({
         degraded: true,
-        backend: "不可用",
-        reason: errorMessage(caughtError, "模拟 API 连接失败"),
+        disconnected: true,
+        backend: adminCopy.simulation.unavailableBackend,
+        reason: "",
       })
-      setError("模拟服务暂不可用。可继续调整配置，服务恢复后重新运行。")
     } finally {
       setIsLoading(false)
     }
@@ -174,11 +176,13 @@ export default function SimulationsPage() {
       captureMeta(payload)
       const created = normalizeRuns(payload)
       setMessage(
-        `模拟运行已创建${created.length ? `：${created.map(runLabel).join(" / ")}` : "，正在排队执行"}`,
+        created.length
+          ? adminCopy.simulation.created(created.map(runLabel).join(" / "))
+          : adminCopy.simulation.queued,
       )
       await loadRuns()
     } catch (caughtError) {
-      setError(errorMessage(caughtError, "创建模拟运行失败"))
+      setError(errorMessage(caughtError, adminCopy.simulation.createFailed))
     } finally {
       setBusyAction("")
     }
@@ -204,7 +208,7 @@ export default function SimulationsPage() {
       setSelectedRun(run)
       setActiveTab("detail")
       setError(
-        errorMessage(caughtError, "模拟运行详情加载失败，当前显示列表摘要"),
+        errorMessage(caughtError, adminCopy.simulation.summaryOnly),
       )
     } finally {
       setBusyAction("")
@@ -212,7 +216,7 @@ export default function SimulationsPage() {
   }
 
   async function archiveRun(run: SimulationRun) {
-    if (!window.confirm(`归档模拟运行 ${runLabel(run)}？历史证据不会被删除。`))
+    if (!window.confirm(adminCopy.simulation.confirmArchive(runLabel(run))))
       return
     setBusyAction(`archive:${run.id}`)
     clearNotices()
@@ -222,10 +226,10 @@ export default function SimulationsPage() {
         { method: "DELETE" },
       )
       captureMeta(payload)
-      setMessage("模拟运行已归档，历史事件仍可追溯。")
+      setMessage(adminCopy.simulation.archived)
       await loadRuns()
     } catch (caughtError) {
-      setError(errorMessage(caughtError, "归档模拟运行失败"))
+      setError(errorMessage(caughtError, adminCopy.simulation.archiveFailed))
     } finally {
       setBusyAction("")
     }
@@ -240,10 +244,10 @@ export default function SimulationsPage() {
         { method: "POST" },
       )
       captureMeta(payload)
-      setMessage("已复制模拟配置并创建新的不可变运行。")
+      setMessage(adminCopy.simulation.copied)
       await loadRuns()
     } catch (caughtError) {
-      setError(errorMessage(caughtError, "复制模拟运行失败"))
+      setError(errorMessage(caughtError, adminCopy.simulation.cloneFailed))
     } finally {
       setBusyAction("")
     }
@@ -251,7 +255,7 @@ export default function SimulationsPage() {
 
   async function compareRuns() {
     if (!comparisonIds.v0RunId || !comparisonIds.v1RunId) {
-      setError("请选择 V0 与 V1 两个模拟运行。")
+      setError(adminCopy.simulation.choose)
       return
     }
     setBusyAction("compare")
@@ -281,7 +285,7 @@ export default function SimulationsPage() {
       setError(
         errorMessage(
           caughtError,
-          "模拟对比失败；仅相同种子、场景、配置与世界哈希可归因",
+          adminCopy.simulation.compareFailed,
         ),
       )
     } finally {
@@ -302,7 +306,7 @@ export default function SimulationsPage() {
       if (switchTab) setActiveTab("events")
     } catch (caughtError) {
       setEvents([])
-      setError(errorMessage(caughtError, "模拟事件加载失败，请刷新页面后重试"))
+      setError(errorMessage(caughtError, adminCopy.simulation.eventsFailed))
     } finally {
       setBusyAction("")
     }
@@ -321,7 +325,7 @@ export default function SimulationsPage() {
       if (switchTab) setActiveTab("badCases")
     } catch (caughtError) {
       setBadCases([])
-      setError(errorMessage(caughtError, "问题案例加载失败，请刷新页面后重试"))
+      setError(errorMessage(caughtError, adminCopy.simulation.casesFailed))
     } finally {
       setBusyAction("")
     }
@@ -340,9 +344,9 @@ export default function SimulationsPage() {
         }),
       })
       captureMeta(payload)
-      setMessage("模拟 Bad Case 复盘已保存。")
+      setMessage(adminCopy.simulation.saved)
     } catch (caughtError) {
-      setError(errorMessage(caughtError, "保存模拟 Bad Case 复盘失败"))
+      setError(errorMessage(caughtError, adminCopy.simulation.saveFailed))
     } finally {
       setBusyAction("")
     }
@@ -361,9 +365,9 @@ export default function SimulationsPage() {
       )
       captureMeta(payload)
       downloadPayload(artifact, payload)
-      setMessage(`模拟导出已生成：${artifact}`)
+      setMessage(adminCopy.simulation.exported(artifact))
     } catch (caughtError) {
-      setError(errorMessage(caughtError, "生成模拟导出失败"))
+      setError(errorMessage(caughtError, adminCopy.simulation.exportFailed))
     } finally {
       setBusyAction("")
     }
@@ -378,7 +382,7 @@ export default function SimulationsPage() {
     if (!Object.keys(apiMeta).length) return
     setMeta({
       degraded: apiMeta.degraded === true,
-      backend: typeof apiMeta.backend === "string" ? apiMeta.backend : "未报告",
+      backend: typeof apiMeta.backend === "string" ? apiMeta.backend : adminCopy.simulation.unknownBackend,
       reason: typeof apiMeta.reason === "string" ? apiMeta.reason : "",
     })
   }
@@ -405,46 +409,35 @@ export default function SimulationsPage() {
   )
 
   return (
-    <main className="simulation-workbench grid gap-5">
+    <main className="simulation-workbench grid min-w-0 grid-cols-1 gap-5">
       <header className="overflow-hidden rounded-2xl border border-canopy/20 bg-canopy text-white shadow-panel">
         <div className="admin-console-grid grid gap-6 px-5 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:px-7">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-white/62">
-              <span>村民协作</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-              <span className="text-white">规则模拟</span>
-            </div>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              认养与养护规则模拟
-            </h1>
-            <p className="mt-2 max-w-3xl text-sm font-medium leading-6 text-white/64">
-              在同一个固定世界中并行观察 V0 与
-              V1，并按事件查看任务分配、养护记录审核和权益处理。
-            </p>
-          </div>
-          <div className="grid min-w-[320px] grid-cols-3 gap-px self-stretch overflow-hidden rounded-xl border border-white/12 bg-white/12">
-            <MetaCell label="dataOrigin" value="simulation" />
+          <h1 className="self-center text-2xl font-extrabold tracking-tight sm:text-3xl">
+            {adminCopy.simulation.title}
+          </h1>
+          <div className="grid min-w-0 grid-cols-3 md:min-w-[320px] gap-px self-stretch overflow-hidden rounded-xl border border-white/12 bg-white/12">
+            <MetaCell label={adminCopy.simulation.source} value={adminCopy.simulation.simulated} />
             <MetaCell
-              label="统计窗口"
+              label={adminCopy.simulation.days}
               value={`${selectedRun?.config?.durationDays ?? config.durationDays} 天`}
             />
             <MetaCell
-              label="模拟种子"
+              label={adminCopy.simulation.seed}
               value={String(
                 selectedRun?.seed ?? selectedRun?.config?.seed ?? config.seed,
               )}
             />
             <MetaCell
-              label="simulationRunId"
+              label={adminCopy.simulation.runId}
               value={
-                selectedRun?.simulationRunId ?? selectedRun?.id ?? "未选择"
+                selectedRun?.simulationRunId ?? selectedRun?.id ?? adminCopy.simulation.notSelected
               }
             />
             <MetaCell
-              label="policyVersion"
+              label={adminCopy.simulation.version}
               value={selectedRun?.policyVersion ?? "V0 / V1"}
             />
-            <MetaCell label="API backend" value={meta.backend} />
+            <MetaCell label={adminCopy.simulation.backend} value={meta.backend} />
           </div>
         </div>
         <div className="flex items-center gap-2 border-t border-white/10 bg-black/10 px-5 py-3 text-xs font-bold text-[#f6d8a7] md:px-7">
@@ -455,11 +448,15 @@ export default function SimulationsPage() {
       {meta.degraded ? (
         <Notice
           tone="error"
-          text={`模拟数据仓库处于降级模式 · backend: ${meta.backend} · reason: ${meta.reason || "未提供"}`}
+          text={
+            meta.disconnected
+              ? adminCopy.simulation.unavailable
+              : adminCopy.simulation.degraded(meta.backend, meta.reason || adminCopy.simulation.unknownReason)
+          }
         />
       ) : null}
       <nav
-        aria-label="规则模拟页面"
+        aria-label={adminCopy.simulation.page}
         className="flex gap-1 overflow-x-auto rounded-xl border border-stone bg-white p-1.5 shadow-soft"
         role="tablist"
       >
@@ -501,6 +498,7 @@ export default function SimulationsPage() {
           <RunsPanel
             busyAction={busyAction}
             config={config}
+            disconnected={meta.disconnected}
             isLoading={isLoading}
             onArchive={archiveRun}
             onChange={setConfig}
@@ -559,15 +557,10 @@ export default function SimulationsPage() {
         ) : null}
       </section>
       <section className="flex flex-col gap-3 rounded-xl border border-stone bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="text-sm font-extrabold">模拟证据导出</div>
-          <p className="mt-1 text-xs font-semibold text-ink/48">
-            导出文件自动携带运行、种子、策略版本与数据真实性声明。
-          </p>
-        </div>
+        <div className="text-sm font-extrabold">{adminCopy.simulation.exportTitle}</div>
         <div className="flex flex-col gap-2 sm:flex-row">
           <select
-            aria-label="模拟导出文件"
+            aria-label={adminCopy.simulation.exportFile}
             className={controlClass}
             onChange={(event) => setSelectedArtifact(event.target.value)}
             value={selectedArtifact}
@@ -579,7 +572,7 @@ export default function SimulationsPage() {
           <ActionButton
             disabled={busyAction === "export"}
             icon={<Download className="h-4 w-4" />}
-            label="导出模拟证据"
+            label={adminCopy.simulation.export}
             onClick={() => exportArtifact(selectedArtifact)}
           />
         </div>
@@ -592,7 +585,7 @@ function runLabel(run: SimulationRun) {
   return `${run.policyVersion} · ${run.simulationRunId ?? run.id}`
 }
 function errorMessage(error: unknown, prefix: string) {
-  return `${prefix}：${error instanceof Error ? error.message : "未知错误"}`
+  return `${prefix}：${error instanceof Error ? error.message : adminCopy.simulation.unknownError}`
 }
 function downloadPayload(filename: string, payload: unknown) {
   const record = asRecord(payload)

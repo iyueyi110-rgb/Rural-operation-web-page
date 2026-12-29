@@ -19,12 +19,12 @@ export async function VisitorHeaderActions({
     calendar: t("nav.calendar"),
     demo: t("nav.demo"),
     interactions: t("nav.interactions"),
-    me: t("quickActions.me"),
-    privacy: t("quickActions.privacy"),
+    me: t("nav.me"),
+    privacy: t("nav.privacy"),
     realms: t("nav.realms"),
     routes: t("nav.routes"),
-    tickets: t("quickActions.tickets"),
-    villager: t("quickActions.villager"),
+    tickets: t("nav.tickets"),
+    villager: t("nav.villager"),
     weather: t("nav.weather"),
   })
 

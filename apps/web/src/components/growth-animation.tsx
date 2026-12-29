@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Flower2, PackageCheck, Sprout, SunMedium } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { PanelTitle, SurfacePanel } from "@web/components/subpage-ui"
+import { SurfacePanel } from "@web/components/subpage-ui"
 import { growthStages, type GrowthStage } from "@web/lib/tree-experience"
 
 const stageIcons = {
@@ -33,11 +33,7 @@ export function GrowthAnimation({
 
   return (
     <SurfacePanel className="overflow-hidden sm:p-6">
-      <PanelTitle tone="lychee">{t("eyebrow")}</PanelTitle>
-      <h2 className="mt-2 text-2xl font-extrabold">{t("title")}</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/58">
-        {t("description")}
-      </p>
+      <h2 className="text-2xl font-extrabold">{t("title")}</h2>
 
       <div className="relative">
         <div

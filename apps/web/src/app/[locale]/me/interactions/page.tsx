@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ArrowLeft, Sprout } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { BackButton } from "@web/components/back-button"
@@ -49,18 +49,10 @@ export default async function InteractionsPage({
         backLabel={common("back")}
         icon={<ArrowLeft aria-hidden="true" className="h-4 w-4" />}
         rightElement={
-          <VisitorHeaderActions
-            locale={params.locale}
-            rightLabel={t("dashboard.phase")}
-          />
+          <VisitorHeaderActions locale={params.locale} />
         }
       />
-      <SubpageHero
-        body={t("dashboard.body")}
-        eyebrow={t("eyebrow")}
-        icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
-        title={t("dashboard.title")}
-      />
+      <SubpageHero title={t("dashboard.title")} />
       <Section className="pt-9">
         <InteractionDashboard />
       </Section>

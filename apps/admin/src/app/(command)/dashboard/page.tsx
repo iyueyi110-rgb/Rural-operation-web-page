@@ -1,5 +1,6 @@
 "use client"
 
+import { adminCopy } from "@admin/lib/admin-copy"
 import {
   Activity,
   BadgeCheck,
@@ -94,10 +95,10 @@ const demoRecommendations: RecommendationRow[] = [
       activeAlert: "water_level",
       source: "demo_fallback",
     },
-    message: "水岸节点水位接近预警阈值，建议打开临时导流并安排现场复核。",
+    message: "河岸水位接近预警线，建议临时分流并现场核查。",
     actionSteps: ["打开水岸提示牌", "通知周启明复核水位传感器"],
     ownerRole: "operator",
-    expectedImpact: "降低亲水区域湿滑停留风险，保障现场展示连续性。",
+    expectedImpact: "减少游客在湿滑岸边停留。",
     confidence: 0.86,
     status: "draft",
   },
@@ -112,10 +113,10 @@ const demoRecommendations: RecommendationRow[] = [
       source: "demo_fallback",
     },
     message:
-      "荔枝礼盒与认养回访关注度较高，建议补齐礼盒库存并同步前台权益说明。",
+      "建议补货荔枝礼盒，写清认养人回访可享的权益。",
     actionSteps: ["补货荔枝礼盒", "补充认养树回访权益文案"],
     ownerRole: "operator",
-    expectedImpact: "提升农产品转化并减少现场咨询等待。",
+    expectedImpact: "减少缺货和现场咨询。",
     confidence: 0.81,
     status: "draft",
   },
@@ -129,10 +130,10 @@ const demoRecommendations: RecommendationRow[] = [
       taskStatus: "in_progress",
       source: "demo_fallback",
     },
-    message: "岭上村宴订单集中，建议提前派发备餐和院落整理任务。",
+    message: "岭上村宴订单集中，建议提前安排备餐和院落整理。",
     actionSteps: ["派发备餐任务", "确认院落库存"],
     ownerRole: "operator",
-    expectedImpact: "减少村宴高峰时段服务压力。",
+    expectedImpact: "缩短高峰时段的等餐时间。",
     confidence: 0.78,
     status: "draft",
   },
@@ -148,21 +149,10 @@ export default function DashboardPage() {
   return (
     <div className="-m-4 min-h-screen bg-[#0d1714] p-4 text-white sm:-m-6 sm:p-6 lg:-m-7 lg:p-7">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#d7b56d]">
-            <span className="h-2 w-2 rounded-full bg-[#d7b56d]" />
-            运营记录总览
-          </div>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight">
-            五流运营总览
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-white/50">
-            在同一页查看生产、游客、生态、产品反馈和待确认建议。这里展示的是演示数据，不代表真实运营结果。
-          </p>
-        </div>
-        <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white/50">
-          上海时区 · 模块独立刷新
-        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight">{adminCopy.dashboard.title}</h1>
+        <span className="text-xs font-bold text-[#d7b56d]">
+          {adminCopy.common.simulationDisclaimer}
+        </span>
       </header>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -170,26 +160,26 @@ export default function DashboardPage() {
           icon={<Users aria-hidden="true" className="h-5 w-5" />}
           loading={production.loading}
           onRefresh={production.refresh}
-          title="村民生产数据"
+          title={adminCopy.dashboard.production}
         >
           <ModuleError message={production.error} />
           <div className="grid grid-cols-3 gap-3">
             <Metric
-              label="在岗村民"
+              label={adminCopy.dashboard.active}
               value={production.data?.activeVillagers ?? 0}
             />
             <Metric
-              label="完成任务"
+              label={adminCopy.villagers.completedTasks}
               value={production.data?.completedTasks ?? 0}
             />
             <Metric
-              label="演示任务金额"
+              label={adminCopy.tasks.earnings}
               value={`¥${production.data?.completedEarnings ?? 0}`}
             />
           </div>
           <Freshness
             icon={<BadgeCheck className="h-3.5 w-3.5" />}
-            label="每小时同步"
+            label={adminCopy.dashboard.sync}
           />
         </DashboardModuleCard>
 
@@ -197,23 +187,23 @@ export default function DashboardPage() {
           icon={<Activity aria-hidden="true" className="h-5 w-5" />}
           loading={behavior.loading}
           onRefresh={behavior.refresh}
-          title="游客行为分析"
+          title={adminCopy.dashboard.visits}
         >
           <ModuleError message={behavior.error} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Metric
-              label="当前客流"
+              label={adminCopy.dashboard.currentVisitors}
               value={behavior.data?.currentVisitors ?? 0}
             />
-            <Metric label="峰值客流" value={behavior.data?.peakVisitors ?? 0} />
-            <Metric label="消费订单" value={behavior.data?.orderCount ?? 0} />
+            <Metric label={adminCopy.dashboard.peakVisitors} value={behavior.data?.peakVisitors ?? 0} />
+            <Metric label={adminCopy.orders.totalOrders} value={behavior.data?.orderCount ?? 0} />
             <Metric
-              label="演示消费金额"
+              label={adminCopy.orders.totalRevenue}
               value={`¥${behavior.data?.revenue ?? 0}`}
             />
           </div>
           <Sparkline
-            label="节点实时客流趋势"
+            label={adminCopy.dashboard.trend}
             values={behavior.data?.trend ?? []}
           />
         </DashboardModuleCard>
@@ -222,7 +212,7 @@ export default function DashboardPage() {
           icon={<CloudSun aria-hidden="true" className="h-5 w-5" />}
           loading={ecology.loading}
           onRefresh={ecology.refresh}
-          title="生态感知面板"
+          title={adminCopy.dashboard.environment}
         >
           <ModuleError message={ecology.error} />
           <div className="mb-4 grid grid-cols-3 gap-2">
@@ -244,7 +234,7 @@ export default function DashboardPage() {
             ))}
             {!ecology.data?.sensors.length ? (
               <p className="col-span-3 text-sm font-semibold text-white/40">
-                传感数据待接入。
+                {adminCopy.infrastructure.noSensorData}
               </p>
             ) : null}
           </div>
@@ -258,30 +248,30 @@ export default function DashboardPage() {
           icon={<PackageCheck aria-hidden="true" className="h-5 w-5" />}
           loading={productFeedback.loading}
           onRefresh={productFeedback.refresh}
-          title="农产品反馈"
+          title={adminCopy.dashboard.feedback}
         >
           <ModuleError message={productFeedback.error} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Metric
-              label="平均评分"
+              label={adminCopy.dashboard.average}
               value={(productFeedback.data?.averageRating ?? 0).toFixed(1)}
             />
             <Metric
-              label="高优反馈"
+              label={adminCopy.dashboard.urgent}
               value={productFeedback.data?.urgentFeedback ?? 0}
             />
             <Metric
-              label="在售产品"
+              label={adminCopy.dashboard.available}
               value={productFeedback.data?.availableProducts ?? 0}
             />
             <Metric
-              label="产品总数"
+              label={adminCopy.dashboard.productCount}
               value={productFeedback.data?.productCount ?? 0}
             />
           </div>
           <Freshness
             icon={<PackageCheck className="h-3.5 w-3.5" />}
-            label="每小时汇总"
+            label={adminCopy.dashboard.hourly}
           />
         </DashboardModuleCard>
 
@@ -290,7 +280,7 @@ export default function DashboardPage() {
             icon={<Sparkles aria-hidden="true" className="h-5 w-5" />}
             loading={recommendations.loading}
             onRefresh={recommendations.refresh}
-            title="待确认运营建议"
+            title={adminCopy.dashboard.pending}
           >
             <ModuleError message={recommendations.error} />
             <RecommendationReviewPanel
@@ -315,7 +305,7 @@ function useModuleData<T>(loader: () => Promise<T>, refreshInterval: number) {
     try {
       setData(await loader())
     } catch {
-      setError("数据没有加载成功，请检查前台 API 和网络后重新刷新。")
+      setError(adminCopy.common.error)
     } finally {
       setLoading(false)
     }
@@ -450,7 +440,7 @@ function Sparkline({ label, values }: { label: string; values: number[] }) {
         />
       ) : (
         <div className="flex h-14 items-center text-xs font-semibold text-white/35">
-          暂无趋势样本
+          {adminCopy.dashboard.noTrend}
         </div>
       )}
     </figure>
@@ -468,7 +458,7 @@ function Freshness({ icon, label }: { icon: ReactNode; label: string }) {
 
 function ModuleError({ message }: { message: string }) {
   return message ? (
-    <p className="mb-3 rounded-md bg-red-400/10 px-3 py-2 text-xs font-semibold text-red-200">
+    <p role="alert" className="mb-3 rounded-md bg-red-400/10 px-3 py-2 text-xs font-semibold text-red-200">
       {message}
     </p>
   ) : null
@@ -476,12 +466,13 @@ function ModuleError({ message }: { message: string }) {
 
 function sensorTypeLabel(type: string) {
   const labels: Record<string, string> = {
-    soil_moisture: "土壤水分",
-    air_humidity: "空气湿度",
-    humidity: "空气湿度",
-    light_intensity: "光照强度",
-    light: "光照强度",
-    temperature: "环境温度",
+    water_level: adminCopy.infrastructure.water,
+    soil_moisture: adminCopy.infrastructure.soil,
+    air_humidity: adminCopy.dashboard.airHumidity,
+    humidity: adminCopy.dashboard.airHumidity,
+    light_intensity: adminCopy.dashboard.light,
+    light: adminCopy.dashboard.light,
+    temperature: adminCopy.dashboard.airTemperature,
   }
   return labels[type] ?? type
 }

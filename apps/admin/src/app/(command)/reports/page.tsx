@@ -57,12 +57,8 @@ export default function ReportsPage() {
       setReports(result.data)
       setSelectedId((current) => current || result.data[0]?.id || "")
       setIsDemo(result.meta?.degraded === true || result.meta?.demo === true)
-    } catch (caughtError) {
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : adminCopy.common.error,
-      )
+    } catch {
+      setError(adminCopy.common.error)
     } finally {
       setIsLoading(false)
     }
@@ -97,11 +93,7 @@ export default function ReportsPage() {
     reports.find((report) => report.id === selectedId) ?? reports[0] ?? null
 
   return (
-    <AdminPageShell
-      description="沉淀每日运营摘要、行动建议和后续跟进项。"
-      eyebrow={adminCopy.shell.subtitle}
-      title={adminCopy.reports.title}
-    >
+    <AdminPageShell title={adminCopy.reports.title}>
       <AdminPanel className="flex flex-wrap items-end gap-3 p-4">
         <fieldset
           className="m-0 flex min-w-0 flex-wrap items-end gap-3 border-0 p-0"
@@ -133,45 +125,41 @@ export default function ReportsPage() {
       </AdminPanel>
 
       {error ? <AdminNotice tone="error">{error}</AdminNotice> : null}
-      {isDemo ? (
-        <AdminNotice>当前暂无正式日报，已展示静态降级演示模板。</AdminNotice>
-      ) : null}
+      {isDemo ? <AdminNotice>{adminCopy.reports.demo}</AdminNotice> : null}
 
-      <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
-        <AdminPanel className="p-4">
-          {isLoading ? (
-            <p className="text-sm font-semibold text-ink/54">
-              {adminCopy.common.loading}
-            </p>
-          ) : null}
-          {!isLoading && reports.length === 0 ? (
-            <p className="text-sm font-semibold text-ink/54">
-              {adminCopy.reports.noData}
-            </p>
-          ) : null}
-          <div className="grid gap-2">
-            {reports.map((report) => (
-              <button
-                className={
-                  selected?.id === report.id
-                    ? "rounded-md bg-rice p-3 text-left"
-                    : "rounded-md p-3 text-left hover:bg-rice"
-                }
-                key={report.id}
-                onClick={() => setSelectedId(report.id)}
-                type="button"
-              >
-                <div className="text-sm font-extrabold">{report.date}</div>
-                <div className="mt-1 truncate text-xs font-semibold text-ink/54">
-                  {report.title}
-                </div>
-              </button>
-            ))}
+      {!reports.length && !error ? (
+        <AdminPanel>
+          <div role="status" className="text-sm font-semibold text-ink/60">
+            {isLoading ? adminCopy.common.loading : adminCopy.reports.noData}
           </div>
         </AdminPanel>
+      ) : null}
 
-        <AdminPanel>
-          {selected ? (
+      {selected ? (
+        <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
+          <AdminPanel className="min-w-0 p-4">
+            <div className="grid gap-2">
+              {reports.map((report) => (
+                <button
+                  className={
+                    selected?.id === report.id
+                      ? "rounded-md bg-rice p-3 text-left"
+                      : "rounded-md p-3 text-left hover:bg-rice"
+                  }
+                  key={report.id}
+                  onClick={() => setSelectedId(report.id)}
+                  type="button"
+                >
+                  <div className="text-sm font-extrabold">{report.date}</div>
+                  <div className="mt-1 truncate text-xs font-semibold text-ink/54">
+                    {report.title}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </AdminPanel>
+
+          <AdminPanel>
             <div>
               <p className="text-sm font-bold text-water">{selected.date}</p>
               <h2 className="mt-1 text-2xl font-extrabold">{selected.title}</h2>
@@ -216,13 +204,9 @@ export default function ReportsPage() {
                 ))}
               </div>
             </div>
-          ) : (
-            <p className="text-sm font-semibold text-ink/54">
-              {adminCopy.reports.noData}
-            </p>
-          )}
-        </AdminPanel>
-      </div>
+          </AdminPanel>
+        </div>
+      ) : null}
     </AdminPageShell>
   )
 }

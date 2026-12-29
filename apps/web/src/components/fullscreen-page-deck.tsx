@@ -1,6 +1,7 @@
 "use client"
 
 import { ChevronDown, ChevronUp } from "lucide-react"
+import { useTranslations } from "next-intl"
 import {
   Children,
   useCallback,
@@ -25,6 +26,7 @@ export function FullscreenPageDeck({
   onPageChange,
   pageLabels,
 }: FullscreenPageDeckProps) {
+  const t = useTranslations("home.deck")
   const pages = Children.toArray(children)
   const [current, setCurrent] = useState(0)
   const [isDeckMode, setIsDeckMode] = useState(false)
@@ -204,15 +206,15 @@ export function FullscreenPageDeck({
         </div>
       ))}
 
-      <p aria-live="polite" className="sr-only">
-        {`Page ${current + 1} of ${pages.length}`}
-      </p>
+      <span aria-live="polite" className="sr-only">
+        {t("position", { current: current + 1, total: pages.length })}
+      </span>
 
       <div className="absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-ink/75 px-3 py-2 shadow-soft backdrop-blur-xl md:flex">
         {current > 0 ? (
           <button
-            aria-label="Previous page"
-            className="grid h-8 w-8 place-items-center rounded-full text-white/72 transition hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            aria-label={t("previous")}
+            className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             onClick={goPrevious}
             type="button"
           >
@@ -224,11 +226,11 @@ export function FullscreenPageDeck({
           {pages.map((_, index) => (
             <button
               aria-current={index === current ? "page" : undefined}
-              aria-label={pageLabels?.[index] ?? `Page ${index + 1}`}
+              aria-label={pageLabels?.[index] ?? t("page", { number: index + 1 })}
               className={
                 index === current
-                  ? "flex h-8 items-center gap-2 rounded-full bg-white/12 px-2.5 text-xs font-bold text-white transition-all"
-                  : "h-2 w-2 rounded-full bg-white/38 transition hover:bg-white/68"
+                  ? "flex h-8 items-center gap-2 rounded-full bg-white/15 px-2.5 text-xs font-bold text-white transition-all"
+                  : "h-2 w-2 rounded-full bg-white/50 transition hover:bg-white/70"
               }
               key={index}
               onClick={() => goTo(index)}
@@ -252,8 +254,8 @@ export function FullscreenPageDeck({
 
         {current < pages.length - 1 ? (
           <button
-            aria-label="Next page"
-            className="grid h-8 w-8 place-items-center rounded-full text-white/72 transition hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            aria-label={t("next")}
+            className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             onClick={goNext}
             type="button"
           >

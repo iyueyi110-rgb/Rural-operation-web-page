@@ -99,13 +99,15 @@ export function DemoPaymentDialog({
 
       {open ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/45 p-4">
-          <div className="w-full max-w-md rounded-lg bg-white p-5 shadow-2xl">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("dialogTitle")}
+            className="w-full max-w-md rounded-lg bg-white p-5 shadow-2xl"
+          >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="text-sm font-extrabold text-ink">
-                  {t("dialogTitle")}
-                </div>
-                <h2 className="mt-2 break-words text-2xl font-extrabold text-ink">
+                <h2 className="break-words text-2xl font-extrabold text-ink">
                   {orderTitle}
                 </h2>
               </div>
@@ -124,7 +126,6 @@ export function DemoPaymentDialog({
                 <ShieldAlert aria-hidden="true" className="h-4 w-4" />
                 {t("warningTitle")}
               </div>
-              <p className="mt-1">{t("warningBody")}</p>
             </div>
 
             <dl className="mt-5 grid gap-3 text-sm">
@@ -147,18 +148,17 @@ export function DemoPaymentDialog({
                 {error}
               </p>
             ) : null}
-            {paid ? (
-              <p className="mt-4 rounded-md bg-moss/10 p-3 text-sm font-bold text-moss">
-                {t("success")}
-              </p>
-            ) : null}
             <button
               className="mt-5 h-12 w-full rounded-full bg-ink px-5 text-sm font-extrabold text-white disabled:opacity-45"
               disabled={busy !== null || paid}
               onClick={confirmPayment}
               type="button"
             >
-              {busy === "confirm" ? t("confirming") : t("confirm")}
+              {paid
+                ? t("paid")
+                : busy === "confirm"
+                  ? t("confirming")
+                  : t("confirm")}
             </button>
           </div>
         </div>

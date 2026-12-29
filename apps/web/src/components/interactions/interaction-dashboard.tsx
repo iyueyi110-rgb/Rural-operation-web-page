@@ -52,6 +52,7 @@ const emptyPoints = { totalPoints: 0, availablePoints: 0, redeemedPoints: 0 }
 
 export function InteractionDashboard() {
   const t = useTranslations("villagerSystem.interactions")
+  const sample = useTranslations("me.sample")
   const common = useTranslations("villagerSystem.common")
   const locale = useLocale()
   const [phoneInput, setPhoneInput] = useState("")
@@ -129,12 +130,12 @@ export function InteractionDashboard() {
 
         if (shouldShowDemo) {
           setIsDemoMode(true)
-          setTasks(createDemoTasks(adoption))
+          setTasks(createDemoTasks(adoption, sample))
           setPoints(demoPoints)
-          setTransactions(createDemoTransactions())
-          setRedemptionOptions(createDemoRedemptionOptions())
-          setSeasonEvents(createDemoSeasonEvents())
-          setMessage(t("states.demoFallback"))
+          setTransactions(createDemoTransactions(sample))
+          setRedemptionOptions(createDemoRedemptionOptions(sample))
+          setSeasonEvents(createDemoSeasonEvents(sample))
+          setMessage("")
         } else {
           setIsDemoMode(false)
           setTasks(loadedTasks)
@@ -147,17 +148,17 @@ export function InteractionDashboard() {
       } catch (error) {
         console.error("Interaction dashboard load failed:", error)
         setIsDemoMode(true)
-        setTasks(createDemoTasks(adoption))
+        setTasks(createDemoTasks(adoption, sample))
         setPoints(demoPoints)
-        setTransactions(createDemoTransactions())
-        setRedemptionOptions(createDemoRedemptionOptions())
-        setSeasonEvents(createDemoSeasonEvents())
-        setMessage(t("states.demoFallback"))
+        setTransactions(createDemoTransactions(sample))
+        setRedemptionOptions(createDemoRedemptionOptions(sample))
+        setSeasonEvents(createDemoSeasonEvents(sample))
+        setMessage("")
       } finally {
         setIsLoadingDashboard(false)
       }
     },
-    [t],
+    [sample],
   )
 
   const loadAdoptions = useCallback(
@@ -235,7 +236,7 @@ export function InteractionDashboard() {
             id: `demo-earn-${group.nextTaskId}`,
             amount: group.pointsPerCompletion,
             source: group.taskType,
-            note: `${group.title} · 演示入账`,
+            note: group.title,
             createdAt: completedAt,
           },
           ...current,
@@ -326,7 +327,7 @@ export function InteractionDashboard() {
             id: `demo-redeem-${option.id}-${Date.now()}`,
             amount: -option.pointsCost,
             source: "redeem",
-            note: `${option.title} · 演示兑换`,
+            note: option.title,
             createdAt: redeemedAt,
           },
           ...current,
@@ -367,9 +368,6 @@ export function InteractionDashboard() {
         >
           {t("identity.title")}
         </PanelTitle>
-        <p className="mt-3 text-sm leading-7 text-ink/64">
-          {t("identity.body")}
-        </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
           <FieldLabel label={t("identity.phone")}>
             <input
@@ -530,7 +528,7 @@ async function readJson<T>(response: Response): Promise<T> {
   return (await response.json()) as T
 }
 
-function createDemoTasks(adoption: AdoptionRecord): InteractionTaskModel[] {
+function createDemoTasks(adoption: AdoptionRecord, sample: (key: string) => string): InteractionTaskModel[] {
   const now = Date.now()
   const adoptionId = adoption.id || demoAdoptionId
   const treeId = adoption.treeId || demoTreeId
@@ -542,8 +540,8 @@ function createDemoTasks(adoption: AdoptionRecord): InteractionTaskModel[] {
       adoptionId,
       treeId,
       taskType: "watering",
-      title: "本月浇水",
-      description: "完成一次清晨补水，记录土壤湿度和叶片状态。",
+      title: sample("water"),
+      description: sample("waterNote"),
       maxCompletions: 4,
       completionCount: 2,
       pointsPerCompletion: 10,
@@ -558,8 +556,8 @@ function createDemoTasks(adoption: AdoptionRecord): InteractionTaskModel[] {
       adoptionId,
       treeId,
       taskType: "watering",
-      title: "本月浇水",
-      description: "完成一次清晨补水，记录土壤湿度和叶片状态。",
+      title: sample("water"),
+      description: sample("waterNote"),
       maxCompletions: 4,
       completionCount: 2,
       pointsPerCompletion: 10,
@@ -574,8 +572,8 @@ function createDemoTasks(adoption: AdoptionRecord): InteractionTaskModel[] {
       adoptionId,
       treeId,
       taskType: "photo_upload",
-      title: "上传本周成长照片",
-      description: "拍摄树冠、新梢或挂果细节，形成一条可回看的成长记录。",
+      title: sample("photo"),
+      description: sample("photoNote"),
       maxCompletions: 1,
       completionCount: 0,
       pointsPerCompletion: 15,
@@ -590,8 +588,8 @@ function createDemoTasks(adoption: AdoptionRecord): InteractionTaskModel[] {
       adoptionId,
       treeId,
       taskType: "diary",
-      title: "写一条养护观察",
-      description: "记录天气、叶片、果实或现场体验，作为返访关系的内容沉淀。",
+      title: sample("diary"),
+      description: sample("diaryNote"),
       maxCompletions: 1,
       completionCount: 0,
       pointsPerCompletion: 20,
@@ -613,39 +611,39 @@ function createDemoTask(
   }
 }
 
-function createDemoTransactions(): TimelineTransaction[] {
+function createDemoTransactions(sample: (key: string) => string): TimelineTransaction[] {
   const now = Date.now()
   return [
     {
       id: "demo-points-water",
       amount: 10,
       source: "watering",
-      note: "完成清晨浇水 · 演示入账",
+      note: sample("watered"),
       createdAt: new Date(now - 2 * 86_400_000).toISOString(),
     },
     {
       id: "demo-points-share",
       amount: 15,
       source: "share",
-      note: "分享认养树成长 · 演示入账",
+      note: sample("shared"),
       createdAt: new Date(now - 4 * 86_400_000).toISOString(),
     },
     {
       id: "demo-points-redeem",
       amount: -20,
       source: "redeem",
-      note: "兑换荔枝明信片 · 演示扣减",
+      note: sample("redeemed"),
       createdAt: new Date(now - 7 * 86_400_000).toISOString(),
     },
   ]
 }
 
-function createDemoRedemptionOptions(): RedemptionOptionView[] {
+function createDemoRedemptionOptions(sample: (key: string) => string): RedemptionOptionView[] {
   return [
     {
       id: "demo-postcard",
-      title: "走马村荔枝明信片",
-      description: "返访时领取一套认养树成长明信片。",
+      title: sample("postcard"),
+      description: sample("postcardNote"),
       pointsCost: 30,
       type: "souvenir",
       stock: 20,
@@ -654,8 +652,8 @@ function createDemoRedemptionOptions(): RedemptionOptionView[] {
     },
     {
       id: "demo-orchard-tea",
-      title: "果园茶歇抵扣券",
-      description: "在村内活动节点抵扣一次茶歇体验。",
+      title: sample("tea"),
+      description: sample("teaNote"),
       pointsCost: 80,
       type: "coupon",
       stock: 10,
@@ -665,13 +663,13 @@ function createDemoRedemptionOptions(): RedemptionOptionView[] {
   ]
 }
 
-function createDemoSeasonEvents(): SeasonEventView[] {
+function createDemoSeasonEvents(sample: (key: string) => string): SeasonEventView[] {
   return [
     {
       id: "demo-summer-care",
-      solarTerm: "小暑",
-      title: "小暑护果周",
-      description: "完成浇水、拍照和观察记录，可获得额外互动积分。",
+      solarTerm: sample("term"),
+      title: sample("event"),
+      description: sample("eventNote"),
       bonusPoints: 20,
       endDate: new Date(Date.now() + 9 * 86_400_000).toISOString(),
     },

@@ -8,7 +8,7 @@ import {
   useAdminAccess,
 } from "@admin/components/admin-access"
 import { fetchAdminApi } from "@admin/lib/admin-api"
-import { adminCopy } from "@admin/lib/admin-copy"
+import { adminCopy, adminLabel } from "@admin/lib/admin-copy"
 
 export interface ActiveAlertRow {
   id: string
@@ -54,10 +54,10 @@ export function ActiveAlertsPanel({
         body: JSON.stringify({ id: alert.id, status: "acknowledged" }),
       })
       setAssignedIds((current) => [...current, alert.id])
-      setMessage("告警已确认并生成处置任务。")
+      setMessage(adminCopy.alerts.assigned)
       onAssigned?.()
     } catch {
-      setMessage("派单失败，请检查告警和任务接口。")
+      setMessage(adminCopy.alerts.assignFailed)
     } finally {
       setBusyId("")
     }
@@ -66,11 +66,11 @@ export function ActiveAlertsPanel({
   if (!alerts.length) {
     return (
       <div className="grid gap-2">
-        <p aria-live="polite" className="text-xs font-semibold text-orange-200">
+        <p aria-live="polite" className="empty:hidden text-xs font-semibold text-orange-200">
           {message}
         </p>
         <p className="text-sm font-semibold text-white/45">
-          当前没有需要处理的告警。新告警出现后会显示在这里。
+          {adminCopy.alerts.noPending}
         </p>
       </div>
     )
@@ -79,11 +79,11 @@ export function ActiveAlertsPanel({
   return (
     <div className="grid gap-3">
       <p className="rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/58">
-        设备接入：演示模式（无物理传感器）
+        {adminCopy.alerts.demo}
       </p>
       <p
         aria-live="polite"
-        className="min-h-5 text-xs font-semibold text-orange-200"
+        className="empty:hidden text-xs font-semibold text-orange-200"
       >
         {message}
       </p>
@@ -102,7 +102,7 @@ export function ActiveAlertsPanel({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs font-extrabold text-orange-300">
                   <Siren aria-hidden="true" className="h-4 w-4" />
-                  {alertTypeLabel(alert.alertType)} · {alert.severity}
+                  {alertTypeLabel(alert.alertType)} · {adminLabel(adminCopy.common.priority, alert.severity)}
                 </div>
                 <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/58">
                   {alert.message}
@@ -118,7 +118,7 @@ export function ActiveAlertsPanel({
                 type="button"
               >
                 <ClipboardPlus aria-hidden="true" className="h-3.5 w-3.5" />
-                {assigned ? "已派单" : "派单"}
+                {assigned ? adminCopy.alerts.done : adminCopy.alerts.assign}
               </button>
             </div>
           </article>
